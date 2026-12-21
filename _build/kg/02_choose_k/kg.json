@@ -1,0 +1,929 @@
+{
+ "version": "1.0",
+ "page": "02_choose_k",
+ "nodes": [
+  {
+   "id": "lab:method/elbow",
+   "type": "Method",
+   "label": {
+    "ko": "엘보 방법",
+    "en": "elbow method"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "K별 관성 그래프에서 줄어든 폭이 갑자기 작아지는 곳을 K로 고른다."
+   }
+  },
+  {
+   "id": "lab:concept/standardization",
+   "type": "Concept",
+   "label": {
+    "ko": "표준화(단위 맞추기)",
+    "en": "standardization"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "z = (x − 평균) ÷ 표준편차로 숫자마다 폭을 맞춘다."
+   }
+  },
+  {
+   "id": "lab:method/k-means-plus-plus",
+   "type": "Method",
+   "label": {
+    "ko": "k-means++",
+    "en": "k-means++"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "다음 출발 중심점을 이미 고른 중심점까지 거리의 제곱에 비례한 확률로 뽑는다."
+   }
+  },
+  {
+   "id": "lab:concept/silhouette",
+   "type": "Concept",
+   "label": {
+    "ko": "실루엣 점수",
+    "en": "silhouette score"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "s = (b − a) ÷ max(a, b). −1~1, 높을수록 잘 나뉨."
+   }
+  },
+  {
+   "id": "lab:limitation/spherical-assumption",
+   "type": "Limitation",
+   "label": {
+    "ko": "둥근 덩어리 가정",
+    "en": "spherical cluster assumption"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "경계가 수직이등분선(직선)이라 구부러진 무리를 잘 못 나눈다."
+   }
+  },
+  {
+   "id": "lab:limitation/scale-dominance",
+   "type": "Limitation",
+   "label": {
+    "ko": "큰 단위 숫자의 독차지",
+    "en": "scale dominance"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "표준화하지 않으면 폭이 큰 숫자가 거리를 좌우한다."
+   }
+  },
+  {
+   "id": "lab:limitation/cluster-not-label",
+   "type": "Limitation",
+   "label": {
+    "ko": "묶음은 정답 이름과 다르다",
+    "en": "clusters are not labels"
+   },
+   "page": "02_choose_k",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "실루엣이 높아도 묶음이 원하는 범주(종류)와 맞는다는 보장은 없다."
+   }
+  },
+  {
+   "id": "lab:concept/calinski-harabasz",
+   "type": "Term",
+   "label": {
+    "ko": "칼린스키-하라바즈 점수",
+    "en": "Calinski-Harabasz index"
+   },
+   "page": "02_choose_k",
+   "anchor": "#sum",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/davies-bouldin",
+   "type": "Term",
+   "label": {
+    "ko": "데이비스-볼딘 점수",
+    "en": "Davies-Bouldin index"
+   },
+   "page": "02_choose_k",
+   "anchor": "#sum",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:method/dbscan",
+   "type": "Method",
+   "label": {
+    "ko": "DBSCAN",
+    "en": "DBSCAN"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:method/gmm",
+   "type": "Method",
+   "label": {
+    "ko": "가우스 혼합",
+    "en": "Gaussian mixture model"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/extra-staff",
+   "type": "Analogy",
+   "label": {
+    "ko": "직원 한 명 더 뽑기 ↔ 엘보",
+    "en": "extra staff"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/currency",
+   "type": "Analogy",
+   "label": {
+    "ko": "원과 달러 섞어 더하기 ↔ 단위 맞추기",
+    "en": "currencies"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/stores",
+   "type": "Analogy",
+   "label": {
+    "ko": "매장 자리 떨어뜨려 내기 ↔ k-means++",
+    "en": "store sites"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/club",
+   "type": "Analogy",
+   "label": {
+    "ko": "동아리 자리 바꾸기 ↔ 실루엣",
+    "en": "club fit"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:claim/kpp-squared",
+   "type": "Claim",
+   "label": {
+    "ko": "k-means++는 거리의 제곱에 비례한 확률로 출발점을 고른다(원자료의 \"거리에 비례\"를 바로잡음)",
+    "en": "D² sampling"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "arthur2007kmeanspp",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/silhouette-def",
+   "type": "Claim",
+   "label": {
+    "ko": "실루엣은 루소(1987)가 제안한 묶음 해석 도구다",
+    "en": "Rousseeuw 1987"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "rousseeuw1987silhouettes",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/fish-k3-best",
+   "type": "Claim",
+   "label": {
+    "ko": "물고기 체형에서 엘보와 실루엣(0.673) 모두 K=3을 가리킨다(이 페이지 계산)",
+    "en": "fish K=3"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:question/name-clusters",
+   "type": "Question",
+   "label": {
+    "ko": "묶음의 이름과 쓸모는 누가 어떻게 확인할까?",
+    "en": "Who names clusters?"
+   },
+   "page": "02_choose_k",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-elbow",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 1 엘보 그래프",
+    "en": "도구 1 엘보 그래프"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-scale",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 2 단위 맞추기 비교",
+    "en": "도구 2 단위 맞추기 비교"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-init",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 3 출발점 200번",
+    "en": "도구 3 출발점 200번"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-sil",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 4 실루엣",
+    "en": "도구 4 실루엣"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-moons",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 5 초승달",
+    "en": "도구 5 초승달"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p02-duel",
+   "type": "Simulation",
+   "label": {
+    "ko": "대결 정답표 맞대기",
+    "en": "대결 정답표 맞대기"
+   },
+   "page": "02_choose_k",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p02-lv1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "꺾인 곳 찾기",
+    "en": "꺾인 곳 찾기"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p02-lv2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "표준점수",
+    "en": "표준점수"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p02-lv3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "거리 제곱 확률",
+    "en": "거리 제곱 확률"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p02-lv4-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "실루엣 계산",
+    "en": "실루엣 계산"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p02-lv5-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "K-평균이 약한 모양",
+    "en": "K-평균이 약한 모양"
+   },
+   "page": "02_choose_k",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/arthur2007kmeanspp",
+   "type": "Work",
+   "label": {
+    "ko": "Arthur 외 (2007) SODA",
+    "en": "k-means++: The Advantages of Careful Seeding"
+   },
+   "page": "02_choose_k",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/rousseeuw1987silhouettes",
+   "type": "Work",
+   "label": {
+    "ko": "Rousseeuw (1987) Journal of Computational and Applied Mathematics",
+    "en": "Silhouettes: a graphical aid to the interpretation and validation of cluster analysis"
+   },
+   "page": "02_choose_k",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/elbow",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-elbow",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/scale-dominance",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-scale",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means-plus-plus",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-init",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/silhouette",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-sil",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/spherical-assumption",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-moons",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/cluster-not-label",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p02-duel",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p02-lv1-1",
+   "p": "lab:assesses",
+   "o": "lab:method/elbow",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p02-lv2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/standardization",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p02-lv3-1",
+   "p": "lab:assesses",
+   "o": "lab:method/k-means-plus-plus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p02-lv4-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/silhouette",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p02-lv5-1",
+   "p": "lab:assesses",
+   "o": "lab:limitation/spherical-assumption",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/kpp-squared",
+   "p": "lab:assertedIn",
+   "o": "lab:work/arthur2007kmeanspp",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/silhouette-def",
+   "p": "lab:assertedIn",
+   "o": "lab:work/rousseeuw1987silhouettes",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/elbow",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardization",
+   "p": "lab:broader",
+   "o": "lab:topic/feature-engineering",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means-plus-plus",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/silhouette",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/dbscan",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/gmm",
+   "p": "lab:broader",
+   "o": "lab:topic/density-estimation",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/elbow",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/silhouette",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardization",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/k-means-plus-plus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/scale-dominance",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/standardization",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/spherical-assumption",
+   "p": "lab:addressedBy",
+   "o": "lab:method/dbscan",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/spherical-assumption",
+   "p": "lab:addressedBy",
+   "o": "lab:method/gmm",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/elbow",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/silhouette",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/calinski-harabasz",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/silhouette",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/davies-bouldin",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/silhouette",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/extra-staff",
+   "p": "lab:analogyOf",
+   "o": "lab:method/elbow",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/currency",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/standardization",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/stores",
+   "p": "lab:analogyOf",
+   "o": "lab:method/k-means-plus-plus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/club",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/silhouette",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/kpp-squared",
+   "p": "lab:supports",
+   "o": "lab:method/k-means-plus-plus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/silhouette-def",
+   "p": "lab:supports",
+   "o": "lab:concept/silhouette",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/fish-k3-best",
+   "p": "lab:supports",
+   "o": "lab:method/elbow",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/cluster-not-label",
+   "p": "lab:raises",
+   "o": "lab:question/name-clusters",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/spherical-assumption",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/scale-dominance",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/cluster-not-label",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/calinski-harabasz",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/davies-bouldin",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#sum",
+   "confidence": "high"
+  }
+ ]
+}

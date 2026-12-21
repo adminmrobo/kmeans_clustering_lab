@@ -1,0 +1,243 @@
+<!--META {"title": "K-평균 연구실 · 마지막 장 실전 연습장", "ctitle": "실전 연습장 — 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 묶어 보기", "file": "practice/index.html", "root": "../", "og": "og_practice.jpg", "cite": "마지막 장 실전 연습장", "desc": "1·2부에서 배운 K-평균(중심점·배정·관성)과 K 고르기(엘보·실루엣), 단위 맞추기, 튀는 값을 가상 사업장 세 곳의 시뮬레이터에서 직접 설정하고 미션으로 확인하는 연습장.", "nav": "<a href=\"#fish\">수산물 선별장</a><a href=\"#shop\">쇼핑몰</a><a href=\"#photo\">사진 색</a><a href=\"#wrap\">마무리</a>", "extra_sprites": ["doc_e08","doc_e10","doc_e09","asst_e07","asst_e10","asst_e04","fly_e09","fly_e16","robo_e16","robo_e15","x1_e09","x2_e09","x3_e09"]} -->
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{font:inherit;border:1px solid var(--rule2);background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--user);color:#fff;border-color:var(--user)}
+.tabs small{display:block;font-size:12px;opacity:.85}
+.scene{display:none}.scene.on{display:block}
+.situ{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:10px 0}
+.ctlbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ctlbox > div{border-radius:12px;padding:10px 14px;border:1px solid}
+.ctlbox .env{background:#effaf3;border-color:#bfe3ca}.ctlbox .me{background:var(--userbg);border-color:#bcd0fa}
+.ctlbox h4{font-size:14px;margin:0 0 4px}.ctlbox .env h4{color:var(--ok)}.ctlbox .me h4{color:var(--user)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.cards > div{border-radius:10px;padding:8px 10px;border:1px solid var(--rule);background:#fff;font-size:13px;color:var(--muted)}
+.cards b{display:block;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.cards .good{background:var(--okbg);border-color:#9fd5b0}.cards .good b{color:var(--ok)}
+.cards .bad{background:var(--badbg);border-color:#f6c7ad}.cards .bad b{color:var(--bad)}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.missions{display:grid;gap:8px;margin:12px 0}
+.mis{border:1px solid var(--rule2);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:flex-start;background:#fff}
+.mis .st{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--panel2);color:var(--muted)}
+.mis.pass{border-color:#9fd5b0;background:var(--okbg)}.mis.pass .st{background:var(--ok);color:#fff}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pics figure{margin:0}.pics canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);display:block}
+.pics figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.pal{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.pal i{width:22px;height:22px;border-radius:6px;border:1px solid #cfd5e2;display:inline-block}
+@media (max-width:760px){.ctlbox,.graphs,.voices{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">K-평균 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 묶어 보기</h1>
+<p class="q">K-평균을 현장에 놓으면, 무엇을 정하고 무엇을 의심해야 할까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-22 · 사업장 3곳 · 미션 9개</p>
+<div class="sernav"><a href="../index.html">목차</a><a href="../01_kmeans.html">1부 묶는 원리</a><a href="../02_choose_k.html">2부 K 고르기와 판정</a><a class="now" href="index.html">실전 연습장</a></div>
+<say who="doc" e="e08">이번엔 여러분이 운영자입니다. 초록 상자는 바꿀 수 없는 현장 조건, 파란 상자는 여러분의 결정입니다. 미션은 직접 조작한 뒤에만 통과 표시가 뜹니다.</say>
+<p class="sub">사용법: 탭을 고르고 → 상황을 읽고 → 파란 상자를 조작 → 성적표와 그래프를 보고 → 미션 3개를 통과하세요. 주소 끝에 #fish, #shop, #photo를 붙이면 그 장면이 바로 열립니다.</p>
+</div></header>
+
+<main class="wrap">
+<div class="tabs" role="tablist">
+<button role="tab" id="tb-fish" aria-selected="true" data-sc="fish">① 수산물 선별장<small>무엇으로 묶을까 · 1·2부</small></button>
+<button role="tab" id="tb-shop" aria-selected="false" data-sc="shop">② 쇼핑몰<small>고객 무리와 튀는 값 · 2부</small></button>
+<button role="tab" id="tb-photo" aria-selected="false" data-sc="photo">③ 사진 색 줄이기<small>K와 압축 · 1부</small></button>
+</div>
+
+<!-- 장면 1 -->
+<section class="scene on level" id="fish" style="padding-top:20px">
+<h2>① 수산물 선별장 — 선별 라인을 몇 개 둘까</h2>
+<div class="situ"><b>상황</b> 이름표 없이 들어온 물고기 158마리를 선별 라인 K개로 나눕니다. 라인마다 포장 방식이 달라서 "비슷한 물고기끼리" 모여야 합니다. 라인이 많을수록 인력이 더 듭니다. 숫자는 실제 Fish Market 데이터입니다.</div>
+<div class="ctlbox">
+<div class="env"><h4>현장 조건 (초록)</h4><p style="margin:0;font-size:14px">측정 장비가 주는 숫자: 무게(g), 길이(cm), 키 비율(%), 두께 비율(%). 정답표(종류)는 미션 판정에만 씁니다.</p></div>
+<div class="me"><h4>내 결정 (파랑)</h4>
+<div class="group" id="fsD"><span class="glabel">묶을 숫자</span><button class="bt" data-v="shape" aria-pressed="true">체형</button><button class="bt" data-v="size" aria-pressed="false">크기</button><button class="bt" data-v="both" aria-pressed="false">체형 + 크기</button></div>
+<div class="group" id="fsS"><span class="glabel">단위</span><button class="bt" data-v="raw" aria-pressed="false">그대로</button><button class="bt" data-v="std" aria-pressed="true">표준화</button></div>
+<label class="group"><span class="glabel">라인 수 K</span><input type="range" id="fsK" min="2" max="7" value="2"><span class="val" id="fsKV">2</span></label></div></div>
+<div class="cards" id="fsCards"></div>
+<div class="graphs"><div class="cwrap"><canvas id="fsG1" aria-label="물고기 묶음 그림"></canvas></div><div class="cwrap"><canvas id="fsG2" aria-label="K별 평균 실루엣"></canvas></div></div>
+<div class="legend"><span>왼쪽: 키 비율 × 무게 위에 묶음 색(별 = 묶음 평균)</span><span><i style="background:#2563eb"></i>오른쪽: 지금 설정의 K별 평균 실루엣(주황 점 = 내 선택)</span></div>
+<div class="tb"><table id="fsTab"></table></div>
+<div class="voices" id="fsVoice"></div>
+<h3>미션</h3>
+<div class="missions" id="fsMis"></div>
+<p class="sub">배운 곳 다시 보기: <a href="../01_kmeans.html#lv2">1부 2단계 중심점</a> · <a href="../02_choose_k.html#lv2">2부 2단계 단위 맞추기</a> · <a href="../02_choose_k.html#lv4">2부 4단계 실루엣</a></p>
+</section>
+
+<!-- 장면 2 -->
+<section class="scene level" id="shop" style="padding-top:20px">
+<h2>② 쇼핑몰 — 고객 무리별 쿠폰</h2>
+<div class="situ"><b>상황</b> 회원 300명을 연 구매액(만 원)과 월 방문 횟수(회)로 묶어 무리마다 다른 쿠폰을 보냅니다. 쿠폰 종류는 운영팀 사정상 최대 5개입니다. 가끔 한 번에 큰돈을 쓰는 법인 회원이 섞여 들어옵니다. 숫자는 교육용 예시입니다.</div>
+<div class="ctlbox">
+<div class="env"><h4>현장 조건 (초록)</h4><div class="group" id="shV"><span class="glabel">법인 회원(튀는 값) 6명</span><button class="bt" data-v="0" aria-pressed="true">없는 달</button><button class="bt" data-v="1" aria-pressed="false">들어온 달</button></div></div>
+<div class="me"><h4>내 결정 (파랑)</h4>
+<div class="group" id="shS"><span class="glabel">단위</span><button class="bt" data-v="raw" aria-pressed="true">그대로</button><button class="bt" data-v="std" aria-pressed="false">표준화</button></div>
+<label class="group"><span class="glabel">무리 수 K</span><input type="range" id="shK" min="2" max="6" value="2"><span class="val" id="shKV">2</span></label></div></div>
+<div class="cards" id="shCards"></div>
+<div class="graphs"><div class="cwrap"><canvas id="shG1" aria-label="고객 묶음 그림"></canvas></div><div class="cwrap"><canvas id="shG2" aria-label="K별 관성과 실루엣"></canvas></div></div>
+<div class="legend"><span>왼쪽: 고객(■ = 법인 회원), 별 = 무리 평균 고객</span><span><i style="background:#2563eb"></i>오른쪽: K별 평균 실루엣 <i style="background:#9aa3b5"></i>관성(높이를 맞춰 줄인 값)</span></div>
+<div class="tb"><table id="shTab"></table></div>
+<div class="voices" id="shVoice"></div>
+<h3>미션</h3>
+<div class="missions" id="shMis"></div>
+<p class="sub">배운 곳 다시 보기: <a href="../02_choose_k.html#lv1">2부 1단계 엘보</a> · <a href="../02_choose_k.html#lv2">2부 2단계 단위 맞추기</a> · <a href="../01_kmeans.html#lv2">1부 2단계 평균과 튀는 값</a></p>
+</section>
+
+<!-- 장면 3 -->
+<section class="scene level" id="photo" style="padding-top:20px">
+<h2>③ 사진 색 줄이기 — 몇 가지 색이면 충분할까</h2>
+<div class="situ"><b>상황</b> 저사양 전광판에 노을 사진을 띄우려 합니다. 전광판은 색을 적게 쓸수록 저장 공간이 줄어듭니다. 픽셀 4,000개의 색(빨강·초록·파랑 세 숫자)을 K-평균으로 K가지 색으로 묶고, 픽셀마다 자기 묶음의 평균 색을 칠합니다. 사진은 이 페이지에서 그린 그림입니다.</div>
+<div class="ctlbox">
+<div class="env"><h4>현장 조건 (초록)</h4><p style="margin:0;font-size:14px">원본 한 픽셀 = 24비트(색 1,600만 가지). 해는 사진의 약 2%뿐인 작은 부분입니다.</p></div>
+<div class="me"><h4>내 결정 (파랑)</h4>
+<label class="group"><span class="glabel">색 수 K</span><input type="range" id="phK" min="2" max="16" value="2"><span class="val" id="phKV">2</span></label>
+<div class="group" id="phI"><span class="glabel">출발점</span><button class="bt" data-v="pp" aria-pressed="true">k-means++</button><button class="bt" data-v="random" aria-pressed="false">무작위</button></div></div></div>
+<div class="cards" id="phCards"></div>
+<div class="pics"><figure><canvas id="phO" width="80" height="50" aria-label="원본 사진"></canvas><figcaption>원본</figcaption></figure><figure><canvas id="phR" width="80" height="50" aria-label="색을 줄인 사진"></canvas><figcaption id="phCap">K가지 색</figcaption></figure></div>
+<div class="pal" id="phPal"></div>
+<div class="cwrap"><canvas id="phG" aria-label="K별 평균 색 오차"></canvas></div>
+<div class="legend"><span><i style="background:#2563eb"></i>K별 평균 색 오차(본 K만 점으로 표시, 주황 = 지금)</span></div>
+<div class="voices" id="phVoice"></div>
+<h3>미션</h3>
+<div class="missions" id="phMis"></div>
+<p class="sub">배운 곳 다시 보기: <a href="../01_kmeans.html#lv4">1부 4단계 평균으로 옮기기</a> · <a href="../02_choose_k.html#lv1">2부 1단계 엘보</a> · <a href="../02_choose_k.html#lv3">2부 3단계 출발점</a></p>
+</section>
+
+<section class="level" id="wrap">
+<h2>마무리 — 세 장면이 함께 묻는 질문</h2>
+<p>선별장에서는 "무엇으로 묶느냐"가, 쇼핑몰에서는 "튀는 값과 단위"가, 사진에서는 "K를 하나 더 늘릴 만한가"가 결과를 바꿨습니다. 세 장면 모두 K-평균은 언제나 K개로 깔끔하게 나눠 줬어요. 깔끔한 결과가 곧 쓸모 있는 결과는 아니라는 것, 그래서 <b>무엇으로·어떤 단위로·몇 개로 묶었는지</b>를 함께 적어야 한다는 것이 오늘의 결론입니다.</p>
+<p class="calm">모형의 한계: 쇼핑몰 고객과 사진은 설명을 위해 만든 데이터이고, 실제 고객 데이터는 무리 경계가 훨씬 흐릿합니다. 숫자는 교육용 예시이며 경영 권고가 아닙니다.</p>
+<div class="sernav"><a href="../index.html">목차로</a><a href="../01_kmeans.html">1부 다시 보기</a><a href="../02_choose_k.html">2부 다시 보기</a></div>
+</section>
+</main>
+
+<pagejs>
+function voice(who,e,name,txt){ return '<div class="say"><img class="who" data-s="'+who+'_'+e+'" alt="'+name+'" width="62" height="62"><div><div class="name '+who+'">'+name+'</div><p>'+txt+'</p></div></div>'; }
+function setVoices(id,arr){ var el=document.getElementById(id); el.innerHTML=arr.map(function(a){return voice(a[0],a[1],a[2],a[3]);}).join(''); LAB.fillSprites(el); }
+function cards(id,arr){ document.getElementById(id).innerHTML=arr.map(function(c){ return '<div class="'+(c[2]||'')+'">'+c[0]+'<b>'+c[1]+'</b></div>'; }).join(''); }
+function missions(id,list,touched){ document.getElementById(id).innerHTML=list.map(function(m,i){ var ok=touched&&m.ok; return '<div class="mis'+(ok?' pass':'')+'"><span class="st">'+(ok?'통과':'미션 '+(i+1))+'</span><div><b>'+m.t+'</b><br><span style="font-size:14px;color:var(--muted)">'+m.h+'</span></div></div>'; }).join(''); }
+/* 탭 */
+(function(){
+  var tabs=document.querySelectorAll('.tabs button');
+  function open(sc){ tabs.forEach(function(t){ t.setAttribute('aria-selected',t.getAttribute('data-sc')===sc?'true':'false'); }); document.querySelectorAll('.scene').forEach(function(s){ s.classList.toggle('on',s.id===sc); }); if(window.SCN&&SCN[sc]) SCN[sc](); }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ open(t.getAttribute('data-sc')); try{ history.replaceState(null,'','#'+t.getAttribute('data-sc')); }catch(e){} }); });
+  window.addEventListener('load',function(){ var h=(location.hash||'').slice(1); if(['fish','shop','photo'].indexOf(h)>=0) open(h); });
+})();
+window.SCN={};
+/* ---------- 장면 1: 수산물 선별장 ---------- */
+(function(){
+  var F=KM.fish, st={d:'shape',s:'std',K:2}, touched=false, seen={}, cache={};
+  var SETS={shape:['hr','wr'],size:['w','L'],both:['w','L','hr','wr']};
+  function data(){ var X=KM.cols(SETS[st.d]); return st.s==='std'?KM.standardize(X):X; }
+  function run(k){ var key=st.d+st.s+k; if(cache[key]) return cache[key]; var D=data(), b=KM.best(D,k,'pp',10,1), s=KM.silhouette(D,b.lab,k).mean, mix=KM.mix(b.lab,k);
+    var r={lab:b.lab,sil:s,mix:mix,dom:mix.filter(function(m){return m['도미'];}).length}; cache[key]=r; return r; }
+  function render(){
+    var r=run(st.K); if(touched) seen[st.d+st.s+st.K]=r;
+    var sizes=r.mix.map(function(m){ var n=0; for(var s in m) n+=m[s]; return n; });
+    cards('fsCards',[['평균 실루엣',r.sil.toFixed(3),r.sil>=0.65?'good':(r.sil<0.5?'bad':'')],['선별 라인 수',st.K+'개'],['도미가 흩어진 라인',r.dom+'개',r.dom===1?'good':'bad'],['가장 작은 라인',Math.min.apply(null,sizes)+'마리',Math.min.apply(null,sizes)<5?'bad':'']]);
+    var P=new LAB.Plot(document.getElementById('fsG1'),{x0:12,x1:47,y0:0,y1:1700,ratio:0.62,minH:240,maxH:340,xlab:'키 비율(%)',ylab:'무게(g)'}); P.clear();
+    KM.scatter(P,F.map(function(f){return [f.hr,f.w];}),r.lab,3.6);
+    var avg=KM.update(F.map(function(f){return [f.hr,f.w];}),r.lab,r.mix.map(function(){return [0,0];})); avg.forEach(function(a,i){ KM.star(P,a[0],a[1],KM.CLC[i],10); });
+    var P2=new LAB.Plot(document.getElementById('fsG2'),{x0:1.5,x1:7.5,y0:0,y1:1,ratio:0.62,minH:240,maxH:340,xlab:'K',ylab:'평균 실루엣',gx:1}); P2.clear();
+    var pts=[]; for(var k=2;k<=7;k++) pts.push([k,run(k).sil]); P2.line(pts,'#2563eb',2.4); pts.forEach(function(p){ P2.dot(p[0],p[1],p[0]===st.K?'#ea580c':'#2563eb',p[0]===st.K?7:4); });
+    document.getElementById('fsTab').innerHTML='<tr><th>라인</th><th>마릿수</th><th>든 물고기(정답표로 확인)</th></tr>'+r.mix.map(function(m,i){ return '<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+KM.CLC[i]+'"></i> '+(i+1)+'</td><td>'+sizes[i]+'</td><td>'+KM.mixText(m)+'</td></tr>'; }).join('');
+    var dN={shape:'체형',size:'크기',both:'체형 + 크기'}[st.d], sN=st.s==='std'?'표준화':'단위 그대로';
+    setVoices('fsVoice',[
+      ['doc', r.sil>=0.65&&r.dom===1?'e10':'e09','박사', dN+', '+sN+', K = '+st.K+'. 평균 실루엣 '+r.sil.toFixed(3)+(r.dom===1?'에 도미가 한 라인에 모였어요. 포장 방식을 맞추기 좋습니다.':'인데 도미가 '+r.dom+'개 라인에 흩어졌어요. 점수와 쓸모를 따로 보세요.')],
+      ['asst','e07','조수(하루)','라인별 마릿수는 '+sizes.join(' / ')+'마리예요.'+(Math.min.apply(null,sizes)<5?' 5마리도 안 되는 라인이 있어요.':'')],
+      ['x2','e09','X2', st.s==='raw'?'단위 그대로면 무게(수백 g)가 거리를 거의 다 차지해. 무게 줄 세우기와 뭐가 다를까?':'표준화했으니 숫자마다 영향이 비슷해졌어.'],
+      ['robo', r.sil>=0.65?'e16':'e15','주판봇', r.sil>=0.65?'실루엣이 높으니 이걸로 확정!':'점수가 별로네요… K를 바꿔 볼까요?']]);
+    var tried=[2,3,4].every(function(k){ return seen['shapestd'+k]; });
+    missions('fsMis',[
+      {t:'최적: 체형 + 표준화에서 평균 실루엣이 가장 높은 K 찾기',h:'오른쪽 그래프에서 가장 높은 점을 골라 보세요. (허용: 0.67 이상)',ok: st.d==='shape'&&st.s==='std'&&r.sil>=0.67},
+      {t:'함정: 실루엣은 0.65 이상인데 도미가 두 라인 이상에 흩어진 설정 찾기',h:'크기만, 단위 그대로로 묶어 보세요. 점수가 높아도 "무게 순 줄 세우기"일 수 있어요.',ok: r.sil>=0.65&&r.dom>=2},
+      {t:'유지 확인: 체형 + 표준화에서 K = 2, 3, 4를 모두 보고, 도미가 늘 한 라인에 있는지 확인',h:'K가 바뀌어도 결론(도미·파르키는 같은 체형 무리)이 유지되는지 봅니다. 지금까지 본 K: '+[2,3,4].filter(function(k){return seen['shapestd'+k];}).join(', '),ok: tried&&[2,3,4].every(function(k){return seen['shapestd'+k].dom===1;})}
+    ],touched);
+  }
+  function on(){ touched=true; render(); }
+  LAB.seg('fsD',function(v){st.d=v;on();}); LAB.seg('fsS',function(v){st.s=v;on();}); LAB.bindRange('fsK',function(v){st.K=v;on();});
+  SCN.fish=render; render(); LAB.onResize(render);
+})();
+/* ---------- 장면 2: 쇼핑몰 ---------- */
+(function(){
+  var r0=LAB.rng(21), BASE=[], VIP=[];
+  function add(n,m1,s1,m2,s2,t){ for(var i=0;i<n;i++) BASE.push({p:Math.max(5,m1+r0.gauss()*s1), v:Math.max(0.5,m2+r0.gauss()*s2), t:t}); }
+  add(120,30,8,8,1.5,'소액·자주'); add(90,80,15,4.5,1,'중간'); add(90,150,25,2,0.8,'고액·가끔');
+  for(var i=0;i<6;i++) VIP.push({p:600+r0()*300, v:10+r0()*4, t:'법인'});
+  var st={vip:0,s:'raw',K:2}, touched=false, cache={};
+  function rows(){ return st.vip?BASE.concat(VIP):BASE; }
+  function data(){ var X=rows().map(function(c){return [c.p,c.v];}); return st.s==='std'?KM.standardize(X):X; }
+  function run(k){ var key=st.vip+st.s+k; if(cache[key]) return cache[key]; var D=data(), b=KM.best(D,k,'pp',10,3); var R=rows();
+    var avg=KM.update(R.map(function(c){return [c.p,c.v];}),b.lab,b.C.map(function(){return [0,0];}));
+    var sizes=avg.map(function(_,c){ return b.lab.filter(function(l){return l===c;}).length; });
+    var vipOnly=-1; for(var c=0;c<k;c++){ var mem=R.filter(function(_,i){return b.lab[i]===c;}); if(mem.length && mem.every(function(m){return m.t==='법인';})) vipOnly=c; }
+    var types={}; R.forEach(function(c,i){ if(c.t!=='법인'){ types[c.t]=types[c.t]||{}; types[c.t][b.lab[i]]=1; } });
+    var merged=0; for(c=0;c<k;c++){ var ts=R.filter(function(_,i){return b.lab[i]===c && R[i].t!=='법인';}).map(function(m){return m.t;}); var u={}; ts.forEach(function(t){u[t]=(u[t]||0)+1;}); var big=Object.keys(u).filter(function(t){return u[t]>=20;}); if(big.length>=2) merged++; }
+    var res={lab:b.lab,I:b.I,sil:KM.silhouette(D,b.lab,k).mean,avg:avg,sizes:sizes,vipOnly:vipOnly,merged:merged}; cache[key]=res; return res; }
+  function render(){
+    var r=run(st.K), R=rows();
+    cards('shCards',[['평균 실루엣',r.sil.toFixed(3),r.sil>=0.6?'good':(r.sil<0.45?'bad':'')],['쿠폰 종류(K)',st.K+'개',st.K>5?'bad':''],['가장 작은 무리',Math.min.apply(null,r.sizes)+'명',Math.min.apply(null,r.sizes)<10?'bad':''],['두 성격이 섞인 무리',r.merged+'개',r.merged?'bad':'good']]);
+    var P=new LAB.Plot(document.getElementById('shG1'),{x0:0,x1:st.vip?950:220,y0:0,y1:15,ratio:0.62,minH:240,maxH:340,xlab:'연 구매액(만 원)',ylab:'월 방문(회)'}); P.clear();
+    var c=P.ctx; c.save(); P.clip(); R.forEach(function(m,i){ var X=P.X(m.p),Y=P.Y(m.v); c.fillStyle=KM.CLC[r.lab[i]]; c.globalAlpha=0.8; c.beginPath(); if(m.t==='법인') c.rect(X-5,Y-5,10,10); else c.arc(X,Y,3.4,0,7); c.fill(); }); c.restore();
+    r.avg.forEach(function(a,i){ KM.star(P,a[0],a[1],KM.CLC[i],11); });
+    var P2=new LAB.Plot(document.getElementById('shG2'),{x0:1.5,x1:6.5,y0:0,y1:1,ratio:0.62,minH:240,maxH:340,xlab:'K',ylab:'실루엣',gx:1}); P2.clear();
+    var pts=[],ins=[]; for(var k=2;k<=6;k++){ var q=run(k); pts.push([k,q.sil]); ins.push([k,q.I]); } var mx=Math.max.apply(null,ins.map(function(p){return p[1];}));
+    P2.line(ins.map(function(p){return [p[0],p[1]/mx*0.95];}),'#9aa3b5',2,[5,4]); P2.line(pts,'#2563eb',2.4); pts.forEach(function(p){ P2.dot(p[0],p[1],p[0]===st.K?'#ea580c':'#2563eb',p[0]===st.K?7:4); });
+    document.getElementById('shTab').innerHTML='<tr><th>무리</th><th>인원</th><th>평균 고객</th></tr>'+r.avg.map(function(a,i){ return '<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+KM.CLC[i]+'"></i> '+(i+1)+(i===r.vipOnly?' (법인만)':'')+'</td><td>'+r.sizes[i]+'명</td><td>연 '+a[0].toFixed(0)+'만 원 · 월 '+a[1].toFixed(1)+'회</td></tr>'; }).join('');
+    setVoices('shVoice',[
+      ['doc', r.merged?'e09':'e10','박사', r.merged?'성격이 다른 고객이 한 무리에 섞였어요. 한 쿠폰으로는 둘 다 만족시키기 어렵습니다.':'무리마다 성격이 뚜렷해요. 평균 고객을 보고 쿠폰을 정하면 됩니다.'],
+      ['asst','e07','조수(하루)', st.s==='raw'?'단위 그대로라 구매액(수십~수백)이 방문 횟수(몇 회)보다 거리를 훨씬 크게 좌우해요.':'표준화해서 구매액과 방문 횟수가 비슷하게 영향을 줘요.'],
+      ['x1','e09','X1', st.vip?(r.vipOnly>=0?'법인 6명이 따로 한 무리가 됐어. 쿠폰 하나를 6명에게 쓰는 셈이야.':'법인 6명이 평균을 끌고 가서 다른 무리 경계가 흔들렸어.'):'법인 회원이 없는 달이야. 다음 달에 들어오면 어떻게 될까?'],
+      ['robo', r.sil>=0.6?'e16':'e15','주판봇', r.sil>=0.6?'점수 좋아요! 바로 발송하죠!':'흠, 점수가 낮네요.']]);
+    missions('shMis',[
+      {t:'최적: 법인 회원이 없는 달, 표준화해서 실루엣이 가장 높은 K 찾기',h:'오른쪽 파란 선의 가장 높은 점. 섞인 무리가 0개여야 합니다.',ok: !st.vip&&st.s==='std'&&r.merged===0&&r.sil>=Math.max.apply(null,[2,3,4,5,6].map(function(k){return run(k).sil;}))-1e-9},
+      {t:'함정: 법인 회원이 들어온 달에 K = 3으로 두면 원래 두 무리가 하나로 섞이는 것 관찰',h:'튀는 값 6명이 무리 하나를 통째로 차지하면, 나머지 300명은 두 무리에 억지로 들어갑니다.',ok: st.vip&&st.K===3&&r.merged>=1},
+      {t:'대처: 법인 회원이 들어온 달에도 쿠폰 5종 이하로, 섞인 무리 0개 만들기',h:'K를 하나 늘려 법인 무리를 따로 두는 방법이 있어요. (실무에서는 튀는 값을 먼저 빼고 묶기도 합니다)',ok: st.vip&&st.K<=5&&r.merged===0}
+    ],touched);
+  }
+  function on(){ touched=true; render(); }
+  LAB.seg('shV',function(v){st.vip=+v;on();}); LAB.seg('shS',function(v){st.s=v;on();}); LAB.bindRange('shK',function(v){st.K=v;on();});
+  SCN.shop=render; render(); LAB.onResize(render);
+})();
+/* ---------- 장면 3: 사진 색 줄이기 ---------- */
+(function(){
+  var W=80,H=50, PX=[], r0=LAB.rng(9);
+  for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var c;
+    if(y<30){ var t=y/30; c=[30+t*220, 40+t*110, 110-t*40]; var d=Math.hypot(x-52,y-24); if(d<4.2) c=[255,226,90]; else if(d<6.5){ var g=(6.5-d)/2.3; c=[c[0]+(255-c[0])*g*0.6,c[1]+(200-c[1])*g*0.6,c[2]]; } }
+    else if(y<42){ var t2=(y-30)/12; c=[40+30*(1-t2),70+20*(1-t2),120+30*t2]; if(Math.abs(x-52)<4-(y-30)*0.2 && (y%2===0)) c=[230,170,80]; }
+    else { c=[200,170,120]; }
+    PX.push(c.map(function(v){ return Math.max(0,Math.min(255,v+r0.gauss()*4)); })); }
+  var sunCount=PX.filter(function(p){return p[0]>240&&p[1]>200&&p[2]<120;}).length;
+  var st={K:2,init:'pp'}, touched=false, cache={}, seen={};
+  function run(k,how){ var key=k+how; if(cache[key]) return cache[key]; var b=KM.best(PX,k,how,3,5); var err=0; PX.forEach(function(p,i){ err+=Math.sqrt(KM.d2(p,b.C[b.lab[i]])); }); err/=PX.length;
+    var sun=b.C.some(function(c){ return c[0]>235&&c[1]>195&&c[2]<130; }); var bits=Math.ceil(Math.log2(k)), size=(PX.length*bits+k*24)/(PX.length*24);
+    var r={C:b.C,lab:b.lab,err:err,sun:sun,size:size,bits:bits}; cache[key]=r; return r; }
+  function paint(cv,getC){ var ctx=cv.getContext('2d'), img=ctx.createImageData(W,H); for(var i=0;i<PX.length;i++){ var c=getC(i); img.data[i*4]=c[0]; img.data[i*4+1]=c[1]; img.data[i*4+2]=c[2]; img.data[i*4+3]=255; } ctx.putImageData(img,0,0); }
+  function render(){
+    var r=run(st.K,st.init); if(touched) seen[st.K+st.init]=r;
+    paint(document.getElementById('phO'),function(i){return PX[i];}); paint(document.getElementById('phR'),function(i){return r.C[r.lab[i]];});
+    document.getElementById('phCap').textContent=st.K+'가지 색 (픽셀당 '+r.bits+'비트)';
+    document.getElementById('phPal').innerHTML=r.C.map(function(c){ return '<i style="background:rgb('+c.map(Math.round).join(',')+')" title="'+c.map(Math.round).join(', ')+'"></i>'; }).join('');
+    cards('phCards',[['평균 색 오차',r.err.toFixed(1),r.err<=12?'good':(r.err>25?'bad':'')],['색 수 K',st.K+'가지'],['저장 크기(원본 대비)',Math.round(r.size*100)+'%',r.size<0.2?'good':''],['해 색이 남았나',r.sun?'예':'아니오',r.sun?'good':'bad']]);
+    var P=new LAB.Plot(document.getElementById('phG'),{x0:1.5,x1:16.5,y0:0,y1:60,ratio:0.34,minH:200,maxH:280,xlab:'K',ylab:'평균 색 오차',gx:1}); P.clear();
+    var ks=Object.keys(seen).filter(function(k){return k.indexOf(st.init)>0;}).map(function(k){return parseInt(k,10);}).sort(function(a,b){return a-b;});
+    if(ks.length>1) P.line(ks.map(function(k){return [k,seen[k+st.init].err];}),'#2563eb',2.2);
+    ks.forEach(function(k){ P.dot(k,seen[k+st.init].err,'#2563eb',4); }); P.dot(st.K,r.err,'#ea580c',7); P.hline(12,'#15803d',[5,4],'목표 12');
+    setVoices('phVoice',[
+      ['doc', r.err<=12?'e10':'e09','박사', r.err<=12?'오차 '+r.err.toFixed(1)+'로 목표 안이에요. 색 '+st.K+'가지면 저장 크기가 원본의 '+Math.round(r.size*100)+'%입니다.':'오차 '+r.err.toFixed(1)+'. 노을의 층이 뭉개져 보입니다.'],
+      ['asst','e07','조수(하루)','묶음 하나 = 색 하나예요. 픽셀은 자기 묶음의 평균 색으로 칠했어요(1부 4단계 평균으로 옮기기).'],
+      ['x3','e09','X3', r.sun?'해 색이 따로 남았어. 작은 부분도 살아남았네.':'해(사진의 2%)가 하늘 색에 묻혔어. 작은 무리는 평균에 쉽게 먹혀.'],
+      ['robo', st.K>=12?'e16':'e15','주판봇', st.K>=12?'색은 많을수록 좋죠!':'색이 너무 적은 거 아니에요?']]);
+    var minOk=null; for(var k=2;k<=16;k++){ if(run(k,'pp').err<=12){ minOk=k; break; } }
+    missions('phMis',[
+      {t:'최적: 목표 오차 12 이하를 만족하는 가장 작은 K 찾기 (k-means++)',h:'K를 하나씩 올려 보세요. 목표를 넘는 순간의 K가 답입니다.',ok: st.init==='pp'&&st.K===minOk},
+      {t:'함정: 해 색이 사라지는 K 관찰하기',h:'작은 부분(해)은 K가 작으면 큰 무리(하늘)의 평균에 묻힙니다. 해 색이 "아니오"인 K를 찾아 보세요.',ok: !r.sun},
+      {t:'유지 확인: K = 8과 K = 16을 모두 보고, 색을 두 배로 늘려도 오차는 절반만큼 줄지 않는 것 확인',h:'엘보처럼 늘릴수록 이득이 작아집니다. 지금까지 본 K: '+(Object.keys(seen).map(function(k){return parseInt(k,10);}).filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return a-b;}).join(', ')||'없음'),ok: seen['8'+st.init]&&seen['16'+st.init]&&seen['16'+st.init].err>seen['8'+st.init].err/2}
+    ],touched);
+  }
+  function on(){ touched=true; render(); }
+  LAB.bindRange('phK',function(v){st.K=v;on();}); LAB.seg('phI',function(v){st.init=v;on();});
+  SCN.photo=render; render(); LAB.onResize(render);
+})();
+</pagejs>

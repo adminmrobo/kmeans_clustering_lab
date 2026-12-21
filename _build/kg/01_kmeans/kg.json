@@ -1,0 +1,1283 @@
+{
+ "version": "1.0",
+ "page": "01_kmeans",
+ "nodes": [
+  {
+   "id": "lab:method/k-means",
+   "type": "Method",
+   "label": {
+    "ko": "K-평균",
+    "en": "k-means"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "정답 없이 데이터를 K개 묶음으로 나누고, 묶음마다 평균 위치(중심점)로 대표하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/cluster",
+   "type": "Concept",
+   "label": {
+    "ko": "군집(묶음)",
+    "en": "cluster"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "서로 거리가 가까운 점들의 모임."
+   }
+  },
+  {
+   "id": "lab:concept/kmeans-vs-knn",
+   "type": "Concept",
+   "label": {
+    "ko": "K-평균과 KNN의 차이",
+    "en": "k-means vs k-nearest neighbors"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "K-평균의 K는 묶음 수(비지도), KNN의 K는 이웃 수(지도, 분류는 다수결·회귀는 평균)."
+   }
+  },
+  {
+   "id": "lab:method/knn-regression",
+   "type": "Method",
+   "label": {
+    "ko": "KNN 회귀",
+    "en": "k-nearest neighbors regression"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가장 가까운 이웃 K개의 숫자를 평균해 예측."
+   }
+  },
+  {
+   "id": "lab:concept/centroid",
+   "type": "Concept",
+   "label": {
+    "ko": "중심점",
+    "en": "centroid"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "묶음에 든 점들의 평균 위치."
+   }
+  },
+  {
+   "id": "lab:concept/euclidean-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "유클리드 거리",
+    "en": "Euclidean distance"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "차이를 제곱해 더한 뒤 루트를 씌운 곧은 거리(피타고라스 정리)."
+   }
+  },
+  {
+   "id": "lab:concept/assignment-step",
+   "type": "Concept",
+   "label": {
+    "ko": "배정 단계",
+    "en": "assignment step"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "점마다 가장 가까운 중심점의 묶음에 넣는다."
+   }
+  },
+  {
+   "id": "lab:concept/update-step",
+   "type": "Concept",
+   "label": {
+    "ko": "옮기기 단계",
+    "en": "update step"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "중심점을 배정된 점들의 평균 위치로 옮긴다."
+   }
+  },
+  {
+   "id": "lab:method/lloyd",
+   "type": "Method",
+   "label": {
+    "ko": "로이드 반복",
+    "en": "Lloyd iteration"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배정과 옮기기를 배정이 안 바뀔 때까지 번갈아 하는 계산."
+   }
+  },
+  {
+   "id": "lab:concept/inertia",
+   "type": "Concept",
+   "label": {
+    "ko": "관성(묶음 안 제곱합)",
+    "en": "inertia / WCSS"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "점과 자기 중심점 사이 거리 제곱의 합. 작을수록 촘촘함."
+   }
+  },
+  {
+   "id": "lab:concept/convergence",
+   "type": "Concept",
+   "label": {
+    "ko": "수렴(멈춤)",
+    "en": "convergence"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배정이 더 바뀌지 않거나 관성이 거의 줄지 않는 상태."
+   }
+  },
+  {
+   "id": "lab:limitation/local-minimum",
+   "type": "Limitation",
+   "label": {
+    "ko": "지역 최소",
+    "en": "local minimum"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "출발점에 따라 더 낮은 관성이 있는데도 멈출 수 있다."
+   }
+  },
+  {
+   "id": "lab:limitation/inertia-not-for-k",
+   "type": "Limitation",
+   "label": {
+    "ko": "관성으로는 K를 못 고름",
+    "en": "inertia always falls with K"
+   },
+   "page": "01_kmeans",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "K가 커질수록 관성은 계속 줄어 K=데이터 수이면 0이 된다."
+   }
+  },
+  {
+   "id": "lab:limitation/boundary-instability",
+   "type": "Limitation",
+   "label": {
+    "ko": "경계 근처 배정의 흔들림",
+    "en": "boundary instability"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/laundry",
+   "type": "Analogy",
+   "label": {
+    "ko": "빨래 개기 ↔ 정답 없이 묶기",
+    "en": "folding laundry"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/meeting-place",
+   "type": "Analogy",
+   "label": {
+    "ko": "모임 장소 한가운데 ↔ 중심점",
+    "en": "meeting place"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/convenience-store",
+   "type": "Analogy",
+   "label": {
+    "ko": "가까운 편의점 ↔ 배정",
+    "en": "nearest store"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/food-truck",
+   "type": "Analogy",
+   "label": {
+    "ko": "푸드트럭 자리 옮기기 ↔ 로이드 반복",
+    "en": "food truck"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:dataset/fish-market",
+   "type": "Dataset",
+   "label": {
+    "ko": "Fish Market 물고기 158마리(키 비율·두께 비율)",
+    "en": "Fish Market data"
+   },
+   "page": "01_kmeans",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:claim/lloyd-1957",
+   "type": "Claim",
+   "label": {
+    "ko": "배정·평균 반복은 로이드가 1957년 벨 연구소에서 만들었고 1982년 논문으로 나왔다",
+    "en": "Lloyd 1957/1982"
+   },
+   "page": "01_kmeans",
+   "anchor": "#old",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "lloyd1982least",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/macqueen-name",
+   "type": "Claim",
+   "label": {
+    "ko": "\"k-means\"라는 이름은 맥퀸(1967)이 붙였다",
+    "en": "MacQueen named k-means"
+   },
+   "page": "01_kmeans",
+   "anchor": "#old",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "macqueen1967some",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/steinhaus-1956",
+   "type": "Claim",
+   "label": {
+    "ko": "묶음 안 흩어짐을 줄이는 생각은 슈타인하우스(1956)에서 나왔다",
+    "en": "Steinhaus 1956"
+   },
+   "page": "01_kmeans",
+   "anchor": "#old",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "steinhaus1956division",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/still-used",
+   "type": "Claim",
+   "label": {
+    "ko": "K-평균은 단순·빠름·부품성 덕분에 지금도 고객 묶기, 색 줄이기, 벡터 검색 색인에 쓰인다",
+    "en": "k-means still widely used"
+   },
+   "page": "01_kmeans",
+   "anchor": "#old",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "jain2010data",
+     "loc": ""
+    },
+    {
+     "ref": "jegou2011product",
+     "loc": ""
+    },
+    {
+     "ref": "sculley2010web",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/fish-k3",
+   "type": "Claim",
+   "label": {
+    "ko": "물고기 체형(표준화)으로 K=3이면 관성 45.9에서 멈춘다(이 페이지 계산)",
+    "en": "fish K=3 inertia 45.9"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:question/how-choose-k",
+   "type": "Question",
+   "label": {
+    "ko": "관성 말고 무엇으로 K를 고를까?",
+    "en": "How to choose K?"
+   },
+   "page": "01_kmeans",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-fish",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 1 이름표 뗀 물고기",
+    "en": "도구 1 이름표 뗀 물고기"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-centroid",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 2 종류별 중심점",
+    "en": "도구 2 종류별 중심점"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-assign",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 3 새 물고기 배정기",
+    "en": "도구 3 새 물고기 배정기"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-step",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 4 한 바퀴씩 돌리기",
+    "en": "도구 4 한 바퀴씩 돌리기"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-inertia",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 5 관성 기록기",
+    "en": "도구 5 관성 기록기"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/p01-duel",
+   "type": "Simulation",
+   "label": {
+    "ko": "대결 K별 관성 측정기",
+    "en": "대결 K별 관성 측정기"
+   },
+   "page": "01_kmeans",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p01-lv1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "K-평균과 KNN의 차이",
+    "en": "K-평균과 KNN의 차이"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p01-lv2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "중심점 계산",
+    "en": "중심점 계산"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p01-lv3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "거리 계산",
+    "en": "거리 계산"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p01-lv4-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "새 중심점",
+    "en": "새 중심점"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/p01-lv5-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "관성은 늘지 않는다",
+    "en": "관성은 늘지 않는다"
+   },
+   "page": "01_kmeans",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/lloyd1982least",
+   "type": "Work",
+   "label": {
+    "ko": "Lloyd (1982) IEEE Transactions on Information Theory",
+    "en": "Least squares quantization in PCM"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/macqueen1967some",
+   "type": "Work",
+   "label": {
+    "ko": "MacQueen (1967) Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability",
+    "en": "Some methods for classification and analysis of multivariate observations"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/steinhaus1956division",
+   "type": "Work",
+   "label": {
+    "ko": "Steinhaus (1956) Bulletin de l'Académie Polonaise des Sciences",
+    "en": "Sur la division des corps matériels en parties"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/jain2010data",
+   "type": "Work",
+   "label": {
+    "ko": "Jain (2010) Pattern Recognition Letters",
+    "en": "Data clustering: 50 years beyond K-means"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/jegou2011product",
+   "type": "Work",
+   "label": {
+    "ko": "Jégou 외 (2011) IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "en": "Product quantization for nearest neighbor search"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sculley2010web",
+   "type": "Work",
+   "label": {
+    "ko": "Sculley (2010) WWW",
+    "en": "Web-scale k-means clustering"
+   },
+   "page": "01_kmeans",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "clustering",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/cluster",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-fish",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-centroid",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/assignment-step",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-assign",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lloyd",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-step",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/local-minimum",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-inertia",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/inertia-not-for-k",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/p01-duel",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p01-lv1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/kmeans-vs-knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p01-lv2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/centroid",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p01-lv3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/euclidean-distance",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p01-lv4-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/update-step",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/p01-lv5-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/inertia",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/lloyd-1957",
+   "p": "lab:assertedIn",
+   "o": "lab:work/lloyd1982least",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/macqueen-name",
+   "p": "lab:assertedIn",
+   "o": "lab:work/macqueen1967some",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/steinhaus-1956",
+   "p": "lab:assertedIn",
+   "o": "lab:work/steinhaus1956division",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/still-used",
+   "p": "lab:assertedIn",
+   "o": "lab:work/jain2010data",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/still-used",
+   "p": "lab:assertedIn",
+   "o": "lab:work/jegou2011product",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/still-used",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sculley2010web",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/kmeans-vs-knn",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/euclidean-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/assignment-step",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/update-step",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/inertia",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/convergence",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lloyd",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/local-minimum",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/inertia-not-for-k",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/boundary-instability",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:relatedTo",
+   "o": "lab:topic/unsupervised-learning",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cluster",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/kmeans-vs-knn",
+   "p": "lab:relatedTo",
+   "o": "lab:topic/knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/knn-regression",
+   "p": "lab:broader",
+   "o": "lab:topic/knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:contrastsWith",
+   "o": "lab:topic/knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:partOf",
+   "o": "lab:method/k-means",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/euclidean-distance",
+   "p": "lab:partOf",
+   "o": "lab:concept/assignment-step",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/assignment-step",
+   "p": "lab:partOf",
+   "o": "lab:method/lloyd",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/update-step",
+   "p": "lab:partOf",
+   "o": "lab:method/lloyd",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lloyd",
+   "p": "lab:partOf",
+   "o": "lab:method/k-means",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/assignment-step",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/assignment-step",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/update-step",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/update-step",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/inertia",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/inertia",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/inertia",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/convergence",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/local-minimum",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/inertia-not-for-k",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/assignment-step",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/boundary-instability",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/laundry",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/cluster",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/meeting-place",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/centroid",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/convenience-store",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/assignment-step",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/food-truck",
+   "p": "lab:analogyOf",
+   "o": "lab:method/lloyd",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/k-means",
+   "p": "lab:evaluatedOn",
+   "o": "lab:dataset/fish-market",
+   "anchor": "#big",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/lloyd-1957",
+   "p": "lab:supports",
+   "o": "lab:method/lloyd",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/macqueen-name",
+   "p": "lab:supports",
+   "o": "lab:method/k-means",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/steinhaus-1956",
+   "p": "lab:supports",
+   "o": "lab:concept/inertia",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/still-used",
+   "p": "lab:supports",
+   "o": "lab:method/k-means",
+   "anchor": "#old",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/fish-k3",
+   "p": "lab:supports",
+   "o": "lab:concept/convergence",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/inertia-not-for-k",
+   "p": "lab:raises",
+   "o": "lab:question/how-choose-k",
+   "anchor": "#duel",
+   "confidence": "high"
+  }
+ ]
+}

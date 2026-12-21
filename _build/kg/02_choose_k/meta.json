@@ -1,0 +1,39 @@
+{
+ "title": "K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣",
+ "number": "2부",
+ "series": "K-평균 연구실",
+ "about": [
+  "lab:topic/clustering",
+  "lab:method/elbow",
+  "lab:method/k-means-plus-plus",
+  "lab:concept/silhouette"
+ ],
+ "basedOn": [
+  "arthur2007kmeanspp",
+  "rousseeuw1987silhouettes"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-22",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/kmeans_clustering_lab/02_choose_k.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣. K-평균 연구실 2부, v1.0."
+}

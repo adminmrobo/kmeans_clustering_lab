@@ -1,0 +1,232 @@
+[
+ {
+  "id": "lloyd1982least",
+  "type": "article-journal",
+  "title": "Least squares quantization in PCM",
+  "author": [
+   {
+    "family": "Lloyd",
+    "given": "Stuart P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1982
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Information Theory",
+  "lab": {
+   "work": "lab:work/lloyd1982least",
+   "role": "primary",
+   "supports": [
+    "lab:claim/lloyd-1957"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "macqueen1967some",
+  "type": "paper-conference",
+  "title": "Some methods for classification and analysis of multivariate observations",
+  "author": [
+   {
+    "family": "MacQueen",
+    "given": "James"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1967
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability",
+  "lab": {
+   "work": "lab:work/macqueen1967some",
+   "role": "primary",
+   "supports": [
+    "lab:claim/macqueen-name"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "steinhaus1956division",
+  "type": "article-journal",
+  "title": "Sur la division des corps matériels en parties",
+  "author": [
+   {
+    "family": "Steinhaus",
+    "given": "Hugo"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1956
+    ]
+   ]
+  },
+  "container-title": "Bulletin de l'Académie Polonaise des Sciences",
+  "lab": {
+   "work": "lab:work/steinhaus1956division",
+   "role": "background",
+   "supports": [
+    "lab:claim/steinhaus-1956"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "jain2010data",
+  "type": "article-journal",
+  "title": "Data clustering: 50 years beyond K-means",
+  "author": [
+   {
+    "family": "Jain",
+    "given": "Anil K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Pattern Recognition Letters",
+  "lab": {
+   "work": "lab:work/jain2010data",
+   "role": "background",
+   "supports": [
+    "lab:claim/still-used"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "jegou2011product",
+  "type": "article-journal",
+  "title": "Product quantization for nearest neighbor search",
+  "author": [
+   {
+    "family": "Jégou",
+    "given": "Hervé"
+   },
+   {
+    "family": "Douze",
+    "given": "Matthijs"
+   },
+   {
+    "family": "Schmid",
+    "given": "Cordelia"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "lab": {
+   "work": "lab:work/jegou2011product",
+   "role": "background",
+   "supports": [
+    "lab:claim/still-used"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sculley2010web",
+  "type": "paper-conference",
+  "title": "Web-scale k-means clustering",
+  "author": [
+   {
+    "family": "Sculley",
+    "given": "D."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "WWW",
+  "lab": {
+   "work": "lab:work/sculley2010web",
+   "role": "background",
+   "supports": [
+    "lab:claim/still-used"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

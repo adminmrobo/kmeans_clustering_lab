@@ -11,11 +11,12 @@
 </style>
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 비전공자판 v1.0 (2026-12-22)</div>
+<div class="kicker">K-평균 연구실 · 비전공자판 v1.1 (2026-12-23)</div>
 <h1>K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기</h1>
 <p class="q">이름표가 하나도 없는 데이터를, 컴퓨터는 어떻게 몇 개의 무리로 나눌까? 그리고 그 결과를 어떻게 믿을까?</p>
-<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2부 + 실전 연습장 · 실험 도구 10개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2부 + 실전 연습장 · 실험 도구 10개와 대결 도구 2개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
 <say who="doc" e="e08">이 시리즈는 두 팀의 대결로 진행합니다. 주판봇이 이끄는 USER팀은 빨리 결론을 내고, 초파리 연구원이 이끄는 초파리와 features팀은 X1·X2·X3과 함께 반례를 찾고, 숫자를 확인하고, 조건을 바꿔 봅니다. 저는 심판이에요. 판정 전에 여러분도 어느 팀이 맞을지 골라 보세요.</say>
+<div class="recap" id="boss"><b>팀장이 물어볼 5가지 — K-평균 결과를 받았을 때.</b> ① 단위를 맞췄나(표준화)? ② 출발점을 바꿔 몇 번 돌렸나(k-means++, 보통 10번)? ③ K는 왜 그 숫자인가(엘보·실루엣·운영할 수 있는 무리 수)? ④ 무리마다 실제로 누가 들었나(대표 사례 몇 개)? ⑤ 그림으로 모양을 봤나? 자세한 이유는 <a href="02_choose_k.html#duel">2부 대결 뒤 AI 판단 코너</a>와 <a href="02_choose_k.html#sum">점검표</a>에 있습니다.</div>
 </div></header>
 <main class="wrap">
 <section class="level" id="list" style="padding-top:48px">
@@ -49,6 +50,8 @@
 <h2>자료와 함께 볼 곳</h2>
 <ul>
 <li>물고기 데이터: Fish Market (Kaggle 공개 데이터). 원본 159마리 중 무게가 0으로 기록된 1마리를 뺀 158마리.</li>
+<li>원자료 인포그래픽 「9 K-Means Concepts Every Developer Should Know」 9장(영문): <b>출처 확인 중</b>입니다. 저자가 받은 자료로, 원저작자를 확인하지 못했습니다. 이 시리즈는 그림을 옮겨 싣지 않고 내용 순서만 참고했으며, 숫자 예시는 모두 다시 계산했습니다(맞음 7곳, 바꿈 2곳 · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/docs/REVIEW.md">검산표</a>). 원저작자를 아시면 알려 주세요.</li>
+<li>직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북(파이썬)</a> · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/data/fish_market_158.csv">물고기 158마리 CSV</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a></li>
 <li>함께 보기: <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a> · <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">거리 기반 분류(KNN·SVM)</a> · <a href="https://adminmrobo.github.io/neuron_reaction/">뉴런 반응 연구실</a></li>
 <li>저장소: <a href="https://github.com/adminmrobo/kmeans_clustering_lab">GitHub · kmeans_clustering_lab</a></li>
 </ul>

@@ -55,9 +55,11 @@
 <div class="group" id="fsD"><span class="glabel">묶을 숫자</span><button class="bt" data-v="shape" aria-pressed="true">체형</button><button class="bt" data-v="size" aria-pressed="false">크기</button><button class="bt" data-v="both" aria-pressed="false">체형 + 크기</button></div>
 <div class="group" id="fsS"><span class="glabel">단위</span><button class="bt" data-v="raw" aria-pressed="false">그대로</button><button class="bt" data-v="std" aria-pressed="true">표준화</button></div>
 <label class="group"><span class="glabel">라인 수 K</span><input type="range" id="fsK" min="2" max="7" value="2"><span class="val" id="fsKV">2</span></label></div></div>
+<div class="recap"><b>처음 오셨다면 이 순서로.</b> ① 라인 수 K를 3으로 옮기고 아래 표의 "든 물고기"를 읽어 보세요. ② 묶을 숫자를 "크기"로 바꿔 표가 어떻게 달라지는지 보세요. ③ 단위를 "그대로"로 바꾸고 도미가 몇 라인에 흩어지는지 보세요. 그다음 미션에 도전합니다.</div>
 <div class="cards" id="fsCards"></div>
+<p class="calm">실루엣은 같은 단위 설정끼리만 비교하세요. 단위 그대로와 표준화는 거리를 재는 "자"가 달라서, 단위 그대로의 점수가 더 높게 나와도 더 좋은 묶음이라는 뜻이 아닙니다(<a href="../02_choose_k.html#lv4">2부 4단계</a>).</p>
 <div class="graphs"><div class="cwrap"><canvas id="fsG1" aria-label="물고기 묶음 그림"></canvas></div><div class="cwrap"><canvas id="fsG2" aria-label="K별 평균 실루엣"></canvas></div></div>
-<div class="legend"><span>왼쪽: 키 비율 × 무게 위에 묶음 색(별 = 묶음 평균)</span><span><i style="background:#2563eb"></i>오른쪽: 지금 설정의 K별 평균 실루엣(주황 점 = 내 선택)</span></div>
+<div class="legend"><span>왼쪽: 키 비율 × 무게 위에 묶음 색과 모양(별 = 묶음 평균)</span><span><i style="background:#2563eb"></i>오른쪽: 지금 설정의 K별 평균 실루엣(주황 점 = 내 선택)</span></div>
 <div class="tb"><table id="fsTab"></table></div>
 <div class="voices" id="fsVoice"></div>
 <h3>미션</h3>
@@ -74,9 +76,11 @@
 <div class="me"><h4>내 결정 (파랑)</h4>
 <div class="group" id="shS"><span class="glabel">단위</span><button class="bt" data-v="raw" aria-pressed="true">그대로</button><button class="bt" data-v="std" aria-pressed="false">표준화</button></div>
 <label class="group"><span class="glabel">무리 수 K</span><input type="range" id="shK" min="2" max="6" value="2"><span class="val" id="shKV">2</span></label></div></div>
+<div class="recap"><b>처음 오셨다면 이 순서로.</b> ① 단위를 "표준화"로 바꾸고 K를 3으로 옮겨 무리별 평균 고객을 읽어 보세요. ② 초록 상자에서 "들어온 달"을 눌러 법인 회원 6명이 생기면 무엇이 바뀌는지 보세요. ③ K를 하나 늘려 보세요.</div>
 <div class="cards" id="shCards"></div>
+<p class="calm">실루엣은 같은 단위 설정끼리만 비교하세요. 단위 그대로와 표준화는 거리를 재는 "자"가 달라서, 단위 그대로의 점수가 더 높게 나와도 더 좋은 묶음이라는 뜻이 아닙니다(<a href="../02_choose_k.html#lv4">2부 4단계</a>).</p>
 <div class="graphs"><div class="cwrap"><canvas id="shG1" aria-label="고객 묶음 그림"></canvas></div><div class="cwrap"><canvas id="shG2" aria-label="K별 관성과 실루엣"></canvas></div></div>
-<div class="legend"><span>왼쪽: 고객(■ = 법인 회원), 별 = 무리 평균 고객</span><span><i style="background:#2563eb"></i>오른쪽: K별 평균 실루엣 <i style="background:#9aa3b5"></i>관성(높이를 맞춰 줄인 값)</span></div>
+<div class="legend"><span>왼쪽: 고객(색과 모양 = 무리, 검은 동그라미로 두른 큰 표시 = 법인 회원), 별 = 무리 평균 고객</span><span><i style="background:#2563eb"></i>오른쪽: K별 평균 실루엣 <i style="background:#9aa3b5"></i>관성(높이를 맞춰 줄인 값)</span></div>
 <div class="tb"><table id="shTab"></table></div>
 <div class="voices" id="shVoice"></div>
 <h3>미션</h3>
@@ -93,6 +97,7 @@
 <div class="me"><h4>내 결정 (파랑)</h4>
 <label class="group"><span class="glabel">색 수 K</span><input type="range" id="phK" min="2" max="16" value="2"><span class="val" id="phKV">2</span></label>
 <div class="group" id="phI"><span class="glabel">출발점</span><button class="bt" data-v="pp" aria-pressed="true">k-means++</button><button class="bt" data-v="random" aria-pressed="false">무작위</button></div></div></div>
+<div class="recap"><b>처음 오셨다면 이 순서로.</b> ① 색 수 K를 2부터 하나씩 올리며 오른쪽 사진을 보세요. ② 성적표의 "해 색이 남았나"가 언제 "예"가 되는지 보세요. ③ K = 8과 K = 16의 오차를 비교해 보세요.</div>
 <div class="cards" id="phCards"></div>
 <div class="pics"><figure><canvas id="phO" width="80" height="50" aria-label="원본 사진"></canvas><figcaption>원본</figcaption></figure><figure><canvas id="phR" width="80" height="50" aria-label="색을 줄인 사진"></canvas><figcaption id="phCap">K가지 색</figcaption></figure></div>
 <div class="pal" id="phPal"></div>
@@ -141,7 +146,7 @@ window.SCN={};
     var avg=KM.update(F.map(function(f){return [f.hr,f.w];}),r.lab,r.mix.map(function(){return [0,0];})); avg.forEach(function(a,i){ KM.star(P,a[0],a[1],KM.CLC[i],10); });
     var P2=new LAB.Plot(document.getElementById('fsG2'),{x0:1.5,x1:7.5,y0:0,y1:1,ratio:0.62,minH:240,maxH:340,xlab:'K',ylab:'평균 실루엣',gx:1}); P2.clear();
     var pts=[]; for(var k=2;k<=7;k++) pts.push([k,run(k).sil]); P2.line(pts,'#2563eb',2.4); pts.forEach(function(p){ P2.dot(p[0],p[1],p[0]===st.K?'#ea580c':'#2563eb',p[0]===st.K?7:4); });
-    document.getElementById('fsTab').innerHTML='<tr><th>라인</th><th>마릿수</th><th>든 물고기(정답표로 확인)</th></tr>'+r.mix.map(function(m,i){ return '<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+KM.CLC[i]+'"></i> '+(i+1)+'</td><td>'+sizes[i]+'</td><td>'+KM.mixText(m)+'</td></tr>'; }).join('');
+    document.getElementById('fsTab').innerHTML='<tr><th>라인</th><th>마릿수</th><th>든 물고기(정답표로 확인)</th></tr>'+r.mix.map(function(m,i){ return '<tr><td>'+KM.badge(i)+' '+(i+1)+'</td><td>'+sizes[i]+'</td><td>'+KM.mixText(m)+'</td></tr>'; }).join('');
     var dN={shape:'체형',size:'크기',both:'체형 + 크기'}[st.d], sN=st.s==='std'?'표준화':'단위 그대로';
     setVoices('fsVoice',[
       ['doc', r.sil>=0.65&&r.dom===1?'e10':'e09','박사', dN+', '+sN+', K = '+st.K+'. 평균 실루엣 '+r.sil.toFixed(3)+(r.dom===1?'에 도미가 한 라인에 모였어요. 포장 방식을 맞추기 좋습니다.':'인데 도미가 '+r.dom+'개 라인에 흩어졌어요. 점수와 쓸모를 따로 보세요.')],
@@ -179,12 +184,12 @@ window.SCN={};
     var r=run(st.K), R=rows();
     cards('shCards',[['평균 실루엣',r.sil.toFixed(3),r.sil>=0.6?'good':(r.sil<0.45?'bad':'')],['쿠폰 종류(K)',st.K+'개',st.K>5?'bad':''],['가장 작은 무리',Math.min.apply(null,r.sizes)+'명',Math.min.apply(null,r.sizes)<10?'bad':''],['두 성격이 섞인 무리',r.merged+'개',r.merged?'bad':'good']]);
     var P=new LAB.Plot(document.getElementById('shG1'),{x0:0,x1:st.vip?950:220,y0:0,y1:15,ratio:0.62,minH:240,maxH:340,xlab:'연 구매액(만 원)',ylab:'월 방문(회)'}); P.clear();
-    var c=P.ctx; c.save(); P.clip(); R.forEach(function(m,i){ var X=P.X(m.p),Y=P.Y(m.v); c.fillStyle=KM.CLC[r.lab[i]]; c.globalAlpha=0.8; c.beginPath(); if(m.t==='법인') c.rect(X-5,Y-5,10,10); else c.arc(X,Y,3.4,0,7); c.fill(); }); c.restore();
+    var c=P.ctx; c.save(); P.clip(); R.forEach(function(m,i){ var X=P.X(m.p),Y=P.Y(m.v); c.fillStyle=KM.CLC[r.lab[i]]; c.globalAlpha=0.8; KM.mark(c,X,Y,r.lab[i],m.t==='법인'?7:3.6); if(m.t==='법인'){ c.globalAlpha=1; c.strokeStyle='#1d2230'; c.lineWidth=2; c.beginPath(); c.arc(X,Y,11,0,7); c.stroke(); } }); c.restore();
     r.avg.forEach(function(a,i){ KM.star(P,a[0],a[1],KM.CLC[i],11); });
     var P2=new LAB.Plot(document.getElementById('shG2'),{x0:1.5,x1:6.5,y0:0,y1:1,ratio:0.62,minH:240,maxH:340,xlab:'K',ylab:'실루엣',gx:1}); P2.clear();
     var pts=[],ins=[]; for(var k=2;k<=6;k++){ var q=run(k); pts.push([k,q.sil]); ins.push([k,q.I]); } var mx=Math.max.apply(null,ins.map(function(p){return p[1];}));
     P2.line(ins.map(function(p){return [p[0],p[1]/mx*0.95];}),'#9aa3b5',2,[5,4]); P2.line(pts,'#2563eb',2.4); pts.forEach(function(p){ P2.dot(p[0],p[1],p[0]===st.K?'#ea580c':'#2563eb',p[0]===st.K?7:4); });
-    document.getElementById('shTab').innerHTML='<tr><th>무리</th><th>인원</th><th>평균 고객</th></tr>'+r.avg.map(function(a,i){ return '<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+KM.CLC[i]+'"></i> '+(i+1)+(i===r.vipOnly?' (법인만)':'')+'</td><td>'+r.sizes[i]+'명</td><td>연 '+a[0].toFixed(0)+'만 원 · 월 '+a[1].toFixed(1)+'회</td></tr>'; }).join('');
+    document.getElementById('shTab').innerHTML='<tr><th>무리</th><th>인원</th><th>평균 고객</th></tr>'+r.avg.map(function(a,i){ return '<tr><td>'+KM.badge(i)+' '+(i+1)+(i===r.vipOnly?' (법인만)':'')+'</td><td>'+r.sizes[i]+'명</td><td>연 '+a[0].toFixed(0)+'만 원 · 월 '+a[1].toFixed(1)+'회</td></tr>'; }).join('');
     setVoices('shVoice',[
       ['doc', r.merged?'e09':'e10','박사', r.merged?'성격이 다른 고객이 한 무리에 섞였어요. 한 쿠폰으로는 둘 다 만족시키기 어렵습니다.':'무리마다 성격이 뚜렷해요. 평균 고객을 보고 쿠폰을 정하면 됩니다.'],
       ['asst','e07','조수(하루)', st.s==='raw'?'단위 그대로라 구매액(수십~수백)이 방문 횟수(몇 회)보다 거리를 훨씬 크게 좌우해요.':'표준화해서 구매액과 방문 횟수가 비슷하게 영향을 줘요.'],

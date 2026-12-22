@@ -1,7 +1,7 @@
 <!--META {"title": "K-평균 연구실 2부 · K 고르기와 결과 판정", "ctitle": "K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣", "file": "02_choose_k.html", "og": "og_02.jpg", "cite": "2부 K는 몇 개가 좋을까", "desc": "K-평균의 K를 고르는 엘보 방법, 단위 맞추기(표준화), 출발점을 고르는 k-means++, 실루엣 점수, 둥근 덩어리 가정의 한계를 물고기 158마리 데이터와 실험 도구 다섯 개로 확인하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 2부 (비전공자판 v1.0)</div>
+<div class="kicker">K-평균 연구실 · 2부 (비전공자판 v1.1)</div>
 <h1>K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣</h1>
 <p class="q">관성만으로 K를 못 고른다면, 무엇을 보고 고르고 결과를 믿어도 될지 어떻게 판단할까?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-22 · 읽는 시간 약 30분 · 실험 도구 5개 · <a href="01_kmeans.html">1부</a>에서 이어집니다</p>
@@ -169,7 +169,7 @@
 <say who="asst" e="e07">두 방법으로 200번씩 돌려 "높은 곳에서 멈춘 횟수"를 셉니다.</say>
 </div>
 <div class="tool"><h3><span class="badge">도구 3</span>출발점 200번 대결 (물고기 체형, K 고르기)</h3>
-<p class="how">K를 고르고 "200번씩 돌리기"를 누르세요. 출발점만 바꿔 각각 끝까지 돌리고, 가장 낮은 관성보다 눈에 띄게 높은 곳(+5% 이상)에서 멈춘 횟수를 셉니다.</p>
+<p class="how">K를 고르고 "200번씩 돌리기"를 누르세요. 출발점만 바꿔 각각 끝까지 돌리고, 가장 낮은 관성보다 눈에 띄게 높은 곳(+5% 이상)에서 멈춘 횟수를 셉니다. 5%는 "반올림 차이가 아니라 다른 답에서 멈췄다"를 가르려고 이 페이지에서 정한 기준입니다. 물고기 체형 K = 3에서는 멈춘 관성이 45.9 근처 아니면 124.7처럼 크게 갈려서, 기준을 1%로 하든 10%로 하든 횟수가 같습니다.</p>
 <div class="ctrl"><div class="group" id="i3k"><span class="glabel">K</span><button class="bt" data-v="3" aria-pressed="true">3</button><button class="bt" data-v="4" aria-pressed="false">4</button><button class="bt" data-v="5" aria-pressed="false">5</button></div><button class="bt primary" id="i3go">200번씩 돌리기</button></div>
 <div class="readout"><div class="bad">무작위 출발 · 높게 멈춤<b id="i3r">-</b></div><div class="good">k-means++ · 높게 멈춤<b id="i3p">-</b></div><div>가장 낮은 관성<b id="i3lo">-</b></div></div>
 <div class="cwrap"><canvas id="cv3" aria-label="두 출발 방법의 멈춘 관성 분포"></canvas></div>
@@ -225,6 +225,7 @@
 <p class="msg" id="s4msg">"K = 2~8 재기"를 눌러 주세요.</p>
 <p class="lim">이 단계의 한계: 실루엣은 점끼리 거리를 모두 재야 해서 데이터가 수십만 개면 느립니다(일부만 뽑아 잽니다). 또 둥근 덩어리를 좋아하는 점수라서, 5단계처럼 구부러진 모양에서는 틀린 답을 좋게 볼 수 있습니다.</p>
 </div>
+<div class="recap"><b>실루엣은 같은 단위 설정끼리만 비교하세요.</b> 실루엣은 거리로 계산하므로, 단위를 그대로 둔 데이터와 표준화한 데이터는 "자"가 다릅니다. 예를 들어 체형 숫자를 단위 그대로 묶으면 K = 3 실루엣이 0.779로, 표준화한 0.673보다 높게 나옵니다. 그대로 두면 폭이 넓은 키 비율 하나로만 나누는 셈이라 쉽게 "잘 나뉜 것처럼" 보이기 때문이에요. 그래서 K는 <b>같은 설정 안에서</b> 실루엣을 비교해 고르고, 단위를 어떻게 할지는 점수가 아니라 2단계의 이유(숫자마다 영향이 비슷해야 함)로 정합니다.</div>
 <round no="4" title="실루엣도 K가 클수록 높아질까?" win="b" id="r4">
 <cu who="sia" e="e16">묶음이 많으면 더 딱 맞으니 실루엣도 올라가요.</cu>
 <cb who="x2" e="e09">재 보니 K = 3에서 가장 높고 그 뒤로 내려가.</cb>
@@ -335,6 +336,7 @@
 <say who="sia" e="e12">점검표는 제가 정리해 둘게요. 단위, 출발점, K, 모양, 뜻.</say>
 <say who="fly" e="e16">이제 실전이야. 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 돌려 보자.</say>
 <say who="doc" e="e08">마지막 장 「실전 연습장」에서 여러분이 운영자가 됩니다.</say>
+<p class="sub">직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a> (2부 내용은 노트북 5~8번 셀) · 숫자를 2~3개로 줄여 그림으로 보는 방법(PCA)은 <a href="https://adminmrobo.github.io/unsupervised_fish_lab/03_folding.html">비지도학습 물고기 연구실 3편</a>에서 다룹니다.</p>
 <div class="sernav"><a href="01_kmeans.html">← 1부</a><a href="index.html">목차</a><a class="now" href="practice/index.html">다음: 실전 연습장 →</a></div>
 </section>
 </main>
@@ -372,7 +374,7 @@ var SHAPE=prep(['hr','wr']), SIZE=prep(['w','L']);
     var tab='<tr><th>묶음</th><th>마릿수</th><th>무게 범위</th><th>키 비율 범위</th><th>든 물고기</th></tr>', mix=KM.mix(r.lab,3), widest=0;
     for(var c=0;c<3;c++){ var idx=[]; r.lab.forEach(function(l,i){ if(l===c) idx.push(i); }); var w=idx.map(function(i){return F[i].w;}), h=idx.map(function(i){return F[i].hr;});
       var hmin=Math.min.apply(null,h), hmax=Math.max.apply(null,h); if(idx.length>widest){ widest=idx.length; document.getElementById('s2r').textContent=hmin.toFixed(1)+' ~ '+hmax.toFixed(1)+'%'; }
-      tab+='<tr><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+KM.CLC[c]+'"></i> '+(c+1)+'</td><td>'+idx.length+'</td><td>'+Math.min.apply(null,w)+' ~ '+Math.max.apply(null,w)+'g</td><td>'+hmin.toFixed(1)+' ~ '+hmax.toFixed(1)+'%</td><td>'+KM.mixText(mix[c])+'</td></tr>'; }
+      tab+='<tr><td>'+KM.badge(c)+' '+(c+1)+'</td><td>'+idx.length+'</td><td>'+Math.min.apply(null,w)+' ~ '+Math.max.apply(null,w)+'g</td><td>'+hmin.toFixed(1)+' ~ '+hmax.toFixed(1)+'%</td><td>'+KM.mixText(mix[c])+'</td></tr>'; }
     document.getElementById('s2tab').innerHTML=tab;
     var spread=mix.filter(function(m){return m['도미'];}).length; document.getElementById('s2b').textContent=spread+'개';
     var m=document.getElementById('s2msg');

@@ -36,7 +36,7 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
         if n['type'] == 'Claim':
             for s in n.get('source', []): E.append((n['id'], 'assertedIn', 'lab:work/' + s['ref'], n['anchor']))
     E += edges
-    kg = {'version': '1.0', 'page': slug, 'nodes': nodes,
+    kg = {'version': '1.1', 'page': slug, 'nodes': nodes,
           'edges': [{'s': s, 'p': 'lab:' + p, 'o': o, 'anchor': a, 'confidence': 'high'} for (s, p, o, a) in E]}
     R = []
     for r in refs:
@@ -48,9 +48,9 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
                   'checkedBy': '저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)', 'checkedSource': 'page'}})
     meta = {'title': title, 'number': number, 'series': 'K-평균 연구실', 'about': about, 'basedOn': basis, 'educationalLevel': '입문',
             'creator': [{'name': '안상선', 'role': 'author'}], 'contributor': [{'name': 'AI 보조 제작', 'role': 'assistant'}],
-            'date': '2026-12-22', 'version': '1.0', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/kmeans_clustering_lab/' + slug + '.html',
+            'date': '2026-12-22', 'version': '1.1', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/kmeans_clustering_lab/' + slug + '.html',
             'registry': 'KG_00_registry 0.2', 'learningResourceType': 'interactive explainer', 'seeAlso': '',
-            'suggestedCitation': f'안상선 (2026). {title}. K-평균 연구실 {number}, v1.0.'}
+            'suggestedCitation': f'안상선 (2026). {title}. K-평균 연구실 {number}, v1.1.'}
     d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
     for n_, o in (('kg.json', kg), ('refs.json', R), ('meta.json', meta)):
         json.dump(o, open(os.path.join(d, n_), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

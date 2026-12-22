@@ -26,7 +26,7 @@
   }
  ],
  "date": "2026-12-22",
- "version": "1.0",
+ "version": "1.1",
  "language": [
   "ko"
  ],
@@ -35,5 +35,5 @@
  "registry": "KG_00_registry 0.2",
  "learningResourceType": "interactive explainer",
  "seeAlso": "",
- "suggestedCitation": "안상선 (2026). K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기. K-평균 연구실 1부, v1.0."
+ "suggestedCitation": "안상선 (2026). K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기. K-평균 연구실 1부, v1.1."
 }

@@ -43,7 +43,20 @@ K.mixText = function(m){ return Object.keys(m).sort(function(a,b){return m[b]-m[
 K.star = function(P,x,y,color,r,hollow){ var c=P.ctx,X=P.X(x),Y=P.Y(y); r=r||11; c.save(); c.beginPath();
   for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; c.lineTo(X+rr*Math.cos(a),Y+rr*Math.sin(a)); } c.closePath();
   if(hollow){ c.fillStyle='#fff'; c.fill(); c.strokeStyle=color; c.lineWidth=2; c.stroke(); } else { c.fillStyle=color; c.fill(); c.strokeStyle='#1d2230'; c.lineWidth=1.4; c.stroke(); } c.restore(); };
-/* 산점도: pts=[[x,y]], lab=묶음 번호(없으면 회색) */
-K.scatter = function(P,pts,lab,r){ var c=P.ctx; c.save(); P.clip(); for(var i=0;i<pts.length;i++){ c.beginPath(); c.fillStyle = lab ? K.CLC[lab[i]%K.CLC.length] : '#9aa3b5'; c.globalAlpha=0.85; c.arc(P.X(pts[i][0]),P.Y(pts[i][1]),r||4,0,7); c.fill(); } c.restore(); };
+/* 묶음 모양: 색을 구별하기 어려워도 알아보도록 묶음마다 모양을 다르게 */
+K.SHN=['●','■','▲','◆','▼','✚','⬟','✖'];
+K.mark = function(c,X,Y,k,r){ r=r||4; c.beginPath(); var t=k%8;
+  if(t===0){ c.arc(X,Y,r,0,7); }
+  else if(t===1){ c.rect(X-r*0.9,Y-r*0.9,r*1.8,r*1.8); }
+  else if(t===2){ c.moveTo(X,Y-r*1.15); c.lineTo(X+r*1.05,Y+r*0.8); c.lineTo(X-r*1.05,Y+r*0.8); c.closePath(); }
+  else if(t===3){ c.moveTo(X,Y-r*1.2); c.lineTo(X+r*1.1,Y); c.lineTo(X,Y+r*1.2); c.lineTo(X-r*1.1,Y); c.closePath(); }
+  else if(t===4){ c.moveTo(X,Y+r*1.15); c.lineTo(X+r*1.05,Y-r*0.8); c.lineTo(X-r*1.05,Y-r*0.8); c.closePath(); }
+  else if(t===5){ var w=r*0.45; c.rect(X-w,Y-r*1.1,w*2,r*2.2); c.rect(X-r*1.1,Y-w,r*2.2,w*2); }
+  else if(t===6){ for(var i=0;i<5;i++){ var a=-Math.PI/2+i*2*Math.PI/5; c.lineTo(X+r*1.1*Math.cos(a),Y+r*1.1*Math.sin(a)); } c.closePath(); }
+  else { c.save(); c.translate(X,Y); c.rotate(Math.PI/4); var w2=r*0.45; c.rect(-w2,-r*1.1,w2*2,r*2.2); c.rect(-r*1.1,-w2,r*2.2,w2*2); c.restore(); }
+  c.fill(); };
+K.badge = function(k){ return '<span style="color:'+K.CLC[k%K.CLC.length]+';font-weight:700">'+K.SHN[k%8]+'</span>'; };
+/* 산점도: pts=[[x,y]], lab=묶음 번호(없으면 회색 점) */
+K.scatter = function(P,pts,lab,r){ var c=P.ctx; c.save(); P.clip(); c.globalAlpha=0.85; for(var i=0;i<pts.length;i++){ c.fillStyle = lab ? K.CLC[lab[i]%K.CLC.length] : '#9aa3b5'; K.mark(c,P.X(pts[i][0]),P.Y(pts[i][1]),lab?lab[i]:0,r||4); } c.restore(); };
 K.fmt = function(v,d){ return (+v).toFixed(d==null?1:d); };
 })();

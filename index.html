@@ -263,11 +263,12 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 <div class="lab"><span class="u">주판봇 USER팀</span><span class="j">심판 · 박사</span><span class="b">초파리와 features팀</span></div>
 </div>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 비전공자판 v1.0 (2026-12-22)</div>
+<div class="kicker">K-평균 연구실 · 비전공자판 v1.1 (2026-12-23)</div>
 <h1>K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기</h1>
 <p class="q">이름표가 하나도 없는 데이터를, 컴퓨터는 어떻게 몇 개의 무리로 나눌까? 그리고 그 결과를 어떻게 믿을까?</p>
-<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2부 + 실전 연습장 · 실험 도구 10개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2부 + 실전 연습장 · 실험 도구 10개와 대결 도구 2개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
 <div class="say " data-team="j"><img class="who" data-s="doc_e08" alt="박사" width="62" height="62"><div><div class="name doc">박사<small class="j">심판</small></div><p>이 시리즈는 두 팀의 대결로 진행합니다. 주판봇이 이끄는 USER팀은 빨리 결론을 내고, 초파리 연구원이 이끄는 초파리와 features팀은 X1·X2·X3과 함께 반례를 찾고, 숫자를 확인하고, 조건을 바꿔 봅니다. 저는 심판이에요. 판정 전에 여러분도 어느 팀이 맞을지 골라 보세요.</p></div></div>
+<div class="recap" id="boss"><b>팀장이 물어볼 5가지 — K-평균 결과를 받았을 때.</b> ① 단위를 맞췄나(표준화)? ② 출발점을 바꿔 몇 번 돌렸나(k-means++, 보통 10번)? ③ K는 왜 그 숫자인가(엘보·실루엣·운영할 수 있는 무리 수)? ④ 무리마다 실제로 누가 들었나(대표 사례 몇 개)? ⑤ 그림으로 모양을 봤나? 자세한 이유는 <a href="02_choose_k.html#duel">2부 대결 뒤 AI 판단 코너</a>와 <a href="02_choose_k.html#sum">점검표</a>에 있습니다.</div>
 </div></header>
 <main class="wrap">
 <section class="level" id="list" style="padding-top:48px">
@@ -313,6 +314,8 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 <h2>자료와 함께 볼 곳</h2>
 <ul>
 <li>물고기 데이터: Fish Market (Kaggle 공개 데이터). 원본 159마리 중 무게가 0으로 기록된 1마리를 뺀 158마리.</li>
+<li>원자료 인포그래픽 「9 K-Means Concepts Every Developer Should Know」 9장(영문): <b>출처 확인 중</b>입니다. 저자가 받은 자료로, 원저작자를 확인하지 못했습니다. 이 시리즈는 그림을 옮겨 싣지 않고 내용 순서만 참고했으며, 숫자 예시는 모두 다시 계산했습니다(맞음 7곳, 바꿈 2곳 · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/docs/REVIEW.md">검산표</a>). 원저작자를 아시면 알려 주세요.</li>
+<li>직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북(파이썬)</a> · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/data/fish_market_158.csv">물고기 158마리 CSV</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a></li>
 <li>함께 보기: <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a> · <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">거리 기반 분류(KNN·SVM)</a> · <a href="https://adminmrobo.github.io/neuron_reaction/">뉴런 반응 연구실</a></li>
 <li>저장소: <a href="https://github.com/adminmrobo/kmeans_clustering_lab">GitHub · kmeans_clustering_lab</a></li>
 </ul>
@@ -320,8 +323,8 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 </main>
 
 <footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2026-12-22 · v1.0 (비전공자판)</p>
-<p>인용: 안상선 (2026). 목차. K-평균 연구실, v1.0. https://adminmrobo.github.io/kmeans_clustering_lab/index.html</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2026-12-22 · v1.1 (비전공자판)</p>
+<p>인용: 안상선 (2026). 목차. K-평균 연구실, v1.1. https://adminmrobo.github.io/kmeans_clustering_lab/index.html</p>
 <p>모든 계산과 그림은 이 페이지 안에서 직접 합니다(시드 고정). 물고기 데이터: Fish Market(Kaggle 공개 데이터, 원본 159마리 중 무게 0인 1마리를 뺀 158마리). 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 실전 연습장의 사업장 숫자는 교육용 예시이며 경영 권고가 아닙니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>
@@ -640,8 +643,21 @@ K.mixText = function(m){ return Object.keys(m).sort(function(a,b){return m[b]-m[
 K.star = function(P,x,y,color,r,hollow){ var c=P.ctx,X=P.X(x),Y=P.Y(y); r=r||11; c.save(); c.beginPath();
   for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; c.lineTo(X+rr*Math.cos(a),Y+rr*Math.sin(a)); } c.closePath();
   if(hollow){ c.fillStyle='#fff'; c.fill(); c.strokeStyle=color; c.lineWidth=2; c.stroke(); } else { c.fillStyle=color; c.fill(); c.strokeStyle='#1d2230'; c.lineWidth=1.4; c.stroke(); } c.restore(); };
-/* 산점도: pts=[[x,y]], lab=묶음 번호(없으면 회색) */
-K.scatter = function(P,pts,lab,r){ var c=P.ctx; c.save(); P.clip(); for(var i=0;i<pts.length;i++){ c.beginPath(); c.fillStyle = lab ? K.CLC[lab[i]%K.CLC.length] : '#9aa3b5'; c.globalAlpha=0.85; c.arc(P.X(pts[i][0]),P.Y(pts[i][1]),r||4,0,7); c.fill(); } c.restore(); };
+/* 묶음 모양: 색을 구별하기 어려워도 알아보도록 묶음마다 모양을 다르게 */
+K.SHN=['●','■','▲','◆','▼','✚','⬟','✖'];
+K.mark = function(c,X,Y,k,r){ r=r||4; c.beginPath(); var t=k%8;
+  if(t===0){ c.arc(X,Y,r,0,7); }
+  else if(t===1){ c.rect(X-r*0.9,Y-r*0.9,r*1.8,r*1.8); }
+  else if(t===2){ c.moveTo(X,Y-r*1.15); c.lineTo(X+r*1.05,Y+r*0.8); c.lineTo(X-r*1.05,Y+r*0.8); c.closePath(); }
+  else if(t===3){ c.moveTo(X,Y-r*1.2); c.lineTo(X+r*1.1,Y); c.lineTo(X,Y+r*1.2); c.lineTo(X-r*1.1,Y); c.closePath(); }
+  else if(t===4){ c.moveTo(X,Y+r*1.15); c.lineTo(X+r*1.05,Y-r*0.8); c.lineTo(X-r*1.05,Y-r*0.8); c.closePath(); }
+  else if(t===5){ var w=r*0.45; c.rect(X-w,Y-r*1.1,w*2,r*2.2); c.rect(X-r*1.1,Y-w,r*2.2,w*2); }
+  else if(t===6){ for(var i=0;i<5;i++){ var a=-Math.PI/2+i*2*Math.PI/5; c.lineTo(X+r*1.1*Math.cos(a),Y+r*1.1*Math.sin(a)); } c.closePath(); }
+  else { c.save(); c.translate(X,Y); c.rotate(Math.PI/4); var w2=r*0.45; c.rect(-w2,-r*1.1,w2*2,r*2.2); c.rect(-r*1.1,-w2,r*2.2,w2*2); c.restore(); }
+  c.fill(); };
+K.badge = function(k){ return '<span style="color:'+K.CLC[k%K.CLC.length]+';font-weight:700">'+K.SHN[k%8]+'</span>'; };
+/* 산점도: pts=[[x,y]], lab=묶음 번호(없으면 회색 점) */
+K.scatter = function(P,pts,lab,r){ var c=P.ctx; c.save(); P.clip(); c.globalAlpha=0.85; for(var i=0;i<pts.length;i++){ c.fillStyle = lab ? K.CLC[lab[i]%K.CLC.length] : '#9aa3b5'; K.mark(c,P.X(pts[i][0]),P.Y(pts[i][1]),lab?lab[i]:0,r||4); } c.restore(); };
 K.fmt = function(v,d){ return (+v).toFixed(d==null?1:d); };
 })();
 

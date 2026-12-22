@@ -1,7 +1,7 @@
 <!--META {"title": "K-평균 연구실 1부 · 묶는 원리", "ctitle": "K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기", "file": "01_kmeans.html", "og": "og_01.jpg", "cite": "1부 K-평균은 어떻게 묶을까", "desc": "정답표 없이 비슷한 것끼리 묶는 K-평균 군집을, 물고기 158마리의 체형 데이터와 실험 도구 다섯 개로 직접 돌려 보며 배우는 비전공자용 해설. 중심점, 거리로 배정, 평균으로 옮기기, 반복과 관성까지.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#cast\">팀 소개</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#old\">오래된 이유</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 1부 (비전공자판 v1.0)</div>
+<div class="kicker">K-평균 연구실 · 1부 (비전공자판 v1.1)</div>
 <h1>K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기</h1>
 <p class="q">정답표가 하나도 없는데, 컴퓨터는 무엇을 보고 비슷한 것끼리 묶을까?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-22 · 읽는 시간 약 30분 · 실험 도구 5개 · 물고기 158마리</p>
@@ -21,6 +21,7 @@
 <div><b>업무에서는</b><p>고객을 구매 습관으로 몇 무리로 나누거나, 비슷한 상품·민원을 묶거나, 사진의 색을 몇 가지로 줄일 때 씁니다. 70년 가까이 된 방법인데 지금도 현역입니다.</p></div>
 </div>
 <p class="calm">코드·수식을 몰라도 됩니다. 버튼을 누르고 슬라이더를 움직이며 따라오시면 됩니다.</p>
+<div class="recap" id="boss"><b>팀장이 물어볼 5가지 — K-평균 결과를 받았을 때.</b> ① 단위를 맞췄나(표준화)? ② 출발점을 바꿔 몇 번 돌렸나(k-means++, 보통 10번)? ③ K는 왜 그 숫자인가(엘보·실루엣·운영할 수 있는 무리 수)? ④ 무리마다 실제로 누가 들었나(대표 사례 몇 개)? ⑤ 그림으로 모양을 봤나? 자세한 이유는 <a href="02_choose_k.html#duel">2부 대결 뒤 AI 판단 코너</a>와 <a href="02_choose_k.html#sum">점검표</a>에 있습니다.</div>
 <details class="abbr"><summary>이 페이지에 나오는 영어 이름 풀이 (눌러서 펼치기)</summary>
 <div class="tb"><table>
 <tr><th>이름</th><th>읽는 법</th><th>뜻</th></tr>
@@ -182,20 +183,20 @@
 <say who="asst" e="e07">아래 도구에서 새 물고기의 체형을 정하면, 세 중심점까지 거리가 바로 계산돼요.</say>
 </div>
 <div class="tool"><h3><span class="badge">도구 3</span>새 물고기 배정기</h3>
-<p class="how">새 물고기의 키 비율과 두께 비율을 움직여 보세요. 세 중심점(별)까지 거리를 재고, 가장 가까운 묶음 색으로 칠합니다. 배경 색은 "여기에 오면 어느 묶음인지"를 보여 줍니다.</p>
+<p class="how">새 물고기의 키 비율과 두께 비율을 움직여 보세요. 세 중심점(별)까지 거리를 재고, 가장 가까운 묶음 색으로 칠합니다. 배경 색은 "여기에 오면 어느 묶음인지"를 보여 줍니다. 거리는 실제 K-평균과 똑같이 단위를 맞춘(표준화한) 숫자로 잽니다(2부 2단계).</p>
 <div class="ctrl">
-<label class="group"><span class="glabel">키 비율(%)</span><input type="range" id="t3h" min="14" max="45" step="0.5" value="32"><span class="val" id="t3hV">32</span></label>
+<label class="group"><span class="glabel">키 비율(%)</span><input type="range" id="t3h" min="14" max="45" step="0.5" value="31"><span class="val" id="t3hV">31</span></label>
 <label class="group"><span class="glabel">두께 비율(%)</span><input type="range" id="t3w" min="8" max="21" step="0.5" value="14"><span class="val" id="t3wV">14</span></label>
 </div>
 <div class="readout" id="t3out"></div>
 <div class="cwrap"><canvas id="cv3" aria-label="세 중심점과 새 물고기, 배정 영역"></canvas></div>
 <p class="msg" id="t3msg"></p>
-<p class="lim">여기서는 단순하게 봤어요: 이 도구는 퍼센트 숫자 그대로 거리를 잽니다. 그런데 키 비율은 넓게(14~45%), 두께 비율은 좁게(9~21%) 퍼져 있어서 키 비율이 거리를 더 크게 좌우합니다. 실제로 돌릴 때는 단위를 맞춘 뒤 거리를 잽니다(2부 2단계). 이 단계의 한계: 경계선 바로 옆 점은 숫자가 조금만 흔들려도 묶음이 바뀝니다.</p>
+<p class="lim">읽는 법: 키 비율은 넓게(14~45%), 두께 비율은 좁게(9~21%) 퍼져 있어서, 퍼센트 그대로 재면 키 비율이 거리를 독차지합니다. 그래서 이 도구는 숫자마다 "평균에서 표준편차 몇 개만큼 떨어졌나"로 바꾼 뒤 거리를 잽니다. 표의 거리에는 단위가 없습니다(표준화 거리). 이 단계의 한계: 경계선 바로 옆 점은 숫자가 조금만 흔들려도 묶음이 바뀝니다.</p>
 </div>
 <round no="3" title="체형 숫자가 조금 바뀌면 묶음도 바뀔 수 있을까?" win="b">
 <cu who="robo" e="e16">한 번 정한 묶음은 안 바뀌어요.</cu>
-<cb who="x3" e="e09">두께 비율 14%에서 키 비율을 32%에서 34%로만 올려도 묶음이 바뀌어.</cb>
-<verdict e="e10">두께 비율 14%로 두고 키 비율을 32%에서 34%로 올리면, 보통 체형 묶음에서 높은 체형 묶음으로 넘어갑니다. 두 중심점 사이(약 32.8%)에 경계선이 있기 때문이에요. 경계 근처 결과는 확신하지 말고 함께 보고해야 합니다.</verdict>
+<cb who="x3" e="e09">두께 비율 14%에서 키 비율을 31%에서 33%로만 올려도 묶음이 바뀌어.</cb>
+<verdict e="e10">두께 비율 14%로 두고 키 비율을 31%에서 33%로 올리면, 보통 체형 묶음에서 높은 체형 묶음으로 넘어갑니다. 표준화한 거리로 재면 두 중심점 사이 약 31.8%에 경계선이 있기 때문이에요. 경계 근처 결과는 확신하지 말고 함께 보고해야 합니다.</verdict>
 </round>
 <div class="quiz"><quiz q="점 (4, 5)와 중심점 (1, 1) 사이 거리는?" ans="c" ok="√((4−1)² + (5−1)²) = √(9 + 16) = √25 = 5입니다." no="가로 차이 3, 세로 차이 4로 직각삼각형의 빗변을 구해 보세요."><o v="a">7</o><o v="b">25</o><o v="c">5</o></quiz></div>
 <details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>labels = kmeans.predict(new_fish)</code> — 이미 만든 중심점에 새 물고기를 가장 가까운 묶음으로 배정한다는 뜻입니다.</p></details>
@@ -364,6 +365,7 @@
 <say who="fly" e="e16">그 꺾인 곳이 2부의 출발점이야. K를 고르는 방법, 단위 맞추기, 출발점 고르기, 실루엣 점수까지.</say>
 <say who="asst" e="e12">2부 「K 고르기와 결과 판정」에서 만나요!</say>
 <say who="doc" e="e08">여기서 한 번 쉬어 가도 괜찮아요. 1부의 다섯 단계만 알아도 K-평균 결과표를 읽을 수 있습니다.</say>
+<p class="sub">직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a> · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/data/fish_market_158.csv">CSV</a> (1부 내용은 노트북 1~4번 셀)</p>
 <div class="sernav"><a href="index.html">목차</a><a class="now" href="02_choose_k.html">다음: 2부 K 고르기와 판정 →</a><a href="practice/index.html">실전 연습장</a></div>
 </section>
 </main>
@@ -428,7 +430,7 @@ var CEN3=null;
 (function(){
   var b=KM.best(Z,3,'pp',10,1); CEN3=b.C.map(toRaw).sort(function(a,b){return a[0]-b[0];});
   var NM=['가는 체형','보통 체형','높은 체형'], COL=['#15803d','#2563eb','#ea580c'], cv=document.getElementById('cv3');
-  function near(h,w){ var d=CEN3.map(function(c){return Math.hypot(h-c[0],w-c[1]);}); var k=0; for(var i=1;i<3;i++) if(d[i]<d[k]) k=i; return {d:d,k:k}; }
+  function near(h,w){ var z=toZ([h,w]); var d=CEN3.map(function(c){ var q=toZ(c); return Math.hypot(z[0]-q[0],z[1]-q[1]);}); var k=0; for(var i=1;i<3;i++) if(d[i]<d[k]) k=i; return {d:d,k:k}; }
   function draw(){
     var h=+document.getElementById('t3h').value, w=+document.getElementById('t3w').value, r=near(h,w);
     var P=new LAB.Plot(cv,BOX); P.clear(); var c=P.ctx, o=P.o, p=P.pad;
@@ -438,8 +440,8 @@ var CEN3=null;
     P.dot(h,w,COL[r.k],8);
     document.getElementById('t3out').innerHTML=CEN3.map(function(ce,i){ return '<div class="'+(i===r.k?'good':'')+'">'+NM[i]+' ('+ce[0].toFixed(1)+', '+ce[1].toFixed(1)+')까지<b>'+r.d[i].toFixed(2)+'</b></div>'; }).join('');
     var s=r.d.slice().sort(function(a,b){return a-b;}), m=document.getElementById('t3msg');
-    m.className= s[1]-s[0]<1?'msg bad':'msg ok';
-    m.textContent='가장 가까운 곳: '+NM[r.k]+' 묶음. '+(s[1]-s[0]<1?'두 번째로 가까운 곳과 거리 차이가 '+(s[1]-s[0]).toFixed(2)+'뿐이에요. 경계선 근처라 숫자가 조금만 흔들려도 묶음이 바뀝니다.':'두 번째로 가까운 곳보다 '+(s[1]-s[0]).toFixed(2)+'만큼 더 가까워서 비교적 확실합니다.');
+    m.className= s[1]-s[0]<0.3?'msg bad':'msg ok';
+    m.textContent='가장 가까운 곳: '+NM[r.k]+' 묶음. '+(s[1]-s[0]<0.3?'두 번째로 가까운 곳과 거리 차이가 '+(s[1]-s[0]).toFixed(2)+'뿐이에요. 경계선 근처라 숫자가 조금만 흔들려도 묶음이 바뀝니다.':'두 번째로 가까운 곳보다 '+(s[1]-s[0]).toFixed(2)+'만큼 더 가까워서 비교적 확실합니다.');
   }
   LAB.bindRange('t3h',draw); LAB.bindRange('t3w',draw); draw(); LAB.onResize(draw);
 })();

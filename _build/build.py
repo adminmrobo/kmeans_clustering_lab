@@ -115,7 +115,7 @@ def head(meta):
 <style>
 {CSS}
 </style>
-</head>
+<!-- px-fix v1 --><style id="px-fix">img{{image-rendering:auto!important}}</style><script id="px-fix-js">(function(){{var R=window.ResizeObserver;function f(i){{var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}}var ro=R?new R(function(es){{es.forEach(function(e){{f(e.target)}})}}):null;function a(i){{if(i.__px)return;i.__px=1;i.addEventListener("load",function(){{f(i)}});if(ro)ro.observe(i);f(i)}}function all(r){{(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}}function go(){{all();if(window.MutationObserver)new MutationObserver(function(ms){{ms.forEach(function(m){{m.addedNodes.forEach(function(n){{if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)}})}})}}).observe(document.documentElement,{{childList:true,subtree:true}});window.addEventListener("resize",function(){{document.querySelectorAll("img").forEach(f)}})}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}})();</script><!-- /px-fix --></head>
 <body>
 <div class="nojs" id="nojs" role="alert"><b>스크립트가 실행되지 않아 버튼·슬라이더·그림이 멈춰 있습니다.</b> 브라우저(크롬·사파리·엣지)로 <a href="{url}">{url}</a> 를 열어 주세요.</div><script>(function(){{var n=document.getElementById('nojs');if(n)n.parentNode.removeChild(n)}})();</script>
 <div id="prog"></div>
@@ -123,8 +123,8 @@ def head(meta):
 
 def footer(meta):
     return f'''<footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2026-12-22 · v1.0 (비전공자판)</p>
-<p>인용: 안상선 (2026). {meta['cite']}. K-평균 연구실, v1.0. {SITE}{meta['file']}</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2026-12-22 · v1.1 (비전공자판)</p>
+<p>인용: 안상선 (2026). {meta['cite']}. K-평균 연구실, v1.1. {SITE}{meta['file']}</p>
 <p>모든 계산과 그림은 이 페이지 안에서 직접 합니다(시드 고정). 물고기 데이터: Fish Market(Kaggle 공개 데이터, 원본 159마리 중 무게 0인 1마리를 뺀 158마리). 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 실전 연습장의 사업장 숫자는 교육용 예시이며 경영 권고가 아닙니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>

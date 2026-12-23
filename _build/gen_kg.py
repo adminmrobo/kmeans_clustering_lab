@@ -13,6 +13,9 @@ REFS = {
  'rousseeuw1987silhouettes': ('article-journal', 'Silhouettes: a graphical aid to the interpretation and validation of cluster analysis', [('Rousseeuw','Peter J.')], 1987, 'Journal of Computational and Applied Mathematics'),
  'jain2010data': ('article-journal', 'Data clustering: 50 years beyond K-means', [('Jain','Anil K.')], 2010, 'Pattern Recognition Letters'),
  'jegou2011product': ('article-journal', 'Product quantization for nearest neighbor search', [('Jégou','Hervé'),('Douze','Matthijs'),('Schmid','Cordelia')], 2011, 'IEEE Transactions on Pattern Analysis and Machine Intelligence'),
+ 'ward1963hierarchical': ('article-journal', 'Hierarchical grouping to optimize an objective function', [('Ward','Joe H.')], 1963, 'Journal of the American Statistical Association'),
+ 'ester1996density': ('paper-conference', 'A density-based algorithm for discovering clusters in large spatial databases with noise', [('Ester','Martin'),('Kriegel','Hans-Peter'),('Sander','Jörg'),('Xu','Xiaowei')], 1996, 'KDD'),
+ 'dempster1977maximum': ('article-journal', 'Maximum likelihood from incomplete data via the EM algorithm', [('Dempster','A. P.'),('Laird','N. M.'),('Rubin','D. B.')], 1977, 'Journal of the Royal Statistical Society, Series B'),
  'sculley2010web': ('paper-conference', 'Web-scale k-means clustering', [('Sculley','D.')], 2010, 'WWW'),
 }
 
@@ -36,7 +39,7 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
         if n['type'] == 'Claim':
             for s in n.get('source', []): E.append((n['id'], 'assertedIn', 'lab:work/' + s['ref'], n['anchor']))
     E += edges
-    kg = {'version': '1.1', 'page': slug, 'nodes': nodes,
+    kg = {'version': '1.2', 'page': slug, 'nodes': nodes,
           'edges': [{'s': s, 'p': 'lab:' + p, 'o': o, 'anchor': a, 'confidence': 'high'} for (s, p, o, a) in E]}
     R = []
     for r in refs:
@@ -48,9 +51,9 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
                   'checkedBy': '저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)', 'checkedSource': 'page'}})
     meta = {'title': title, 'number': number, 'series': 'K-평균 연구실', 'about': about, 'basedOn': basis, 'educationalLevel': '입문',
             'creator': [{'name': '안상선', 'role': 'author'}], 'contributor': [{'name': 'AI 보조 제작', 'role': 'assistant'}],
-            'date': '2026-12-22', 'version': '1.1', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/kmeans_clustering_lab/' + slug + '.html',
+            'date': '2026-12-23', 'version': '1.2', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/kmeans_clustering_lab/' + slug + '.html',
             'registry': 'KG_00_registry 0.2', 'learningResourceType': 'interactive explainer', 'seeAlso': '',
-            'suggestedCitation': f'안상선 (2026). {title}. K-평균 연구실 {number}, v1.1.'}
+            'suggestedCitation': f'안상선 (2026). {title}. K-평균 연구실 {number}, v1.2.'}
     d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
     for n_, o in (('kg.json', kg), ('refs.json', R), ('meta.json', meta)):
         json.dump(o, open(os.path.join(d, n_), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -134,3 +137,43 @@ page('02_choose_k','2부','K는 몇 개가 좋을까 — 엘보, 단위 맞추�
  [('lab:sim/p02-elbow','도구 1 엘보 그래프','#lv1',M+'elbow'),('lab:sim/p02-scale','도구 2 단위 맞추기 비교','#lv2',L+'scale-dominance'),('lab:sim/p02-init','도구 3 출발점 200번','#lv3',M+'k-means-plus-plus'),
   ('lab:sim/p02-sil','도구 4 실루엣','#lv4',C+'silhouette'),('lab:sim/p02-moons','도구 5 초승달','#lv5',L+'spherical-assumption'),('lab:sim/p02-duel','대결 정답표 맞대기','#duel',L+'cluster-not-label')],
  ['arthur2007kmeanspp','rousseeuw1987silhouettes'])
+
+page('03_other_methods','3부','K-평균이 못 묶는 모양은 누가 묶을까 — 계층 군집, DBSCAN, 가우스 혼합',
+ [T('clustering'),M+'hierarchical-clustering',M+'dbscan',M+'gmm'],
+ ['ward1963hierarchical','ester1996density','dempster1977maximum'],
+ [(M+'hierarchical-clustering','Method','계층 군집(병합형)','agglomerative hierarchical clustering','#lv1',2,'가장 가까운 두 묶음을 하나가 남을 때까지 합치고, 가계도를 원하는 높이에서 자른다.'),
+  (C+'dendrogram','Concept','덴드로그램(가계도)','dendrogram','#lv1',2,'합친 순서와 높이를 그린 나무 그림.'),
+  (C+'ward-linkage','Concept','Ward 연결','Ward linkage','#lv1',3,'합쳤을 때 관성이 가장 적게 느는 두 묶음을 합치는 규칙.'),
+  (M+'dbscan','Method','DBSCAN','DBSCAN','#lv2',2,'반경 eps 안 이웃이 min_samples 이상인 핵심점을 따라 묶음을 번지게 하고, 외딴 점은 잡음(−1)으로 둔다.'),
+  (C+'core-point','Concept','핵심점·경계점·잡음점','core, border and noise points','#lv2',2),
+  (M+'gmm','Method','가우스 혼합','Gaussian mixture model','#lv3',2,'종 모양 분포 K개의 섞임으로 보고 점마다 묶음별 확률을 준다.'),
+  (C+'soft-assignment','Concept','부드러운 배정(확률)','soft assignment','#lv3',2,'한 점의 묶음별 확률 합은 1.'),
+  (M+'em','Method','EM 반복','expectation-maximization','#lv3',3,'확률 계산과 평균·퍼짐 다시 계산을 번갈아 하는 반복.'),
+  (C+'outlier','Concept','튀는 값','outlier','#lv5',2,'무리와 동떨어진 값. 평균(중심점)을 끌어당긴다.'),
+  (M+'k-medoids','Method','K-메도이드','k-medoids','#lv5',3,None,'clustering','mentioned'),
+  (L+'eps-sensitivity','Limitation','eps에 민감함','sensitivity to eps','#lv2',2,'eps가 작으면 쪼개지고 크면 붙는다.'),
+  (L+'hier-cost','Limitation','계층 군집의 계산량','computational cost of hierarchical clustering','#lv1',2,'점 수의 제곱만큼 거리를 저장하고 세제곱에 가깝게 시간이 든다.'),
+  (L+'mean-outlier','Limitation','평균은 튀는 값에 끌려감','mean is sensitive to outliers','#lv5',2),
+  (AN+'family-tree','Analogy','족보 ↔ 계층 군집','family tree','#lv1',1),(AN+'festival','Analogy','축제 인파 지도 ↔ DBSCAN','festival crowd','#lv2',1),
+  (AN+'mixed-breed','Analogy','혼혈 견종 추정 ↔ 가우스 혼합','mixed-breed dog','#lv3',1),(AN+'toolbox','Analogy','공구 상자 ↔ 방법 고르기','toolbox','#lv4',1),(AN+'dinner-place','Analogy','회식 장소 평균 ↔ 튀는 값','team dinner place','#lv5',1),
+  (CL+'fish-ward-k3','Claim','물고기 체형 가계도는 K=3 아래에서 높이가 6.2→12.9로 크게 뛰고, 묶음은 K-평균과 대부분 같다(이 페이지 계산)','fish Ward K=3','#lv1',2),
+  (CL+'moons-dbscan','Claim','초승달 두 개는 DBSCAN(eps 0.25)이 100% 맞히고 K-평균은 76% 근처(이 페이지 계산)','moons DBSCAN','#lv2',2,None,'clustering','explained',['ester1996density']),
+  (CL+'long-gmm','Claim','길쭉한 덩어리에서는 가우스 혼합이 약 98%, K-평균이 약 60%를 맞힌다(이 페이지 계산)','elongated blobs GMM','#lv4',2,None,'clustering','explained',['dempster1977maximum']),
+  (CL+'ward-objective','Claim','Ward(1963)는 묶음 안 흩어짐 증가를 최소로 하는 합치기를 제안했다','Ward 1963','#lv1',3,None,'clustering','mentioned',['ward1963hierarchical']),
+  (Q+'which-method','Question','내 데이터에는 어떤 묶기 방법이 맞을까?','Which clustering method?','#sum',2)],
+ [(M+'hierarchical-clustering','broader',T('clustering'),'#lv1'),(M+'dbscan','broader',T('clustering'),'#lv2'),(M+'gmm','broader',T('clustering'),'#lv3'),(M+'k-medoids','broader',T('clustering'),'#lv5'),
+  (C+'dendrogram','partOf',M+'hierarchical-clustering','#lv1'),(C+'ward-linkage','partOf',M+'hierarchical-clustering','#lv1'),(C+'core-point','partOf',M+'dbscan','#lv2'),(C+'soft-assignment','partOf',M+'gmm','#lv3'),(M+'em','partOf',M+'gmm','#lv3'),
+  (C+'dendrogram','broader',T('clustering'),'#lv1'),(C+'ward-linkage','broader',T('clustering'),'#lv1'),(C+'core-point','broader',T('clustering'),'#lv2'),(C+'soft-assignment','broader',T('clustering'),'#lv3'),(M+'em','broader',T('clustering'),'#lv3'),(C+'outlier','broader',T('clustering'),'#lv5'),
+  (L+'eps-sensitivity','broader',T('clustering'),'#lv2'),(L+'hier-cost','broader',T('clustering'),'#lv1'),(L+'mean-outlier','broader',T('clustering'),'#lv5'),
+  (M+'dbscan','hasLimitation',L+'eps-sensitivity','#lv2'),(M+'hierarchical-clustering','hasLimitation',L+'hier-cost','#lv1'),(C+'outlier','raises',L+'mean-outlier','#lv5'),
+  (M+'dbscan','contrastsWith',M+'gmm','#lv4'),(M+'hierarchical-clustering','contrastsWith',M+'dbscan','#lv4'),(C+'soft-assignment','contrastsWith',C+'outlier','#lv3'),
+  (C+'dendrogram','prerequisiteOf',C+'ward-linkage','#lv1'),(C+'core-point','prerequisiteOf',L+'eps-sensitivity','#lv2'),(C+'soft-assignment','prerequisiteOf',M+'em','#lv3'),
+  (L+'mean-outlier','addressedBy',M+'dbscan','#lv5'),(L+'mean-outlier','addressedBy',M+'k-medoids','#lv5'),
+  (AN+'family-tree','analogyOf',M+'hierarchical-clustering','#lv1'),(AN+'festival','analogyOf',M+'dbscan','#lv2'),(AN+'mixed-breed','analogyOf',M+'gmm','#lv3'),(AN+'toolbox','analogyOf',Q+'which-method','#lv4'),(AN+'dinner-place','analogyOf',L+'mean-outlier','#lv5'),
+  (CL+'fish-ward-k3','supports',M+'hierarchical-clustering','#lv1'),(CL+'moons-dbscan','supports',M+'dbscan','#lv2'),(CL+'long-gmm','supports',M+'gmm','#lv4'),(CL+'ward-objective','supports',C+'ward-linkage','#lv1'),
+  (Q+'which-method','relatedTo',T('clustering'),'#sum')],
+ [('lab:quiz/p03-lv1-1','덴드로그램 자르기','#lv1',C+'dendrogram'),('lab:quiz/p03-lv2-1','잡음점 찾기','#lv2',C+'core-point'),('lab:quiz/p03-lv3-1','확률의 합','#lv3',C+'soft-assignment'),
+  ('lab:quiz/p03-lv4-1','타원 무리 방법','#lv4',M+'gmm'),('lab:quiz/p03-lv5-1','평균과 중앙값','#lv5',C+'outlier')],
+ [('lab:sim/p03-dendro','도구 1 가계도 자르기','#lv1',C+'dendrogram'),('lab:sim/p03-dbscan','도구 2 DBSCAN 반경','#lv2',L+'eps-sensitivity'),('lab:sim/p03-gmm','도구 3 확률 지도','#lv3',C+'soft-assignment'),
+  ('lab:sim/p03-compare','도구 4 네 방법 비교','#lv4',Q+'which-method'),('lab:sim/p03-outlier','도구 5 외딴 점','#lv5',L+'mean-outlier'),('lab:sim/p03-duel','대결 결과와 시간','#duel',L+'hier-cost')],
+ ['ward1963hierarchical','ester1996density','dempster1977maximum'])

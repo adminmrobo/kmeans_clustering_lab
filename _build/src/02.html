@@ -1,11 +1,11 @@
 <!--META {"title": "K-평균 연구실 2부 · K 고르기와 결과 판정", "ctitle": "K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣", "file": "02_choose_k.html", "og": "og_02.jpg", "cite": "2부 K는 몇 개가 좋을까", "desc": "K-평균의 K를 고르는 엘보 방법, 단위 맞추기(표준화), 출발점을 고르는 k-means++, 실루엣 점수, 둥근 덩어리 가정의 한계를 물고기 158마리 데이터와 실험 도구 다섯 개로 확인하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_02", "coverCap": "2부 · K는 몇 개가 좋을까", "coverAlt": "흰 연구실 화이트보드에 팔꿈치처럼 꺾인 선 그래프가 있고 박사가 꺾인 곳을 지시봉으로 가리킨다. 바닥에는 초승달처럼 휜 공 두 줄이 있고 초파리 연구원이 돋보기로, X1·X2·X3가 고개를 갸웃하며 본다. 시아는 점검표를 들고 있다."} -->
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 2부 (비전공자판 v1.1)</div>
+<div class="kicker">K-평균 연구실 · 2부 (비전공자판 v1.2)</div>
 <h1>K는 몇 개가 좋을까 — 엘보, 단위 맞추기, k-means++, 실루엣</h1>
 <p class="q">관성만으로 K를 못 고른다면, 무엇을 보고 고르고 결과를 믿어도 될지 어떻게 판단할까?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-22 · 읽는 시간 약 30분 · 실험 도구 5개 · <a href="01_kmeans.html">1부</a>에서 이어집니다</p>
-<div class="sernav"><a href="index.html">목차</a><a href="01_kmeans.html">1부 묶는 원리</a><a class="now" href="02_choose_k.html">2부 K 고르기와 판정</a><a href="practice/index.html">실전 연습장</a></div>
+<div class="sernav"><a href="index.html">목차</a><a href="01_kmeans.html">1부 묶는 원리</a><a class="now" href="02_choose_k.html">2부 K 고르기와 판정</a><a href="03_other_methods.html">3부 다른 묶기</a><a href="practice/index.html">실전 연습장</a></div>
 <say who="doc" e="e08">1부 대결에서 "K를 늘리면 관성은 무조건 줄어든다"를 봤죠. 오늘은 K를 고르는 법과, 결과를 믿어도 되는지 확인하는 법을 겨룹니다.</say>
 <say who="robo" e="e16">이번엔 다르죠. K-평균이 찾은 묶음이 곧 물고기 종류예요. 결과를 그대로 쓰면 됩니다!</say>
 <say who="fly" e="e09">그 말은 대결 라운드에서 확인하자. X1은 반례, X2는 숫자, X3은 조건 바꾸기. 준비됐지?</say>
@@ -249,7 +249,7 @@
 <div class="whybox"><h4>왜 이 한계를 알아야 하나</h4>
 <ol><li><b>문제 상황</b> — 실제 데이터의 무리가 늘 둥근 공 모양은 아닙니다. 길쭉하거나 구부러지거나 크기가 크게 다릅니다.</li>
 <li><b>K-평균의 가정</b> — "무리는 중심점 주변에 둥글게, 비슷한 크기로 모여 있다." 이 가정이 깨지면 엉뚱하게 자릅니다.</li>
-<li><b>대처</b> — 그림으로 먼저 확인하고, 모양이 복잡하면 밀도로 묶는 방법(DBSCAN)이나 확률로 묶는 방법(가우스 혼합)을 씁니다.</li></ol>
+<li><b>대처</b> — 그림으로 먼저 확인하고, 모양이 복잡하면 밀도로 묶는 방법(DBSCAN)이나 확률로 묶는 방법(가우스 혼합)을 씁니다. 두 방법은 <a href="03_other_methods.html">3부</a>에서 직접 돌려 봅니다.</li></ol>
 <p class="easy"><b>쉽게 말하면</b> 자 하나로 금을 그어 나누는 방법이라, 구불구불한 경계는 못 따라가요.</p></div>
 <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
 <say who="asst" e="e09">경계가 왜 꼭 직선이에요?</say>
@@ -340,10 +340,10 @@
 <say who="robo" e="e15">묶음이 곧 종류라고 한 건… 체형이었네요. 그래도 K = 3은 맞혔어요!</say>
 <say who="x1" e="e13">K = 3은 엘보와 실루엣이 같이 가리킨 거니까, 그건 인정.</say>
 <say who="sia" e="e12">점검표는 제가 정리해 둘게요. 단위, 출발점, K, 모양, 뜻.</say>
-<say who="fly" e="e16">이제 실전이야. 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 돌려 보자.</say>
-<say who="doc" e="e08">마지막 장 「실전 연습장」에서 여러분이 운영자가 됩니다.</say>
+<say who="fly" e="e16">초승달은 결국 못 나눴지? 다음엔 K-평균 말고 다른 방법 세 가지가 나와.</say>
+<say who="doc" e="e08">3부 「K-평균이 못 묶는 모양은 누가 묶을까」에서 계층 군집, DBSCAN, 가우스 혼합을 만납니다. 그다음 실전 연습장에서 여러분이 운영자가 됩니다.</say>
 <p class="sub">직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a> (2부 내용은 노트북 5~8번 셀) · 숫자를 2~3개로 줄여 그림으로 보는 방법(PCA)은 <a href="https://adminmrobo.github.io/unsupervised_fish_lab/03_folding.html">비지도학습 물고기 연구실 3편</a>에서 다룹니다.</p>
-<div class="sernav"><a href="01_kmeans.html">← 1부</a><a href="index.html">목차</a><a class="now" href="practice/index.html">다음: 실전 연습장 →</a></div>
+<div class="sernav"><a href="01_kmeans.html">← 1부</a><a href="index.html">목차</a><a class="now" href="03_other_methods.html">다음: 3부 다른 묶기 →</a><a href="practice/index.html">실전 연습장</a></div>
 </section>
 </main>
 <board/>

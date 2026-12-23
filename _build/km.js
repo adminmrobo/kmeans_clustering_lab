@@ -60,3 +60,53 @@ K.badge = function(k){ return '<span style="color:'+K.CLC[k%K.CLC.length]+';font
 K.scatter = function(P,pts,lab,r){ var c=P.ctx; c.save(); P.clip(); c.globalAlpha=0.85; for(var i=0;i<pts.length;i++){ c.fillStyle = lab ? K.CLC[lab[i]%K.CLC.length] : '#9aa3b5'; K.mark(c,P.X(pts[i][0]),P.Y(pts[i][1]),lab?lab[i]:0,r||4); } c.restore(); };
 K.fmt = function(v,d){ return (+v).toFixed(d==null?1:d); };
 })();
+/* ---- 3부: 계층 군집(Ward), DBSCAN, 가우스 혼합 ---- */
+(function(){
+var K=window.KM;
+/* Ward 병합: 높이는 scipy linkage(method='ward')와 같은 규칙(로스-윌리엄스 갱신) */
+K.ward = function(X){ var n=X.length, D=[], size=[], alive=[], id=[], merges=[];
+  for(var i=0;i<n;i++){ D.push(new Float64Array(n)); size.push(1); alive.push(true); id.push(i); }
+  for(i=0;i<n;i++) for(var j=i+1;j<n;j++){ var d=Math.sqrt(K.d2(X[i],X[j])); D[i][j]=d; D[j][i]=d; }
+  for(var step=0; step<n-1; step++){ var bi=-1,bj=-1,bd=Infinity;
+    for(i=0;i<n;i++) if(alive[i]) for(j=i+1;j<n;j++) if(alive[j] && D[i][j]<bd){ bd=D[i][j]; bi=i; bj=j; }
+    var si=size[bi], sj=size[bj];
+    for(var k=0;k<n;k++) if(alive[k] && k!==bi && k!==bj){ var sk=size[k], T=si+sj+sk;
+      var v=Math.sqrt(((si+sk)*D[bi][k]*D[bi][k]+(sj+sk)*D[bj][k]*D[bj][k]-sk*bd*bd)/T); D[bi][k]=v; D[k][bi]=v; }
+    merges.push({a:id[bi], b:id[bj], h:bd, size:si+sj}); alive[bj]=false; size[bi]=si+sj; id[bi]=n+step; }
+  return merges; };
+/* 높이 h에서 자르기 → 묶음 번호(0부터, 큰 묶음 먼저가 아니라 처음 나온 순서) */
+K.cut = function(n,merges,k){ var par=[]; for(var i=0;i<2*n-1;i++) par.push(i);
+  function f(x){ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; }
+  for(var s=0;s<n-k;s++){ var m=merges[s]; par[f(m.a)]=n+s; par[f(m.b)]=n+s; }
+  var map={}, lab=[], c=0; for(i=0;i<n;i++){ var r=f(i); if(map[r]===undefined) map[r]=c++; lab.push(map[r]); } return lab; };
+/* DBSCAN: -1 = 잡음 */
+K.dbscan = function(X,eps,minS){ var n=X.length, lab=new Array(n).fill(-2), e2=eps*eps, c=0, core=new Array(n).fill(false);
+  var nb=X.map(function(x){ var r=[]; for(var j=0;j<n;j++) if(K.d2(x,X[j])<=e2) r.push(j); return r; });
+  for(var i=0;i<n;i++) core[i]=nb[i].length>=minS;
+  for(i=0;i<n;i++){ if(lab[i]!==-2 || !core[i]) continue; var q=[i]; lab[i]=c;
+    while(q.length){ var p=q.shift(); if(!core[p]) continue; nb[p].forEach(function(j){ if(lab[j]===-2||lab[j]===-1){ if(lab[j]===-2 && core[j]) q.push(j); else if(lab[j]===-2) {} lab[j]=c; if(core[j] && q.indexOf(j)<0 && j!==p) q.push(j); } }); }
+    c++; }
+  for(i=0;i<n;i++) if(lab[i]===-2) lab[i]=-1;
+  return {lab:lab, core:core, k:c, noise:lab.filter(function(v){return v<0;}).length}; };
+/* 가우스 혼합(2차원, 공분산 자유), K-평균 결과에서 출발 */
+K.gmm = function(X,k,seed,iters){ var n=X.length, km=K.best(X,k,'pp',5,seed||1);
+  var w=[],mu=[],S=[]; for(var c=0;c<k;c++){ var idx=[]; km.lab.forEach(function(l,i){ if(l===c) idx.push(i); });
+    var m=km.C[c]; var a=0,b=0,d=0; idx.forEach(function(i){ var dx=X[i][0]-m[0],dy=X[i][1]-m[1]; a+=dx*dx; b+=dx*dy; d+=dy*dy; }); var nn=Math.max(idx.length,1);
+    w.push(idx.length/n); mu.push(m.slice()); S.push([a/nn+1e-3,b/nn,d/nn+1e-3]); }
+  var R, ll=0;
+  function pdf(x,m,s){ var det=s[0]*s[2]-s[1]*s[1], dx=x[0]-m[0], dy=x[1]-m[1]; var q=(s[2]*dx*dx-2*s[1]*dx*dy+s[0]*dy*dy)/det; return Math.exp(-0.5*q)/(2*Math.PI*Math.sqrt(det)); }
+  for(var it=0; it<(iters||100); it++){ ll=0;
+    R=X.map(function(x){ var p=mu.map(function(m,c){ return w[c]*pdf(x,m,S[c]); }); var t=p.reduce(function(u,v){return u+v;},0)||1e-300; ll+=Math.log(t); return p.map(function(v){return v/t;}); });
+    for(c=0;c<k;c++){ var Nk=0,mx=0,my=0; R.forEach(function(r,i){ Nk+=r[c]; mx+=r[c]*X[i][0]; my+=r[c]*X[i][1]; }); mx/=Nk; my/=Nk;
+      var a2=0,b2=0,d2=0; R.forEach(function(r,i){ var dx=X[i][0]-mx, dy=X[i][1]-my; a2+=r[c]*dx*dx; b2+=r[c]*dx*dy; d2+=r[c]*dy*dy; });
+      w[c]=Nk/n; mu[c]=[mx,my]; S[c]=[a2/Nk+1e-6,b2/Nk,d2/Nk+1e-6]; } }
+  var lab=R.map(function(r){ var b=0; for(var c=1;c<k;c++) if(r[c]>r[b]) b=c; return b; });
+  return {w:w,mu:mu,S:S,R:R,lab:lab,ll:ll}; };
+/* 공분산 타원(2 표준편차) 그리기 */
+K.ellipse = function(P,m,s,color,sd){ var a=s[0],b=s[1],d=s[2], tr=(a+d)/2, det=a*d-b*b, l1=tr+Math.sqrt(Math.max(tr*tr-det,0)), l2=tr-Math.sqrt(Math.max(tr*tr-det,0)), ang=Math.atan2(l1-a,b||1e-12);
+  if(Math.abs(b)<1e-12) ang = a>=d?0:Math.PI/2; var c=P.ctx; c.save(); c.strokeStyle=color; c.lineWidth=2; c.setLineDash([6,4]); c.beginPath();
+  for(var t=0;t<=64;t++){ var th=t/64*2*Math.PI, ex=(sd||2)*Math.sqrt(l1)*Math.cos(th), ey=(sd||2)*Math.sqrt(Math.max(l2,0))*Math.sin(th); var x=m[0]+ex*Math.cos(ang)-ey*Math.sin(ang), y=m[1]+ex*Math.sin(ang)+ey*Math.cos(ang); if(t) c.lineTo(P.X(x),P.Y(y)); else c.moveTo(P.X(x),P.Y(y)); }
+  c.stroke(); c.restore(); };
+K.blobs = function(spec,seed){ var r=LAB.rng(seed||7), X=[], Y=[]; spec.forEach(function(s,c){ for(var i=0;i<s.n;i++){ X.push([s.x+r.gauss()*s.sx, s.y+r.gauss()*(s.sy||s.sx)]); Y.push(c); } }); return {X:X,Y:Y}; };
+K.agree = function(lab,Y){ /* 묶음마다 가장 많은 정답으로 맞춘 비율 */ var t={}; lab.forEach(function(l,i){ var k=l+'|'+Y[i]; t[k]=(t[k]||0)+1; }); var best={}; Object.keys(t).forEach(function(k){ var l=k.split('|')[0]; if(!best[l]||t[k]>best[l]) best[l]=t[k]; }); var s=0; for(var l in best) if(+l>=0) s+=best[l]; return s/lab.length; };
+})();

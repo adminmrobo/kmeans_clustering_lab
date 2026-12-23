@@ -1,0 +1,488 @@
+<!--META {"title": "K-평균 연구실 3부 · K-평균 말고 다른 묶기", "ctitle": "K-평균이 못 묶는 모양은 누가 묶을까 — 계층 군집, DBSCAN, 가우스 혼합", "file": "03_other_methods.html", "og": "og_03.jpg", "cite": "3부 K-평균 말고 다른 묶기", "desc": "K-평균의 한계(둥근 덩어리, K를 미리 정함, 튀는 값)를 넘는 세 가지 군집 방법 — 계층 군집(덴드로그램), DBSCAN(밀도), 가우스 혼합(확률) — 을 물고기 158마리와 만든 데이터로 직접 돌려 K-평균과 비교하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">K-평균 연구실 · 3부 (비전공자판 v1.2)</div>
+<h1>K-평균이 못 묶는 모양은 누가 묶을까 — 계층 군집, DBSCAN, 가우스 혼합</h1>
+<p class="q">초승달, 길쭉한 무리, 튀는 값 앞에서 K-평균 대신 무엇을 쓰고, 언제는 그래도 K-평균이 나을까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-23 · 읽는 시간 약 30분 · 실험 도구 5개 · <a href="02_choose_k.html#lv5">2부 5단계</a>에서 이어집니다</p>
+<div class="sernav"><a href="index.html">목차</a><a href="01_kmeans.html">1부 묶는 원리</a><a href="02_choose_k.html">2부 K 고르기와 판정</a><a class="now" href="03_other_methods.html">3부 다른 묶기</a><a href="practice/index.html">실전 연습장</a></div>
+<say who="doc" e="e08">2부 마지막에 K-평균이 초승달 두 개를 자 하나로 잘라 버렸죠. 오늘은 다른 방법 세 가지가 나섭니다. 가까운 것부터 합치는 계층 군집, 빽빽한 곳을 따라가는 DBSCAN, 확률로 나누는 가우스 혼합입니다.</say>
+<say who="robo" e="e16">새 방법이 셋이나 나왔으면 K-평균은 이제 은퇴죠! 새것이 늘 이겨요.</say>
+<say who="fly" e="e09">그건 대결 라운드에서 보자. X1은 반례, X2는 숫자, X3은 조건 바꾸기. 세 방법을 세 가지 데이터에 다 돌려 볼 거야.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>K-평균 말고 자주 쓰는 묶기 방법 세 가지를 봅니다. ① 가까운 것부터 합치며 가계도를 그리는 <b>계층 군집</b> ② 빽빽한 곳을 따라 번지는 <b>DBSCAN</b> ③ "이 묶음일 확률 80%"처럼 나누는 <b>가우스 혼합</b>.</p></div>
+<div><b>왜 중요한가</b><p>K-평균은 둥근 덩어리, 미리 정한 K, 튀는 값 없는 데이터를 좋아합니다. 실제 데이터가 그렇지 않을 때 다른 선택지를 알아야 결과를 잘못 믿지 않습니다.</p></div>
+<div><b>업무에서는</b><p>배달 주소처럼 구불구불 모인 위치는 DBSCAN, 고객을 "70%는 알뜰형, 30%는 충동형"처럼 섞어 보려면 가우스 혼합, 상품 분류표를 만들 때는 계층 군집을 씁니다.</p></div>
+</div>
+<p class="calm">코드·수식을 몰라도 됩니다. 1·2부의 거리, 중심점, 관성, 실루엣만 기억하시면 충분해요.</p>
+<details class="abbr"><summary>이 페이지에 나오는 영어 이름 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>이름</th><th>읽는 법</th><th>뜻</th></tr>
+<tr><td>Hierarchical clustering</td><td>계층 군집</td><td>가까운 것부터 차례로 합쳐(또는 나눠) 묶음의 가계도를 만듦</td></tr>
+<tr><td>Dendrogram</td><td>덴드로그램 · 나무 그림</td><td>어느 묶음이 언제(어느 높이에서) 합쳐졌는지 그린 가계도</td></tr>
+<tr><td>Ward linkage</td><td>워드 연결</td><td>합쳤을 때 관성이 가장 적게 느는 두 묶음부터 합치는 규칙</td></tr>
+<tr><td>DBSCAN</td><td>디비스캔</td><td>밀도(빽빽함) 기반 묶기. 이웃 반경 eps, 최소 이웃 수 min_samples</td></tr>
+<tr><td>GMM</td><td>지 엠 엠 · 가우스 혼합</td><td>데이터가 종 모양 분포 여러 개가 섞여 나왔다고 보고, 점마다 묶음별 확률을 냄</td></tr>
+<tr><td>EM</td><td>이 엠 · 기댓값 최대화</td><td>가우스 혼합을 맞추는 반복 계산(1부의 배정·옮기기와 닮음)</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="cast">
+<h2>팀 소개</h2>
+<teams/>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — K-평균의 약점 셋, 해결사 셋</h2>
+<div class="map"><span>1·2부 K-평균</span><i>→</i><span class="now">3부 계층 군집 · DBSCAN · 가우스 혼합</span><i>→</i><span>실전 연습장</span></div>
+<div class="recap"><b>30초 복습 — K-평균의 약점.</b> ① K를 미리 정해야 한다(2부 1·4단계). ② 경계가 직선이라 휘거나 길쭉한 무리를 못 나눈다(2부 5단계). ③ 평균을 쓰니 튀는 값 하나가 중심점을 끌고 간다(실전 연습장 쇼핑몰).</div>
+<div class="tb"><table>
+<tr><th>약점</th><th>해결사</th><th>어떻게</th></tr>
+<tr><td>K를 미리 정함</td><td>계층 군집</td><td>모두 합치는 가계도를 먼저 그리고, 나중에 원하는 높이에서 자름</td></tr>
+<tr><td>휜 모양, 튀는 값</td><td>DBSCAN</td><td>빽빽한 곳만 따라 번지고, 외딴 점은 "잡음"으로 따로 뺌</td></tr>
+<tr><td>둥근 모양만, 딱 잘라 나눔</td><td>가우스 혼합</td><td>길쭉한 타원 모양을 허용하고, 점마다 묶음별 확률을 줌</td></tr>
+</table></div>
+<p class="sub">다섯 단계: ① 계층 군집 — 가까운 것부터 합치기 → ② DBSCAN — 빽빽한 곳 따라가기 → ③ 가우스 혼합 — 확률로 나누기 → ④ 같은 데이터, 네 방법 → ⑤ 튀는 값 앞에서. 그다음 "새 방법이 늘 이길까"로 대결합니다.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>계층 군집 — 가까운 것부터 합치며 가계도 그리기</h2></div>
+<span class="lvtag g">일상: 족보, 가계도</span><span class="lvtag">방법: 병합형 계층 군집(Ward)</span>
+<say who="doc" e="e07">족보를 떠올려 보세요. 형제끼리 먼저 묶이고, 사촌끼리, 그다음 친척끼리 묶입니다. 어디까지를 "한 집안"으로 볼지는 나중에 정하죠. 계층 군집도 K를 정하지 않고 일단 다 합쳐 본 다음, 원하는 높이에서 가계도를 자릅니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — K를 몇으로 할지 모르겠고, "크게 보면 둘, 자세히 보면 다섯"처럼 여러 수준으로 보고 싶습니다.</li>
+<li><b>앞 방법의 한계</b> — K-평균은 K마다 처음부터 다시 돌려야 하고, K = 3과 K = 4 결과가 서로 이어진다는 보장도 없습니다.</li>
+<li><b>해법</b> — 점 하나하나를 묶음으로 보고 가장 가까운 두 묶음을 합치기를 하나가 남을 때까지 되풀이합니다. 합친 순서와 높이를 가계도(덴드로그램)로 그리면, 어느 높이에서 잘라도 바로 K개 묶음이 나옵니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 한 번 그려 둔 가계도를 가위로 원하는 높이에서 자르는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">"가장 가까운 두 묶음"이요? 묶음끼리 거리는 어떻게 재요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 점과 점 거리는 1부의 피타고라스 거리 그대로입니다. 묶음끼리는 규칙을 하나 정해야 해요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>Ward(워드)</td><td>합쳤을 때 관성(거리 제곱의 합)이 가장 적게 늘어나는 두 묶음을 합침. K-평균과 같은 "촘촘함" 기준</td></tr>
+<tr><td>최단 연결</td><td>두 묶음에서 가장 가까운 두 점 사이 거리</td></tr>
+<tr><td>평균 연결</td><td>두 묶음 점 사이 거리들의 평균</td></tr>
+<tr><td>높이</td><td>그 두 묶음을 합칠 때의 거리. 높을수록 "멀리 있던 묶음"을 억지로 합친 것</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> (여기서는 단순하게 "묶음 평균 사이 거리"로 봤어요)<br>한 줄에 놓인 점: 1, 2, 6, 8, 9<br>① 가장 가까운 짝: (1, 2)와 (8, 9) — 거리 1 → 묶음 {1,2}, {8,9}<br>② 6에서 {8,9}의 평균 8.5까지 2.5, {1,2}의 평균 1.5까지 4.5 → {6,8,9}<br>③ 마지막으로 {1,2}와 {6,8,9} 합침<br>높이 1·1 다음 2.5, 그다음 크게 뛰므로 <b>두 묶음 {1,2} / {6,8,9}</b>에서 자르면 자연스럽습니다.</p>
+<say who="asst" e="e10">가계도의 가지가 갑자기 길어지는 곳에서 자르면 되겠네요. 2부 엘보처럼요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>도서관 분류표가 그렇습니다. 소설 → 한국 소설 → 현대 한국 소설처럼, 큰 묶음 안에 작은 묶음이 이어집니다. 어느 깊이까지 나눌지는 쓰임에 따라 정합니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>쇼핑몰 상품 수천 개를 설명 문장으로 계층 군집하면 "대분류 → 중분류 → 소분류" 초안이 한 번에 나옵니다. 담당자는 가계도를 보고 자를 높이만 정합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">물고기 158마리로 가계도를 그리면, 어디서 자르는 게 자연스러울까요? K-평균과 같은 답이 나올까요?</say>
+<say who="robo" e="e16">방법이 다르니 답도 완전히 다르겠죠!</say>
+<say who="x2" e="e09">숫자로 보자. 가계도 맨 위 다섯 번의 합치기 높이를 읽어 볼게.</say>
+<say who="asst" e="e07">슬라이더로 자르는 높이(= K)를 바꾸면, 아래 그림에서 그 K의 묶음이 색과 모양으로 나와요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>물고기 가계도 자르기 (Ward)</h3>
+<p class="how">위는 물고기 158마리의 가계도(덴드로그램)입니다. 슬라이더로 K를 정하면 빨간 가위선이 그 높이로 내려가고, 아래 산점도에 묶음이 나옵니다. 오른쪽 숫자는 같은 K의 K-평균과 몇 마리가 같은 묶음인지입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">자를 묶음 수 K</span><input type="range" id="h1k" min="2" max="8" value="2"><span class="val" id="h1kV">2</span></label></div>
+<div class="readout"><div>자르는 높이<b id="h1h">-</b></div><div>바로 위 합치기 높이<b id="h1up">-</b></div><div>K-평균과 같은 묶음<b id="h1ag">-</b></div></div>
+<div class="cwrap"><canvas id="cv1a" aria-label="물고기 가계도"></canvas></div>
+<div class="cwrap"><canvas id="cv1b" aria-label="자른 결과 산점도"></canvas></div>
+<p class="msg" id="h1msg"></p>
+<p class="lim">이 단계의 한계: 점 사이 거리를 전부 재 두고 합칠 때마다 다시 계산하므로 데이터가 많으면 무겁습니다. 1만 개면 거리 쌍만 약 5천만 개예요. 한 번 합친 것은 되돌리지 않아서, 초반의 작은 실수가 끝까지 남습니다. 나누어 내려가는 방식(분할형)도 있지만 자주 쓰는 프로그램은 대부분 합치는 방식(병합형)입니다.</p>
+</div>
+<round no="1" title="방법이 다르면 물고기 묶음도 완전히 달라질까?" win="b">
+<cu who="robo" e="e16">방법이 다르니 답도 완전히 달라요.</cu>
+<cb who="x2" e="e09">맨 위 높이가 19.3, 12.9, 6.2, 3.3이야. 6.2에서 12.9로 크게 뛰니 K = 3이 자연스럽고, 묶음도 K-평균과 거의 같아.</cb>
+<verdict e="e10">가계도는 K = 3 아래에서 가지가 확 길어지고, 세 묶음(높은 체형·보통 체형·가는 체형)은 K-평균 결과와 대부분 같습니다. Ward는 K-평균과 같은 "촘촘함" 기준을 쓰기 때문에, 둥근 덩어리 데이터에서는 비슷한 답이 나와요. 다른 점은 K를 미리 정하지 않고 가계도로 고른다는 것입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="덴드로그램에서 K를 고르는 자연스러운 위치는?" ans="b" ok="가지가 갑자기 길어지는 곳은 멀리 떨어진 묶음을 억지로 합친 곳이라, 그 아래에서 자르면 자연스러운 묶음이 남습니다." no="합치기 높이가 크게 뛰는 곳을 찾아보세요."><o v="a">가장 아래, 점이 하나씩일 때</o><o v="b">합치기 높이가 갑자기 크게 뛰기 바로 아래</o><o v="c">늘 정확히 가운데 높이</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>linkage(X, method='ward')</code> — 합친 순서와 높이를 모두 기록합니다. <code>AgglomerativeClustering(n_clusters=3, linkage='ward')</code> — 그 가계도를 K = 3에서 자른 묶음을 바로 줍니다.</p></details>
+</section>
+
+<!-- 단계 2 -->
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>DBSCAN — 빽빽한 곳을 따라 번지기</h2></div>
+<span class="lvtag g">일상: 축제 인파 지도</span><span class="lvtag">설정: eps(이웃 반경), min_samples(최소 이웃 수)</span>
+<say who="doc" e="e07">축제 사진을 위에서 찍으면 사람들이 무대 앞, 푸드트럭 줄, 화장실 줄을 따라 구불구불 모여 있어요. 혼자 떨어진 사람도 있고요. "옆 사람과 팔 뻗으면 닿는 거리"로 이어진 사람끼리 한 무리로 보면, 모양이 어떻든 무리를 찾을 수 있습니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 무리가 휘어 있거나 길쭉하고, 어느 무리에도 안 속하는 외딴 점이 섞여 있습니다.</li>
+<li><b>앞 방법의 한계</b> — K-평균은 모든 점을 반드시 어느 묶음엔가 넣고, 경계가 직선입니다. 외딴 점도 억지로 넣으니 중심점이 끌려갑니다.</li>
+<li><b>해법</b> — 반경 eps 안에 이웃이 min_samples개 이상인 점을 "핵심점"으로 보고, 핵심점끼리 이어지는 곳을 따라 묶음을 번지게 합니다. 어디에도 닿지 않는 점은 잡음(−1)으로 남깁니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 손에 손잡고 이어지는 사람끼리 한 무리, 아무 손도 못 잡은 사람은 "혼자"로 두는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">핵심점, 경계점, 잡음점… 점에도 등급이 있어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 원의 내부입니다. 점마다 반지름 eps인 원을 그리고, 원 안에 든 점의 개수를 셉니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>핵심점</td><td>원 안에 점이 min_samples개 이상(자기 포함). 묶음을 번지게 하는 점</td></tr>
+<tr><td>경계점</td><td>자기 원에는 점이 적지만, 어떤 핵심점의 원 안에 들어 있는 점. 묶음에는 들지만 번지게 하지는 못함</td></tr>
+<tr><td>잡음점(−1)</td><td>어느 핵심점의 원에도 안 드는 점</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> (eps = 1.5, min_samples = 3)<br>한 줄에 놓인 점: 1, 2, 3, 7, 10, 11, 12<br>점 2의 원 [0.5, 3.5]: 1, 2, 3 → 3개 → <b>핵심점</b><br>점 1의 원 [−0.5, 2.5]: 1, 2 → 2개 → 핵심점 2의 원 안이라 <b>경계점</b><br>점 7의 원 [5.5, 8.5]: 7 하나 → <b>잡음점</b><br>결과: {1, 2, 3}, {10, 11, 12} 두 묶음과 잡음 7. K를 정하지 않았는데 묶음이 2개 나왔어요.</p>
+<say who="asst" e="e10">K 대신 eps와 min_samples를 정하는 거네요. 그럼 이 두 숫자를 잘 정하는 게 관건이겠어요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>지도 앱의 "사람 많은 곳" 표시처럼, 밀도가 높은 곳을 따라 영역을 그립니다. 외딴 집 한 채는 동네에 넣지 않습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>배달 주문 위치를 DBSCAN으로 묶으면 도로를 따라 길쭉하게 생긴 주문 밀집 구역이 나오고, 외딴 주문은 잡음으로 따로 빠집니다. 카드 결제 기록에서 잡음점을 이상 거래 후보로 보기도 합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">2부에서 K-평균이 76%밖에 못 맞힌 초승달, DBSCAN은 어떨까요? eps를 바꾸면요?</say>
+<say who="moa" e="e16">DBSCAN은 모양 상관없이 다 맞힌다면서요. eps는 아무거나 해도 돼요!</say>
+<say who="x3" e="e09">조건을 바꿔 보자. eps를 0.1부터 0.4까지 움직여 볼게.</say>
+<say who="asst" e="e07">데이터를 고르고 eps를 움직여 보세요. ● 핵심점, ○ 경계점, ✕ 잡음점입니다.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>DBSCAN 반경 조절기</h3>
+<p class="how">데이터와 eps를 바꿔 보세요. min_samples는 5로 고정했습니다. 큰 점 = 핵심점, 작은 점 = 경계점, ✕ = 잡음점, 색과 모양 = 묶음입니다.</p>
+<div class="ctrl"><div class="group" id="d2d"><span class="glabel">데이터</span><button class="bt" data-v="moons" aria-pressed="true">초승달 두 개</button><button class="bt" data-v="fish" aria-pressed="false">물고기 체형(표준화)</button></div>
+<label class="group"><span class="glabel">eps</span><input type="range" id="d2e" min="0.08" max="0.6" step="0.01" value="0.12"><span class="val" id="d2eV">0.12</span></label></div>
+<div class="readout"><div>찾은 묶음 수<b id="d2k">-</b></div><div>잡음점<b id="d2n">-</b></div><div>정답과 맞은 비율(초승달만)<b id="d2a">-</b></div></div>
+<div class="cwrap"><canvas id="cv2" aria-label="DBSCAN 결과"></canvas></div>
+<p class="msg" id="d2msg"></p>
+<p class="lim">이 단계의 한계: eps가 작으면 묶음이 잘게 쪼개지고 잡음이 늘며, 크면 다른 무리끼리 붙어 버립니다. 무리마다 빽빽한 정도가 크게 다르면 하나의 eps로는 다 맞출 수 없습니다. 단위를 맞추지 않으면 eps의 뜻이 숫자마다 달라지므로 표준화가 먼저입니다(2부 2단계).</p>
+</div>
+<round no="2" title="DBSCAN은 eps를 아무렇게나 정해도 될까?" win="b">
+<cu who="moa" e="e16">DBSCAN은 모양 상관없이 다 맞혀요. eps는 아무거나 돼요.</cu>
+<cb who="x3" e="e09">eps 0.15에서는 묶음이 6개에 잡음 11개, 0.25에서야 두 초승달이 딱 맞아.</cb>
+<verdict e="e10">초승달에서 eps = 0.25면 두 묶음을 100% 맞히지만, 0.15로 줄이면 묶음 6개와 잡음 11개로 쪼개지고, 더 키우면 두 초승달이 하나로 붙습니다. DBSCAN은 K를 안 정하는 대신 eps를 잘 정해야 해요. 실무에서는 "점마다 k번째 이웃까지 거리"를 크기순으로 그려 꺾이는 곳을 eps로 삼는 방법을 씁니다(2부 엘보와 같은 생각).</verdict>
+</round>
+<div class="quiz"><quiz q="eps = 1, min_samples = 3일 때 점 0, 0.5, 1, 5 중 잡음점은?" ans="c" ok="점 5는 반경 1 안에 자기밖에 없고, 어느 핵심점의 원에도 들지 않으므로 잡음점입니다. 0.5는 원 안에 0, 0.5, 1 세 개라 핵심점이에요." no="점마다 반경 1 안에 점이 몇 개인지 세어 보세요."><o v="a">0</o><o v="b">0.5</o><o v="c">5</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>DBSCAN(eps=0.25, min_samples=5).fit_predict(X)</code> — 묶음 번호를 주고, 잡음점은 −1로 표시합니다.</p></details>
+</section>
+
+<!-- 단계 3 -->
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>가우스 혼합 — "이 묶음일 확률 80%"로 나누기</h2></div>
+<span class="lvtag g">일상: 혼혈 견종 추정</span><span class="lvtag">방법: 가우스 혼합 + EM 반복</span>
+<say who="doc" e="e07">유기견 보호소에서 "이 아이는 진돗개 70%, 풍산개 30% 같아요"라고 말하죠. 딱 잘라 한쪽에 넣지 않고 섞인 정도를 말합니다. 가우스 혼합도 점마다 "1번 묶음일 확률, 2번 묶음일 확률"을 줍니다. 그리고 묶음이 둥글지 않고 비스듬한 타원이어도 됩니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 무리가 길쭉하거나 비스듬하고, 경계 근처 점은 어느 쪽인지 애매합니다.</li>
+<li><b>앞 방법의 한계</b> — K-평균은 경계 바로 옆 점도 100% 한쪽에 넣고(1부 3단계), 모든 무리를 비슷한 크기의 둥근 공으로 봅니다.</li>
+<li><b>해법</b> — 데이터가 "종 모양 분포(가우스 분포) K개가 섞여서" 나왔다고 보고, 분포마다 중심·퍼짐·기울기·비중을 맞춥니다. 점마다 각 분포에서 나왔을 확률을 계산합니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 딱 잘라 나누지 않고 "어느 쪽에 얼마나 가까운가"를 확률로 말해 주는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">확률을 어떻게 계산해요? 종 모양 분포가 뭐예요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 통계 단원의 정규분포 곡선입니다. 가운데(평균)가 가장 높고 멀어질수록 낮아지는 종 모양이에요. 높이를 비교해 비율로 바꾸면 확률이 됩니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>평균 μ</td><td>분포의 가운데(1부의 중심점에 해당)</td></tr>
+<tr><td>공분산 Σ</td><td>퍼진 폭과 기울기. 타원의 크기와 방향이 됨</td></tr>
+<tr><td>비중 π</td><td>그 분포가 전체에서 차지하는 몫</td></tr>
+<tr><td>EM 반복</td><td>① 점마다 묶음별 확률 계산 → ② 확률을 무게로 평균·퍼짐 다시 계산. 1부의 배정·옮기기를 "확률로 부드럽게" 한 것</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> (한 줄짜리, 퍼짐 1, 비중 반반)<br>분포 A의 평균 0, 분포 B의 평균 4, 점 x = 1.5<br>A의 높이 ∝ e^(−1.5²÷2) = e^(−1.125) ≈ 0.325<br>B의 높이 ∝ e^(−2.5²÷2) = e^(−3.125) ≈ 0.044<br>A일 확률 = 0.325 ÷ (0.325 + 0.044) ≈ <b>88%</b>, B일 확률 ≈ <b>12%</b></p>
+<say who="asst" e="e10">K-평균이었으면 그냥 "A"라고 했을 점을, "A 88%"라고 말해 주는 거군요. 두 확률을 더하면 늘 100%고요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>일기예보의 "비 올 확률 60%"처럼, 딱 잘라 말하기 어려운 것을 숫자로 말해 주면 판단하는 사람이 위험을 따져 볼 수 있습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>고객을 "알뜰형 70%, 충동형 30%"처럼 섞어 보면, 확률이 애매한 고객(50 대 50 근처)만 골라 두 쿠폰을 모두 시험해 볼 수 있습니다. 확률이 높은 고객에게는 한 가지 쿠폰만 보냅니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">물고기 체형에 가우스 혼합을 맞추면, 경계 근처 물고기의 확률은 얼마쯤일까요?</say>
+<say who="sia" e="e16">확률이라고 해도 결국 다 90% 넘게 나올 거예요. 체형이 뚜렷하니까요.</say>
+<say who="x2" e="e09">90%에 못 미치는 물고기가 몇 마리인지 세어 보자.</say>
+<say who="asst" e="e07">점을 누르면(또는 슬라이더로 고르면) 그 물고기의 묶음별 확률이 나와요. 점선 타원은 각 분포의 퍼짐입니다.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 3</span>물고기 확률 지도 (가우스 혼합, K = 3)</h3>
+<p class="how">물고기 체형(표준화)에 분포 3개를 맞췄습니다. 점의 진하기는 가장 높은 확률이고, 흐린 점일수록 애매한 물고기입니다. 슬라이더로 물고기를 한 마리씩 골라 보세요(경계 근처 순으로 정렬).</p>
+<div class="ctrl"><label class="group"><span class="glabel">물고기 고르기(애매한 순)</span><input type="range" id="g3i" min="0" max="157" value="0"><span class="val" id="g3iV">0</span></label></div>
+<div class="readout" id="g3out"></div>
+<div class="cwrap"><canvas id="cv3" aria-label="가우스 혼합 확률 지도"></canvas></div>
+<p class="msg" id="g3msg"></p>
+<p class="lim">이 단계의 한계: 분포 개수 K는 여전히 정해야 합니다(정보 기준 BIC로 고르기도 함). 출발점에 따라 결과가 달라질 수 있고, 데이터가 종 모양과 크게 다르면 확률 숫자도 믿기 어렵습니다. 초승달처럼 휜 모양은 타원으로도 못 맞춥니다.</p>
+</div>
+<round no="3" title="체형이 뚜렷하니 물고기 확률은 다 90%를 넘을까?" win="b">
+<cu who="sia" e="e16">체형이 뚜렷하니 다 90% 넘게 나와요.</cu>
+<cb who="x2" e="e09">세어 보니 한 마리가 90%에 못 미쳐. "다"는 아니야. 그 한 마리가 경계 근처야.</cb>
+<verdict e="e10">아깝게 초파리와 features팀 승. 157마리는 한 체형일 확률이 90%를 넘고, 경계에 걸린 1마리만 못 미칩니다. 물고기 체형은 무리 사이가 넓게 떨어져 애매한 물고기가 아주 적은 데이터예요. 무리 경계가 흐린 고객 데이터에서는 이런 "애매한 점"이 훨씬 많아지고, 가우스 혼합은 그 애매함을 숫자로 드러내 줍니다. "다"라고 단정하기 전에 세어 보는 습관이 판정을 갈랐어요.</verdict>
+</round>
+<div class="quiz"><quiz q="어떤 점이 묶음 A일 확률이 0.7이면, 묶음이 A와 B 둘뿐일 때 B일 확률은?" ans="a" ok="한 점의 묶음별 확률은 모두 더하면 1이므로 1 − 0.7 = 0.3입니다." no="한 점의 확률을 모두 더하면 얼마가 되어야 할까요?"><o v="a">0.3</o><o v="b">0.7</o><o v="c">알 수 없다</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>gmm = GaussianMixture(n_components=3).fit(X)</code> — 분포 세 개를 맞춥니다. <code>gmm.predict_proba(X)</code> — 점마다 묶음별 확률(한 줄의 합 = 1)을 줍니다. <code>gmm.predict(X)</code>는 가장 높은 확률의 묶음만 줍니다.</p></details>
+</section>
+
+<!-- 단계 4 -->
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>같은 데이터, 네 방법 — 모양에 따라 승자가 바뀐다</h2></div>
+<span class="lvtag g">일상: 도구 상자</span><span class="lvtag">방법: K-평균 · 계층(Ward) · DBSCAN · 가우스 혼합</span>
+<say who="doc" e="e07">망치, 드라이버, 렌치 중 어느 게 제일 좋은 공구냐고 물으면 답이 없죠. 못이냐 나사냐에 따라 다릅니다. 이번엔 정답을 아는 데이터 세 가지에 네 방법을 똑같이 돌려 봅니다. 앞 세 단계의 방법이 한자리에 모입니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 비교하나</h4>
+<ol><li><b>문제 상황</b> — 실제 데이터는 정답이 없어서 어느 방법이 맞았는지 알기 어렵습니다.</li>
+<li><b>앞 방법의 한계</b> — 한 방법만 돌리면, 그 방법의 가정(둥근 모양 등)이 틀렸는지 알 길이 없습니다.</li>
+<li><b>해법</b> — 정답을 아는 연습용 데이터로 방법마다 강한 모양을 익혀 두고, 실제 데이터는 그림으로 모양을 확인한 뒤 고릅니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 공구마다 잘 맞는 재료를 연습장에서 먼저 익혀 두는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">"맞은 비율"은 어떻게 재요? 묶음 번호랑 정답 이름은 다르잖아요.</say>
+<p class="school"><b>학교 수학으로 보면</b> 비율 계산입니다. 묶음마다 가장 많이 든 정답을 그 묶음의 이름으로 보고, 이름과 맞는 점의 비율을 셉니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>묶음 1</td><td>정답 A 45개, B 5개 → 이름 A, 맞음 45</td></tr>
+<tr><td>묶음 2</td><td>정답 B 48개, A 2개 → 이름 B, 맞음 48</td></tr>
+<tr><td>맞은 비율</td><td>(45 + 48) ÷ 100 = 0.93</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>위 예에서 맞은 비율 = 93 ÷ 100 = <b>93%</b><br>여기서는 단순하게 봤어요: 묶음을 아주 잘게 쪼개면 이 비율이 저절로 올라가므로, 묶음 수도 함께 봐야 합니다(실무에서는 ARI 같은 보정된 점수를 씀).</p>
+<say who="asst" e="e10">DBSCAN이 묶음을 9개로 쪼개면 비율이 높아도 좋은 결과가 아닐 수 있겠네요. 묶음 수를 같이 볼게요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>운동화, 등산화, 구두를 신어 보고 길에 맞는 신발을 고르는 것과 같아요. 길(데이터 모양)을 먼저 봐야 신발(방법)을 고를 수 있습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>분석팀은 실제 데이터를 2~3개 숫자로 줄여(PCA) 그려 보고, 모양에 따라 두세 방법을 함께 돌려 결과가 일치하는 부분을 먼저 믿습니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">둥근 덩어리, 길쭉한 덩어리, 초승달. 데이터마다 이기는 방법이 같을까요?</say>
+<say who="robo" e="e16">가장 새롭고 복잡한 방법이 어디서나 1등이죠!</say>
+<say who="x1" e="e09">반례가 있을 거야. 세 데이터 다 돌려 보자.</say>
+<say who="asst" e="e07">데이터를 고르면 네 방법의 결과 그림과 맞은 비율, 묶음 수가 함께 나와요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>네 방법 나란히 돌리기</h3>
+<p class="how">데이터를 고르세요. K-평균·계층·가우스 혼합은 정답 묶음 수(K)를 주고, DBSCAN은 데이터마다 정해 둔 eps(min_samples = 5)로 돌립니다.</p>
+<div class="ctrl"><div class="group" id="c4d"><span class="glabel">데이터</span><button class="bt" data-v="round" aria-pressed="true">둥근 덩어리 셋</button><button class="bt" data-v="long" aria-pressed="false">길쭉한 덩어리 셋</button><button class="bt" data-v="moons" aria-pressed="false">초승달 둘</button></div></div>
+<div class="tb"><table id="c4tab"></table></div>
+<div class="graphs4" id="c4g"><div class="cwrap"><canvas id="c4a" aria-label="K-평균 결과"></canvas></div><div class="cwrap"><canvas id="c4b" aria-label="계층 군집 결과"></canvas></div><div class="cwrap"><canvas id="c4c" aria-label="DBSCAN 결과"></canvas></div><div class="cwrap"><canvas id="c4e" aria-label="가우스 혼합 결과"></canvas></div></div>
+<p class="msg" id="c4msg"></p>
+<p class="lim">이 단계의 한계: 이 세 데이터는 일부러 만든 모양(설명용, 시드 고정)이고 정답이 있어서 비교가 쉽습니다. 실제 데이터는 정답이 없으므로, 여러 방법이 같은 답을 내는 부분을 더 믿고, 갈리는 부분은 사람이 들여다봅니다.</p>
+</div>
+<round no="4" title="가장 복잡한 방법이 어느 데이터에서나 1등일까?" win="b">
+<cu who="robo" e="e16">새롭고 복잡한 방법이 늘 1등이에요.</cu>
+<cb who="x1" e="e09">둥근 덩어리에서는 넷 다 거의 100%야. 길쭉한 건 가우스 혼합, 초승달은 DBSCAN이 이겨. 1등이 데이터마다 달라.</cb>
+<verdict e="e10">둥근 덩어리에서는 네 방법이 모두 거의 다 맞힙니다. 길쭉한 덩어리에서는 타원을 쓰는 가우스 혼합이 98%로 앞서고 K-평균은 60% 근처입니다. 초승달은 DBSCAN만 100%예요. 이기는 방법은 데이터 모양이 정합니다. 그래서 먼저 그림을 그려 모양을 봐야 해요.</verdict>
+</round>
+<div class="quiz"><quiz q="데이터를 그려 보니 비스듬히 길쭉한 타원 무리 셋이 있다. 가장 먼저 시도해 볼 방법은?" ans="c" ok="가우스 혼합은 분포마다 퍼짐과 기울기를 따로 맞춰 타원 모양 무리를 잘 나눕니다." no="방법마다 어떤 모양을 가정하는지 떠올려 보세요."><o v="a">K-평균</o><o v="b">eps를 아주 작게 한 DBSCAN</o><o v="c">가우스 혼합</o></quiz></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>튀는 값 앞에서 — 평균은 끌려가고, 밀도는 버틴다</h2></div>
+<span class="lvtag g">일상: 회식 장소 정하기</span><span class="lvtag">한계: 평균의 민감함</span>
+<say who="doc" e="e07">팀원 다섯 명이 강남에 살고 한 명만 부산에 살면, 여섯 명 집의 평균 위치는 대전 근처가 됩니다. 아무도 안 사는 곳이죠. K-평균의 중심점도 이렇게 튀는 값에 끌려갑니다. 실전 연습장 쇼핑몰의 법인 회원을 떠올려 보세요.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 한계를 알아야 하나</h4>
+<ol><li><b>문제 상황</b> — 측정 실수, 특이한 고객, 고장 난 센서처럼 무리와 동떨어진 값이 섞여 있습니다.</li>
+<li><b>K-평균의 약점</b> — 모든 점을 반드시 묶음에 넣고, 중심점은 평균이라 멀리 있는 점 하나가 크게 끌어당깁니다.</li>
+<li><b>대처</b> — DBSCAN처럼 외딴 점을 잡음으로 빼는 방법을 쓰거나, 튀는 값을 먼저 찾아 빼고 K-평균을 돌립니다. 평균 대신 중앙값에 가까운 대표점을 쓰는 방법(K-메도이드)도 있습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 평균은 한 사람의 큰 목소리에 휘둘리고, 밀도는 머릿수로 정해요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">튀는 값 하나가 평균을 얼마나 끌어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균과 중앙값의 차이입니다. 평균은 모든 값을 더하니 큰 값 하나에 크게 움직이고, 중앙값은 가운데 값이라 거의 안 움직입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>값</td><td>2, 3, 3, 4, 3</td></tr>
+<tr><td>평균 / 중앙값</td><td>3 / 3</td></tr>
+<tr><td>튀는 값 33 추가</td><td>2, 3, 3, 4, 3, 33</td></tr>
+<tr><td>평균 / 중앙값</td><td>8 / 3</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>(2 + 3 + 3 + 4 + 3 + 33) ÷ 6 = 48 ÷ 6 = <b>8</b><br>값 여섯 개 중 다섯 개가 2~4인데 평균이 8이 됐어요. 중앙값은 (3 + 3) ÷ 2 = <b>3</b> 그대로입니다.</p>
+<say who="asst" e="e10">K-평균의 중심점이 바로 평균이니까, 튀는 값이 있으면 중심점이 아무도 없는 곳으로 끌려가는 거군요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>"우리 동네 평균 연봉"이 부자 한 명 때문에 확 올라가면, 실제 이웃들의 형편과 거리가 멀어지죠. 그래서 뉴스는 중앙값을 함께 말합니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>공장 센서 기록을 묶기 전에 DBSCAN으로 잡음점을 먼저 찾아 따로 점검하고, 나머지로 K-평균을 돌려 "정상 운전 패턴"을 만듭니다. 잡음점은 고장 후보 목록이 됩니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">둥근 덩어리 셋에 외딴 점을 늘려 가면, K-평균과 DBSCAN은 각각 어떻게 될까요?</say>
+<say who="robo" e="e16">점 몇 개 늘어난다고 뭐가 달라져요. 둘 다 그대로예요!</say>
+<say who="x3" e="e09">조건을 바꿔 보자. 외딴 점을 0개에서 20개까지 늘려 볼게.</say>
+<say who="asst" e="e07">별은 K-평균의 중심점, 빈 별은 외딴 점이 없을 때의 중심점이에요. ✕는 DBSCAN이 잡음으로 뺀 점입니다.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>외딴 점 넣기</h3>
+<p class="how">외딴 점 개수를 늘려 보세요. 왼쪽은 K-평균(K = 3), 오른쪽은 DBSCAN(eps 0.5, min_samples 5)입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">외딴 점</span><input type="range" id="o5n" min="0" max="20" value="0"><span class="val" id="o5nV">0</span></label></div>
+<div class="readout"><div>K-평균 중심점이 끌려간 거리(합)<b id="o5mv">-</b></div><div>K-평균에서 외딴 점만으로 된 묶음<b id="o5solo">-</b></div><div>DBSCAN이 잡음으로 뺀 외딴 점<b id="o5db">-</b></div></div>
+<div class="graphs"><div class="cwrap"><canvas id="o5a" aria-label="K-평균 결과"></canvas></div><div class="cwrap"><canvas id="o5b" aria-label="DBSCAN 결과"></canvas></div></div>
+<p class="msg" id="o5msg"></p>
+<p class="lim">이 단계의 한계: DBSCAN도 외딴 점이 여러 개 모여 있으면 그것을 하나의 작은 무리로 볼 수 있습니다. "튀는 값"인지 "작지만 진짜인 무리"인지는 결국 사람이 확인해야 합니다.</p>
+</div>
+<round no="5" title="외딴 점 몇 개쯤은 K-평균에 아무 영향이 없을까?" win="b">
+<cu who="robo" e="e16">점 몇 개 늘어난다고 달라지지 않아요.</cu>
+<cb who="x3" e="e09">외딴 점이 늘수록 중심점이 끌려가고, 어느 순간 무리 하나를 통째로 빼앗아 외딴 점 묶음이 생겨.</cb>
+<verdict e="e10">외딴 점을 늘리면 K-평균 중심점이 점점 끌려가고, 8개쯤부터는 외딴 점들이 묶음 하나를 통째로 차지해 원래 무리 두 개가 하나로 합쳐집니다(쇼핑몰 장면과 같은 일). DBSCAN은 세 무리를 그대로 지키고, 외딴 점이 적을 때는 모두 ✕(잡음)로 뺍니다. 다만 외딴 점이 12개쯤 되어 서로 가까이 뭉치면 DBSCAN도 그것을 작은 넷째 무리로 봅니다. 잡음인지 작은 무리인지는 사람이 확인할 몫이에요.</verdict>
+</round>
+<div class="quiz"><quiz q="값 1, 2, 3, 4, 100의 평균과 중앙값은?" ans="b" ok="평균은 110 ÷ 5 = 22, 중앙값은 가운데 값 3입니다. 튀는 값 100이 평균만 크게 끌었어요." no="평균은 모두 더해 개수로 나누고, 중앙값은 크기순 가운데 값입니다."><o v="a">평균 3, 중앙값 22</o><o v="b">평균 22, 중앙값 3</o><o v="c">둘 다 22</o></quiz></div>
+</section>
+
+<!-- 대결 -->
+<section class="level" id="duel">
+<h2>대결 — 새 방법이 나왔으니 K-평균은 은퇴해야 할까?</h2>
+<say who="doc" e="e08">마지막 라운드입니다. USER팀은 "세 방법이 K-평균의 약점을 다 고쳤으니 K-평균은 은퇴", 초파리와 features팀은 "여전히 K-평균이 나은 경우가 있다"고 합니다. 판정 기준은 둘입니다. 물고기 데이터에서의 결과, 그리고 데이터가 커질 때 걸리는 시간.</say>
+<div class="talk">
+<say who="robo" e="e16">약점이 다 고쳐졌으니 K-평균은 은퇴예요!</say>
+<say who="fly" e="e09">물고기 체형처럼 둥근 덩어리면 네 방법이 비슷해. 그럼 남는 건 속도와 설명하기 쉬움이야.</say>
+<say who="x2" e="e09">데이터 수를 늘려 가며 시간을 재 보자.</say>
+<say who="asst" e="e07">버튼을 누르면 이 브라우저에서 데이터 수를 늘려 가며 네 방법의 계산 시간을 잽니다. 큰 데이터는 몇 초 걸릴 수 있어요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 대결</span>물고기 결과와 계산 시간</h3>
+<p class="how">위 표는 물고기 체형(표준화, K = 3 또는 DBSCAN eps 0.4)에서 네 방법의 묶음 구성, 아래 그래프는 둥근 덩어리 데이터의 점 수를 늘릴 때 걸린 시간입니다(이 기기 기준).</p>
+<div class="ctrl"><button class="bt primary" id="duRun">대결 시작</button></div>
+<div class="tb"><table id="duTab"></table></div>
+<div class="cwrap"><canvas id="cvD" aria-label="데이터 수에 따른 계산 시간"></canvas></div>
+<p class="msg" id="duMsg">아직 계산하지 않았어요. "대결 시작"을 눌러 주세요.</p>
+</div>
+<round no="6" title="대결: 새 방법이 나왔으니 K-평균은 은퇴해야 할까?" win="b">
+<cu who="robo" e="e16">약점이 다 고쳐졌으니 K-평균은 은퇴예요.</cu>
+<cb who="fly" e="e09">물고기처럼 둥근 덩어리면 결과가 비슷하고, 데이터가 커지면 K-평균이 훨씬 빨라.</cb>
+<verdict e="e10">물고기 체형에서는 네 방법이 거의 같은 세 묶음을 찾습니다(DBSCAN은 몇 마리를 잡음으로 뺌). 그런데 점 수를 늘리면 계층 군집의 시간이 가장 가파르게 늘고, K-평균이 가장 덜 늘어납니다. 데이터가 크고 무리가 둥글면 K-평균이 여전히 좋은 선택이에요. 1부 「70년」 절에서 본 "단순하다·빠르다·부품이 된다"가 은퇴하지 않는 이유입니다.</verdict>
+</round>
+<say who="doc" e="e10">AI 판단 코너입니다. AI가 "DBSCAN이 이상 거래 37건을 찾았다"고 보고하면 이렇게 물어보세요. <b>① eps와 min_samples는 얼마였고 왜 그 값인가? ② 단위를 맞췄나? ③ eps를 조금 바꿔도 37건이 비슷하게 나오나? ④ 잡음점이 정말 이상한 것인지 몇 건을 직접 봤나?</b> 잡음점은 "후보"일 뿐, 이상 거래라는 판정은 사람이 합니다.</say>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 네 가지 묶기 방법 비교표</h2>
+<div class="tb"><table>
+<tr><th>방법</th><th>K를 정하나</th><th>잘 맞는 모양</th><th>튀는 값</th><th>결과</th><th>큰 데이터</th></tr>
+<tr><td>K-평균</td><td>예</td><td>둥글고 비슷한 크기</td><td>약함(끌려감)</td><td>묶음 번호</td><td>빠름</td></tr>
+<tr><td>계층 군집(Ward)</td><td>나중에 자를 때</td><td>둥근 모양(연결 규칙에 따라 다름)</td><td>약함</td><td>가계도 + 묶음 번호</td><td>느림</td></tr>
+<tr><td>DBSCAN</td><td>아니오(eps·min_samples)</td><td>휜 모양, 아무 모양</td><td>강함(잡음으로 뺌)</td><td>묶음 번호 + 잡음(−1)</td><td>중간</td></tr>
+<tr><td>가우스 혼합</td><td>예</td><td>타원, 크기가 다른 무리</td><td>약함</td><td>묶음별 확률</td><td>중간</td></tr>
+</table></div>
+<div class="recap"><b>업무에서 고를 때 3줄.</b> ① 먼저 그림(2~3개 숫자로 줄여서라도)으로 모양을 본다. ② 둥글고 크면 K-평균, 휘었거나 튀는 값이 많으면 DBSCAN, 경계가 애매해 확률이 필요하면 가우스 혼합, 여러 수준의 분류표가 필요하면 계층 군집. ③ 두세 방법을 함께 돌려 일치하는 부분부터 믿는다.</div>
+<div class="recap"><b>원자료 그림과 함께 보기.</b> 「Clustering Algorithms Explained」 6장(영문, 그림 왼쪽 위 "ML Tut" 표시, 정확한 출처 확인 중)의 ① K-평균 ⑤ 실루엣 ⑥ 엘보는 1·2부에서, ② 계층 군집 ③ DBSCAN ④ 가우스 혼합은 이 3부에서 다뤘습니다. 원자료 그림 속 실루엣·엘보 코드 일부는 글자가 겹쳐 인쇄되어 읽기 어려우니, 이 시리즈의 <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북</a> 코드를 쓰세요.</div>
+<say who="doc" e="e10">오늘도 이긴 쪽은 "세 가지 데이터에 다 돌려 본 쪽"이었습니다. 여기서 비교표를 한 번 더 보고 쉬어 가도 좋아요.</say>
+</section>
+
+<section class="level" id="outro">
+<h2>아웃트로</h2>
+<say who="robo" e="e15">K-평균 은퇴는 취소예요… 큰 데이터에서는 제일 빠르네요.</say>
+<say who="x3" e="e13">대신 초승달이랑 외딴 점은 DBSCAN한테 맡기자.</say>
+<say who="moa" e="e12">eps 정하는 법은 꼭 기억할게요. 너무 작으면 쪼개지고, 너무 크면 붙어요.</say>
+<say who="fly" e="e16">이제 실전 연습장에서 직접 돌려 볼 차례야.</say>
+<say who="doc" e="e08">방법 네 가지를 다 외울 필요는 없습니다. "모양을 먼저 보고 고른다" 한 줄이면 충분해요.</say>
+<div class="sernav"><a href="02_choose_k.html">← 2부</a><a href="index.html">목차</a><a class="now" href="practice/index.html">다음: 실전 연습장 →</a></div>
+</section>
+</main>
+<board/>
+<style>.graphs4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.graphs{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:760px){.graphs4,.graphs{grid-template-columns:1fr}}</style>
+
+<pagejs>
+var F=KM.fish, X=KM.cols(['hr','wr']), MS=KM.meanStd(X), Z=KM.standardize(X,MS);
+var BOX={x0:12,x1:47,y0:7,y1:22,ratio:0.56,minH:250,maxH:400,xlab:'키 비율(%)',ylab:'두께 비율(%)'};
+function bbox(D,pad){ var xs=D.map(function(p){return p[0];}), ys=D.map(function(p){return p[1];}); var a=Math.min.apply(null,xs),b=Math.max.apply(null,xs),c=Math.min.apply(null,ys),d=Math.max.apply(null,ys); pad=pad||0.08; var px=(b-a)*pad,py=(d-c)*pad; return {x0:a-px,x1:b+px,y0:c-py,y1:d+py}; }
+function drawLab(P,D,lab,opt){ opt=opt||{}; var c=P.ctx; c.save(); P.clip();
+  D.forEach(function(p,i){ var l=lab[i], X0=P.X(p[0]), Y0=P.Y(p[1]);
+    if(l<0){ c.strokeStyle='#7a8194'; c.lineWidth=1.6; c.beginPath(); c.moveTo(X0-4,Y0-4); c.lineTo(X0+4,Y0+4); c.moveTo(X0+4,Y0-4); c.lineTo(X0-4,Y0+4); c.stroke(); return; }
+    c.fillStyle=KM.CLC[l%KM.CLC.length]; c.globalAlpha= opt.alpha?opt.alpha[i]:0.85; KM.mark(c,X0,Y0,l,opt.core? (opt.core[i]?4.4:2.6):3.8); c.globalAlpha=1; }); c.restore(); }
+var KMB=KM.best(Z,3,'pp',10,1);
+/* 도구 1: 가계도 */
+(function(){
+  var M=KM.ward(Z), n=Z.length, cv1=document.getElementById('cv1a'), cv2=document.getElementById('cv1b');
+  /* 잎 순서 */
+  var kids={}; M.forEach(function(m,s){ kids[n+s]=[m.a,m.b]; });
+  var order=[]; (function walk(x){ if(x<n){ order.push(x); return; } walk(kids[x][0]); walk(kids[x][1]); })(2*n-2);
+  var pos={}; order.forEach(function(leaf,i){ pos[leaf]=i; });
+  var hgt={}; for(var i=0;i<n;i++) hgt[i]=0; M.forEach(function(m,s){ pos[n+s]=(pos[m.a]+pos[m.b])/2; hgt[n+s]=m.h; });
+  function draw(){
+    var k=+document.getElementById('h1k').value, cutH=(M[n-k].h+M[n-k-1].h)/2;
+    var P=new LAB.Plot(cv1,{x0:-1,x1:n,y0:0,y1:Math.ceil(M[n-2].h)+1,ratio:0.42,minH:220,maxH:320,ylab:'합치기 높이',noXlab:true}); P.clear();
+    var c=P.ctx, lab=KM.cut(n,M,k);
+    c.lineWidth=1.2;
+    M.forEach(function(m,s){ var id=n+s, col= m.h<cutH ? KM.CLC[lab[order[Math.round(pos[m.a])]]%8]||'#7a8194' : '#7a8194';
+      var leafA=m.a<n?m.a:null; c.strokeStyle= m.h<cutH ? KM.CLC[lab[firstLeaf(m.a)]%8] : '#9aa3b5';
+      c.beginPath(); c.moveTo(P.X(pos[m.a]),P.Y(hgt[m.a])); c.lineTo(P.X(pos[m.a]),P.Y(m.h)); c.lineTo(P.X(pos[m.b]),P.Y(m.h)); c.lineTo(P.X(pos[m.b]),P.Y(hgt[m.b])); c.stroke(); });
+    P.hline(cutH,'#be123c',[6,4],'가위선 (K = '+k+')');
+    var P2=new LAB.Plot(cv2,BOX); P2.clear(); KM.scatter(P2,X,lab,4);
+    /* K-평균과 일치: 묶음 짝 맞추기(많이 겹치는 순) */
+    var kmL=KM.best(Z,k,'pp',10,1).lab; var t={}; lab.forEach(function(l,i){ var key=l+'_'+kmL[i]; t[key]=(t[key]||0)+1; });
+    var pairs=Object.keys(t).sort(function(a,b){return t[b]-t[a];}), uh={}, uk={}, same=0; pairs.forEach(function(p){ var a=p.split('_'); if(!uh[a[0]]&&!uk[a[1]]){ uh[a[0]]=1; uk[a[1]]=1; same+=t[p]; } });
+    document.getElementById('h1h').textContent=cutH.toFixed(2); document.getElementById('h1up').textContent=M[n-k].h.toFixed(2)+' (아래 '+M[n-k-1].h.toFixed(2)+')'; document.getElementById('h1ag').textContent=same+' / 158마리';
+    var m=document.getElementById('h1msg'), jump=M[n-k].h/M[n-k-1].h;
+    m.className= jump>2?'msg ok':'msg';
+    m.textContent='K = '+k+': 바로 위 합치기 높이는 '+M[n-k].h.toFixed(2)+', 그 아래는 '+M[n-k-1].h.toFixed(2)+'로 '+jump.toFixed(1)+'배 차이입니다. '+(jump>2?'가지가 크게 길어지는 곳이라 자르기 자연스러운 높이예요. ':'차이가 크지 않아 자르는 위치로는 애매합니다. ')+'묶음 구성: '+KM.mix(lab,k).map(KM.mixText).join(' / ');
+  }
+  var fl={}; function firstLeaf(x){ if(x<n) return x; if(fl[x]!==undefined) return fl[x]; return fl[x]=firstLeaf(kids[x][0]); }
+  LAB.bindRange('h1k',draw); draw(); LAB.onResize(draw);
+})();
+/* 도구 2: DBSCAN */
+(function(){
+  var d='moons', MO=LAB.moons(100,5,0.08), cv=document.getElementById('cv2');
+  function draw(){
+    var eps=+document.getElementById('d2e').value, D=d==='moons'?MO.X:Z, r=KM.dbscan(D,eps,5);
+    var b=d==='moons'?bbox(D):{x0:-2.2,x1:2.4,y0:-2.4,y1:2.8};
+    var P=new LAB.Plot(cv,{x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,ratio:0.56,minH:250,maxH:380,noXlab:true,noYlab:true}); P.clear();
+    drawLab(P,D,r.lab,{core:r.core});
+    var acc= d==='moons'?KM.agree(r.lab,MO.Y):null;
+    document.getElementById('d2k').textContent=r.k+'개'; document.getElementById('d2n').textContent=r.noise+'개'; document.getElementById('d2a').textContent= acc===null?'-':Math.round(acc*100)+'%';
+    var m=document.getElementById('d2msg');
+    if(d==='moons'){ if(r.k===2&&acc>0.98){ m.className='msg ok'; m.textContent='eps '+eps.toFixed(2)+': 두 초승달을 '+Math.round(acc*100)+'% 맞혔어요. 2부의 K-평균(76%)이 못 한 일을, K를 정하지 않고 해냈습니다.'; }
+      else if(r.k>2){ m.className='msg bad'; m.textContent='eps '+eps.toFixed(2)+': 반경이 작아 묶음이 '+r.k+'개로 쪼개지고 잡음이 '+r.noise+'개 생겼어요. eps를 조금 키워 보세요.'; }
+      else { m.className='msg bad'; m.textContent='eps '+eps.toFixed(2)+': 반경이 커서 두 초승달이 '+r.k+'개 묶음으로 붙어 버렸어요.'; } }
+    else { m.className= r.k===3?'msg ok':'msg'; m.textContent='물고기 체형, eps '+eps.toFixed(2)+': 묶음 '+r.k+'개, 잡음 '+r.noise+'마리. '+(r.k===3?'K-평균과 같은 세 체형이 나오고, 경계 바깥 외딴 물고기 몇 마리는 잡음으로 빠졌어요. ':'')+'구성: '+KM.mix(r.lab.map(function(v){return v<0?99:v;}),r.k).map(KM.mixText).join(' / '); }
+  }
+  LAB.seg('d2d',function(v){ d=v; var e=document.getElementById('d2e'); e.value= v==='moons'?0.12:0.4; e.dispatchEvent(new Event('input')); });
+  LAB.bindRange('d2e',draw); draw(); LAB.onResize(draw);
+})();
+/* 도구 3: 가우스 혼합 */
+(function(){
+  var g=KM.gmm(Z,3,1,200), cv=document.getElementById('cv3');
+  var order=Z.map(function(_,i){return i;}).sort(function(a,b){ return Math.max.apply(null,g.R[a])-Math.max.apply(null,g.R[b]); });
+  var unsure=g.R.filter(function(r){ return Math.max.apply(null,r)<0.9; }).length;
+  var NM=g.mu.map(function(m){ var raw=[m[0]*MS.s[0]+MS.m[0], m[1]*MS.s[1]+MS.m[1]]; return raw[0]>34?'높은 체형':(raw[0]<21?'가는 체형':'보통 체형'); });
+  function draw(){
+    var sel=order[+document.getElementById('g3i').value];
+    var P=new LAB.Plot(cv,{x0:-2.2,x1:2.4,y0:-2.4,y1:2.8,ratio:0.56,minH:250,maxH:400,xlab:'키 비율(표준화)',ylab:'두께 비율(표준화)'}); P.clear();
+    var alpha=g.R.map(function(r){ return 0.2+0.8*(Math.max.apply(null,r)-0.34)/0.66; });
+    drawLab(P,Z,g.lab,{alpha:alpha});
+    g.mu.forEach(function(m,c){ KM.ellipse(P,m,g.S[c],KM.CLC[c],2); KM.star(P,m[0],m[1],KM.CLC[c],12); });
+    var c2=P.ctx; c2.save(); c2.strokeStyle='#1d2230'; c2.lineWidth=2.4; c2.beginPath(); c2.arc(P.X(Z[sel][0]),P.Y(Z[sel][1]),9,0,7); c2.stroke(); c2.restore();
+    var f=F[sel], r=g.R[sel];
+    document.getElementById('g3out').innerHTML='<div>고른 물고기<b>'+KM.SPKO[f.sp]+' · 키 '+f.hr.toFixed(1)+'% · 두께 '+f.wr.toFixed(1)+'%</b></div>'+r.map(function(p,c){ return '<div class="'+(p>0.5?'good':'')+'">'+KM.badge(c)+' '+NM[c]+'일 확률<b>'+Math.round(p*100)+'%</b></div>'; }).join('');
+    var m=document.getElementById('g3msg'), top=Math.max.apply(null,r);
+    m.className= top<0.9?'msg bad':'msg ok';
+    m.textContent='가장 높은 확률이 90%에 못 미치는 물고기는 158마리 중 '+unsure+'마리입니다. 지금 고른 물고기는 '+(top<0.9?'그중 하나로, 두 체형 사이에 걸쳐 있어요. K-평균이라면 이 물고기도 100% 한쪽에 넣었을 거예요.':'한 체형일 확률이 '+Math.round(top*100)+'%로 뚜렷합니다.')+' 분포 비중: '+g.w.map(function(w,c){return NM[c]+' '+Math.round(w*100)+'%';}).join(', ');
+  }
+  LAB.bindRange('g3i',draw); draw(); LAB.onResize(draw);
+})();
+/* 도구 4: 네 방법 */
+var DATA={
+  round:function(){ return KM.blobs([{n:60,x:-2,y:0,sx:0.5},{n:60,x:2,y:0,sx:0.5},{n:60,x:0,y:2.5,sx:0.5}],3); },
+  long:function(){ return KM.blobs([{n:70,x:0,y:0,sx:1.6,sy:0.25},{n:70,x:0,y:1.2,sx:1.6,sy:0.25},{n:70,x:0.3,y:2.4,sx:1.6,sy:0.25}],7); },
+  moons:function(){ var m=LAB.moons(100,5,0.08); return {X:m.X,Y:m.Y}; } };
+var EPS={round:0.5,long:0.35,moons:0.25}, KK={round:3,long:3,moons:2};
+(function(){
+  var d='round', cache={};
+  function calc(){ if(cache[d]) return cache[d]; var D=DATA[d](), k=KK[d];
+    var a=KM.best(D.X,k,'pp',10,1).lab, b=KM.cut(D.X.length,KM.ward(D.X),k), cc=KM.dbscan(D.X,EPS[d],5), e=KM.gmm(D.X,k,1,200).lab;
+    cache[d]={D:D,res:[['K-평균',a,k],['계층(Ward)',b,k],['DBSCAN (eps '+EPS[d]+')',cc.lab,cc.k,cc.noise],['가우스 혼합',e,k]]}; return cache[d]; }
+  function draw(){ var r=calc(), b=bbox(r.D.X);
+    ['c4a','c4b','c4c','c4e'].forEach(function(id,j){ var P=new LAB.Plot(document.getElementById(id),{x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,ratio:0.7,minH:200,maxH:300,noXlab:true,noYlab:true}); P.clear(); drawLab(P,r.D.X,r.res[j][1]); P.text(b.x0+(b.x1-b.x0)*0.02,b.y1-(b.y1-b.y0)*0.06,r.res[j][0],'#1d2230','left',13); });
+    var best=null; document.getElementById('c4tab').innerHTML='<tr><th>방법</th><th>맞은 비율</th><th>묶음 수</th><th>잡음</th></tr>'+r.res.map(function(x){ var acc=KM.agree(x[1],r.D.Y); if(x[2]===KK[d] && (!best||acc>best[1])) best=[x[0],acc]; return '<tr><td>'+x[0]+'</td><td>'+Math.round(acc*100)+'%</td><td>'+x[2]+'</td><td>'+(x[3]===undefined?'-':x[3]+'개')+'</td></tr>'; }).join('');
+    var m=document.getElementById('c4msg'); m.className='msg ok';
+    m.textContent={round:'둥근 덩어리: 네 방법이 모두 거의 다 맞혔어요. 이런 데이터라면 가장 빠르고 설명하기 쉬운 K-평균으로 충분합니다.',long:'길쭉한 덩어리: 타원을 쓰는 가우스 혼합이 가장 잘 맞혔어요. K-평균과 계층(Ward)은 둥근 공을 가정해 덩어리를 가로로 잘라 버렸고, DBSCAN은 묶음 수가 '+r.res[2][2]+'개로 쪼개졌어요.',moons:'초승달: DBSCAN만 두 초승달을 그대로 따라갔어요. 나머지 셋은 직선이나 타원으로 잘라 끝부분을 놓칩니다.'}[d]+' (묶음 수가 정답과 같은 방법 중 1등: '+best[0]+')';
+  }
+  LAB.seg('c4d',function(v){d=v;draw();}); draw(); LAB.onResize(draw);
+})();
+/* 도구 5: 외딴 점 */
+(function(){
+  var base=DATA.round(), r0=LAB.rng(31), OUT=[]; for(var i=0;i<20;i++) OUT.push([6+r0()*3, 4+r0()*3]);
+  var b0=KM.best(base.X,3,'pp',10,1).C;
+  function draw(){
+    var n=+document.getElementById('o5n').value, D=base.X.concat(OUT.slice(0,n)), isOut=D.map(function(_,i){return i>=base.X.length;});
+    var km=KM.best(D,3,'pp',10,1), db=KM.dbscan(D,0.5,5);
+    var mv=0; b0.forEach(function(c){ var m=Infinity; km.C.forEach(function(q){ m=Math.min(m,Math.sqrt(KM.d2(c,q))); }); mv+=m; });
+    var solo=0; for(var c=0;c<3;c++){ var mem=D.filter(function(_,i){return km.lab[i]===c;}); if(mem.length && D.every(function(_,i){ return km.lab[i]!==c || isOut[i]; })) solo++; }
+    var dbOut=OUT.slice(0,n).filter(function(_,j){ return db.lab[base.X.length+j]<0; }).length;
+    var bx={x0:-3.5,x1:9.5,y0:-1.8,y1:7.5};
+    var P=new LAB.Plot(document.getElementById('o5a'),{x0:bx.x0,x1:bx.x1,y0:bx.y0,y1:bx.y1,ratio:0.7,minH:220,maxH:320,noXlab:true,noYlab:true}); P.clear();
+    drawLab(P,D,km.lab); b0.forEach(function(c){ KM.star(P,c[0],c[1],'#7a8194',10,true); }); km.C.forEach(function(c,i){ KM.star(P,c[0],c[1],KM.CLC[i],12); }); P.text(bx.x0+0.3,bx.y1-0.5,'K-평균 (K = 3)','#1d2230','left',13);
+    var P2=new LAB.Plot(document.getElementById('o5b'),{x0:bx.x0,x1:bx.x1,y0:bx.y0,y1:bx.y1,ratio:0.7,minH:220,maxH:320,noXlab:true,noYlab:true}); P2.clear();
+    drawLab(P2,D,db.lab,{core:db.core}); P2.text(bx.x0+0.3,bx.y1-0.5,'DBSCAN (eps 0.5)','#1d2230','left',13);
+    document.getElementById('o5mv').textContent=mv.toFixed(2); document.getElementById('o5solo').textContent=solo+'개'; document.getElementById('o5db').textContent=n?dbOut+' / '+n+'개':'-';
+    var m=document.getElementById('o5msg');
+    if(!n){ m.className='msg'; m.textContent='외딴 점이 없을 때는 두 방법 모두 세 무리를 잘 찾아요. 슬라이더로 외딴 점을 넣어 보세요.'; }
+    else if(solo){ m.className='msg bad'; m.textContent='외딴 점 '+n+'개: K-평균은 외딴 점들에 묶음 하나를 내주고, 원래 무리 둘을 한 묶음으로 합쳐 버렸어요. DBSCAN은 외딴 점 '+dbOut+'개를 잡음으로 빼고 '+db.k+'개 무리를 찾았습니다.'; }
+    else { m.className='msg'; m.textContent='외딴 점 '+n+'개: K-평균 중심점이 합쳐서 '+mv.toFixed(2)+'만큼 끌려갔어요(빈 별 → 찬 별). DBSCAN은 외딴 점 '+dbOut+'개를 잡음으로 뺐어요. 더 늘려 보세요.'; }
+  }
+  LAB.bindRange('o5n',draw); draw(); LAB.onResize(draw);
+})();
+/* 대결 */
+(function(){
+  var res=null, cv=document.getElementById('cvD');
+  function draw(){ var NS=[100,200,400,800];
+    var mx=1; if(res) res.forEach(function(r){ r.t.forEach(function(v){ mx=Math.max(mx,v); }); });
+    var P=new LAB.Plot(cv,{x0:0,x1:850,y0:0,y1:Math.ceil(mx*1.15),ratio:0.46,minH:230,maxH:330,xlab:'점 수',ylab:'걸린 시간(ms)'}); P.clear();
+    if(!res) return; res.forEach(function(r,j){ P.line(NS.map(function(n,i){return [n,r.t[i]];}),KM.CLC[j],2.4); NS.forEach(function(n,i){ P.dot(n,r.t[i],KM.CLC[j],4); }); P.text(830,r.t[3],r.name,KM.CLC[j],'right',12); }); }
+  document.getElementById('duRun').onclick=function(){
+    var m=document.getElementById('duMsg'); m.className='msg'; m.textContent='계산 중이에요…';
+    setTimeout(function(){
+      var rows=[['K-평균',KMB.lab],['계층(Ward)',KM.cut(158,KM.ward(Z),3)],['DBSCAN (eps 0.4)',KM.dbscan(Z,0.4,5).lab],['가우스 혼합',KM.gmm(Z,3,1,200).lab]];
+      document.getElementById('duTab').innerHTML='<tr><th>방법</th><th>묶음 구성(정답표로 확인)</th></tr>'+rows.map(function(r){ var k=Math.max.apply(null,r[1])+1, mix=KM.mix(r[1].map(function(v){return v<0?99:v;}),k).map(KM.mixText); var noise=r[1].filter(function(v){return v<0;}).length; return '<tr><td>'+r[0]+'</td><td>'+mix.join(' / ')+(noise?' / 잡음 '+noise+'마리':'')+'</td></tr>'; }).join('');
+      var NS=[100,200,400,800]; res=[{name:'K-평균',t:[]},{name:'계층',t:[]},{name:'DBSCAN',t:[]},{name:'가우스 혼합',t:[]}];
+      NS.forEach(function(n){ var D=KM.blobs([{n:n/4,x:-2,y:0,sx:0.5},{n:n/4,x:2,y:0,sx:0.5},{n:n/2,x:0,y:2.5,sx:0.5}],9).X;
+        var t=performance.now(); KM.best(D,3,'pp',3,1); res[0].t.push(performance.now()-t);
+        t=performance.now(); KM.ward(D); res[1].t.push(performance.now()-t);
+        t=performance.now(); KM.dbscan(D,0.3,5); res[2].t.push(performance.now()-t);
+        t=performance.now(); KM.gmm(D,3,1,60); res[3].t.push(performance.now()-t); });
+      draw();
+      var r=function(j){ return res[j].t[0].toFixed(0)+' → '+res[j].t[3].toFixed(0)+'ms'; };
+      m.className='msg ok'; m.textContent='물고기에서는 네 방법이 거의 같은 세 체형을 찾았어요. 점 수를 100에서 800으로 8배 늘리자 걸린 시간은 K-평균 '+r(0)+', 계층 '+r(1)+', DBSCAN '+r(2)+', 가우스 혼합 '+r(3)+'였어요(이 기기 기준, 매번 조금씩 다름). 계층 군집은 점 수의 세제곱에 가깝게 늘어서, 1만 개쯤이면 이 페이지에서는 감당하기 어렵습니다.';
+    },30);
+  };
+  draw(); LAB.onResize(draw);
+})();
+</pagejs>

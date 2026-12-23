@@ -21,6 +21,11 @@
     "export": true
    },
    {
+    "path": "03_other_methods.html",
+    "kg": true,
+    "export": true
+   },
+   {
     "path": "practice/index.html",
     "kg": false,
     "export": false
@@ -28,7 +33,8 @@
   ],
   "files": [
    "_build/kg/01_kmeans/kg.json",
-   "_build/kg/02_choose_k/kg.json"
+   "_build/kg/02_choose_k/kg.json",
+   "_build/kg/03_other_methods/kg.json"
   ]
  },
  "i18n": {
@@ -36,7 +42,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 4
+   "ko": 5
   },
   "readme_langs": [
    "ko"

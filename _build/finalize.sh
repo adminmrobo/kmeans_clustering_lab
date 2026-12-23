@@ -6,7 +6,7 @@ RS=/root/.claude/skills/synced/5c4cdcbd-c458-458b-abad-45cd67676395_f15a0a16-6ee
 python3 gen_kg.py >/dev/null
 python3 build.py src/index.html ../index.html >/dev/null
 python3 build.py src/practice.html ../practice/index.html >/dev/null
-for p in 01:01_kmeans 02:02_choose_k; do s=${p%%:*}; o=${p##*:}
+for p in 01:01_kmeans 02:02_choose_k 03:03_other_methods; do s=${p%%:*}; o=${p##*:}
   python3 build.py src/$s.html ../$o.html >/dev/null
   python3 $RS/tools/retrofit.py ../$o.html --kg kg/$o/kg.json --refs kg/$o/refs.json --meta kg/$o/meta.json --backbone $RS/data/backbone_ai.json -o ../$o.kg.html >/dev/null
   python3 $RS/tools/check.py ../$o.html ../$o.kg.html --backbone $RS/data/backbone_ai.json --registry $RS/data/KG_00_registry.json --report kg/$o/check_report.md >/dev/null

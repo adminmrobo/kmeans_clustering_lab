@@ -1,11 +1,11 @@
 <!--META {"title": "K-평균 연구실 1부 · 묶는 원리", "ctitle": "K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기", "file": "01_kmeans.html", "og": "og_01.jpg", "cite": "1부 K-평균은 어떻게 묶을까", "desc": "정답표 없이 비슷한 것끼리 묶는 K-평균 군집을, 물고기 158마리의 체형 데이터와 실험 도구 다섯 개로 직접 돌려 보며 배우는 비전공자용 해설. 중심점, 거리로 배정, 평균으로 옮기기, 반복과 관성까지.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#cast\">팀 소개</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#old\">오래된 이유</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_01", "coverCap": "1부 · K-평균은 어떻게 묶을까", "coverAlt": "흰 탁자의 모눈 지도에 점 세 무리가 있고, 하루가 별 모양 말을 무리 가운데로 옮긴다. 빈 별(옛 자리)에서 찬 별로 점선 화살표가 이어진다. 주판봇은 놀라고, X2는 자로 거리를 재며, 박사와 다른 식구들이 지켜본다."} -->
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 1부 (비전공자판 v1.1)</div>
+<div class="kicker">K-평균 연구실 · 1부 (비전공자판 v1.2)</div>
 <h1>K-평균은 어떻게 묶을까 — 중심점, 가장 가까운 곳, 평균으로 옮기기</h1>
 <p class="q">정답표가 하나도 없는데, 컴퓨터는 무엇을 보고 비슷한 것끼리 묶을까?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-22 · 읽는 시간 약 30분 · 실험 도구 5개 · 물고기 158마리</p>
-<div class="sernav"><a href="index.html">목차</a><a class="now" href="01_kmeans.html">1부 묶는 원리</a><a href="02_choose_k.html">2부 K 고르기와 판정</a><a href="practice/index.html">실전 연습장</a></div>
+<div class="sernav"><a href="index.html">목차</a><a class="now" href="01_kmeans.html">1부 묶는 원리</a><a href="02_choose_k.html">2부 K 고르기와 판정</a><a href="03_other_methods.html">3부 다른 묶기</a><a href="practice/index.html">실전 연습장</a></div>
 <say who="doc" e="e08">오늘 재료는 어시장 물고기 158마리입니다. 그런데 이름표를 전부 떼었어요. 두 팀이 겨룹니다. 주판봇 USER팀은 빨리 결론을 내고, 초파리와 features팀은 X1·X2·X3과 함께 눌러 보고 의심합니다. 저는 심판입니다.</say>
 <say who="robo" e="e16">이름표가 없으면 그냥 무게 순으로 줄 세우면 끝이죠! 우리 USER팀이 이깁니다.</say>
 <say who="fly" e="e09">무게만 보면 큰 도미와 큰 강꼬치고기가 한 묶음이 될걸? X1, X2, X3, 오늘은 너희가 직접 확인해 줘.</say>

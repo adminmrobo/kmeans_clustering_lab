@@ -52,6 +52,11 @@
 8. 픽셀아트 표지: GPT 이미지 작업 꾸러미 제공(docs/gpt_job)
 9. 2부 도구 3의 5% 기준 설명, 목차 도구 수 표기, 링크 접속 확인
 
+## v1.2 (2026-12-23) — 3부 추가
+- 3부 「K-평균이 못 묶는 모양은 누가 묶을까」: 계층 군집(Ward), DBSCAN, 가우스 혼합, 네 방법 비교, 튀는 값, 대결(은퇴해야 할까)
+- 검산: Ward 합치기 높이(위에서 19.311, 12.931, 6.196, 3.323, 2.567)가 scipy linkage(ward)와 소수 셋째 자리까지 같음. DBSCAN 결과가 scikit-learn DBSCAN과 6개 설정 모두 일치(ARI 1.0). 가우스 혼합 비중 0.513/0.291/0.195, 로그 가능도 −212.5(scikit-learn −212.7)
+- 원자료 「Clustering Algorithms Explained」: 사실 오류는 찾지 못함. 실루엣·엘보 코드 일부가 겹쳐 인쇄되어 읽기 어려워 실습 노트북 코드를 쓰도록 안내
+
 ## 원자료와 다르게 쓴 곳
 - ⑥ "converges to a locally optimal solution (minimum inertia)" → "지역 최소(그 출발점에서 더 내려갈 수 없는 관성)"
 - ⑧ k-means++ "probability proportional to the distance" → "거리의 제곱에 비례하는 확률"(Arthur & Vassilvitskii 2007)

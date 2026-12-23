@@ -1,6 +1,6 @@
 <!--META {"title": "K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기 (비전공자판)", "ctitle": "K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기", "file": "index.html", "og": "og_index.jpg", "cite": "목차", "desc": "K-평균 군집의 원리(1부), K 고르기와 결과 판정(2부), 실전 연습장까지. 물고기 158마리 데이터로 주판봇 USER팀과 초파리와 features팀이 겨루고 박사가 판정하는, 직접 돌려 보며 배우는 비전공자용 K-평균 해설 시리즈.", "nav": "<a href=\"#list\">차례</a><a href=\"#path\">배우는 길</a><a href=\"#teams\">두 팀</a><a href=\"#src\">자료</a>", "cover": "cover_index", "coverCap": "정답 없이 비슷한 것끼리 묶기", "coverAlt": "흰 연구실 바닥에 물고기 스티커가 파랑·주황·초록 세 무리로 모여 있고 무리마다 별 깃발이 꽂혀 있다. 왼쪽에 주판봇·하루·시아·모아, 오른쪽에 돋보기와 자로 물고기를 살피는 초파리 연구원과 X1·X2·X3, 가운데 뒤에 호루라기를 문 박사."} -->
 <style>
-.serlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.serlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .sercard{display:block;text-decoration:none;color:var(--text);border:1px solid var(--rule2);border-radius:16px;padding:16px;background:#fff;transition:border-color .2s}
 .sercard:hover{border-color:var(--user)}
 .sercard .no{font-size:13px;font-weight:700;color:var(--user)}
@@ -11,25 +11,26 @@
 </style>
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
-<div class="kicker">K-평균 연구실 · 비전공자판 v1.1 (2026-12-23)</div>
+<div class="kicker">K-평균 연구실 · 비전공자판 v1.2 (2026-12-23)</div>
 <h1>K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기</h1>
 <p class="q">이름표가 하나도 없는 데이터를, 컴퓨터는 어떻게 몇 개의 무리로 나눌까? 그리고 그 결과를 어떻게 믿을까?</p>
-<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2부 + 실전 연습장 · 실험 도구 10개와 대결 도구 2개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 3부 + 실전 연습장 · 실험 도구 15개와 대결 도구 3개 · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>과 이어집니다</p>
 <say who="doc" e="e08">이 시리즈는 두 팀의 대결로 진행합니다. 주판봇이 이끄는 USER팀은 빨리 결론을 내고, 초파리 연구원이 이끄는 초파리와 features팀은 X1·X2·X3과 함께 반례를 찾고, 숫자를 확인하고, 조건을 바꿔 봅니다. 저는 심판이에요. 판정 전에 여러분도 어느 팀이 맞을지 골라 보세요.</say>
 <div class="recap" id="boss"><b>팀장이 물어볼 5가지 — K-평균 결과를 받았을 때.</b> ① 단위를 맞췄나(표준화)? ② 출발점을 바꿔 몇 번 돌렸나(k-means++, 보통 10번)? ③ K는 왜 그 숫자인가(엘보·실루엣·운영할 수 있는 무리 수)? ④ 무리마다 실제로 누가 들었나(대표 사례 몇 개)? ⑤ 그림으로 모양을 봤나? 자세한 이유는 <a href="02_choose_k.html#duel">2부 대결 뒤 AI 판단 코너</a>와 <a href="02_choose_k.html#sum">점검표</a>에 있습니다.</div>
 </div></header>
 <main class="wrap">
 <section class="level" id="list" style="padding-top:48px">
 <h2>차례</h2>
-<div class="serlist">
+<div class="serlist serlist4">
 <a class="sercard" href="01_kmeans.html"><span class="no">1부</span><h3>K-평균은 어떻게 묶을까</h3><p>정답 없이 묶기(K-평균과 KNN 비교) → 중심점은 평균 → 가장 가까운 중심점에 배정 → 평균으로 옮기기 → 반복과 관성. 대결: K를 늘리면 늘 좋아질까? 그리고 70년 된 방법이 아직 쓰이는 이유.</p><span class="meta">약 30분 · 도구 5개 · 라운드 6</span></a>
 <a class="sercard" href="02_choose_k.html"><span class="no">2부</span><h3>K는 몇 개가 좋을까</h3><p>엘보 → 단위 맞추기(표준화) → 출발점 고르기(k-means++) → 실루엣 점수 → 둥근 덩어리 가정의 한계. 대결: 3묶음은 곧 물고기 3종류일까?</p><span class="meta">약 30분 · 도구 5개 · 라운드 6</span></a>
+<a class="sercard" href="03_other_methods.html"><span class="no">3부</span><h3>K-평균이 못 묶는 모양은 누가 묶을까</h3><p>계층 군집(가계도 자르기) → DBSCAN(빽빽한 곳 따라가기) → 가우스 혼합(확률로 나누기) → 같은 데이터에 네 방법 → 튀는 값 앞에서. 대결: K-평균은 은퇴해야 할까?</p><span class="meta">약 30분 · 도구 5개 · 라운드 6</span></a>
 <a class="sercard" href="practice/index.html"><span class="no">마지막 장</span><h3>실전 연습장</h3><p>수산물 선별장(무엇으로 묶을까), 쇼핑몰(고객 무리와 튀는 값), 사진 색 줄이기(K와 압축)를 직접 운영합니다.</p><span class="meta">사업장 3곳 · 미션 9개</span></a>
 </div>
 </section>
 <section class="level" id="path">
 <h2>배우는 길</h2>
-<div class="map"><span>비지도학습 · 거리와 표준화</span><i>→</i><span class="now">K-평균 1부 · 2부</span><i>→</i><span>실전 연습장</span><i>→</i><span>다른 묶기 방법(DBSCAN·가우스 혼합)</span></div>
+<div class="map"><span>비지도학습 · 거리와 표준화</span><i>→</i><span class="now">K-평균 1부 · 2부</span><i>→</i><span class="now">3부 계층 군집 · DBSCAN · 가우스 혼합</span><i>→</i><span>실전 연습장</span></div>
 <div class="recap"><b>이 시리즈의 재료.</b> 어시장 물고기 158마리(Fish Market 공개 데이터)의 체형입니다. 키 비율(몸 높이 ÷ 길이)과 두께 비율(몸 두께 ÷ 길이)로 "체형"만 봅니다. 모든 계산은 페이지 안에서 직접 하며, 원자료 인포그래픽(9장)의 숫자 예시도 함께 검산했습니다.</div>
 <div class="tb"><table>
 <tr><th>원자료 인포그래픽</th><th>다루는 곳</th></tr>
@@ -39,6 +40,8 @@
 <tr><td>⑦ 엘보 방법</td><td>2부 1단계</td></tr>
 <tr><td>⑧ 단위 맞추기와 출발점</td><td>2부 2·3단계</td></tr>
 <tr><td>⑨ 평가와 쓰임</td><td>2부 4·5단계, 대결, 실전 연습장</td></tr>
+<tr><td>「Clustering Algorithms Explained」 ② 계층 군집 · ③ DBSCAN · ④ 가우스 혼합</td><td>3부 1~3단계</td></tr>
+<tr><td>같은 그림 ① K-평균 · ⑤ 실루엣 · ⑥ 엘보</td><td>1부, 2부 1·4단계</td></tr>
 </table></div>
 <p class="sub">원자료와 다르게 쓴 곳 두 군데: ⑥번의 "최소 관성"을 "지역 최소(그 출발점에서 더 내려갈 수 없는 관성)"로, ⑧번 k-means++의 "거리에 비례하는 확률"을 "거리의 제곱에 비례하는 확률"로 바꿨습니다.</p>
 </section>
@@ -51,6 +54,7 @@
 <ul>
 <li>물고기 데이터: Fish Market (Kaggle 공개 데이터). 원본 159마리 중 무게가 0으로 기록된 1마리를 뺀 158마리.</li>
 <li>원자료 인포그래픽 「9 K-Means Concepts Every Developer Should Know」 9장(영문): <b>출처 확인 중</b>입니다. 저자가 받은 자료로, 원저작자를 확인하지 못했습니다. 이 시리즈는 그림을 옮겨 싣지 않고 내용 순서만 참고했으며, 숫자 예시는 모두 다시 계산했습니다(맞음 7곳, 바꿈 2곳 · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/docs/REVIEW.md">검산표</a>). 원저작자를 아시면 알려 주세요.</li>
+<li>3부 원자료 인포그래픽 「Clustering Algorithms Explained」 6장(영문): 그림 왼쪽 위에 "ML Tut" 표시가 있으며 정확한 출처는 확인 중입니다. 내용 순서만 참고했고, 그림 속 코드 일부는 글자가 겹쳐 읽기 어려워 쓰지 않았습니다.</li>
 <li>직접 돌려 보기: <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">실습 노트북(파이썬)</a> · <a href="https://github.com/adminmrobo/kmeans_clustering_lab/blob/main/data/fish_market_158.csv">물고기 158마리 CSV</a> · <a href="https://colab.research.google.com/github/adminmrobo/kmeans_clustering_lab/blob/main/notebooks/kmeans_fish.ipynb">Colab에서 열기</a></li>
 <li>함께 보기: <a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a> · <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">거리 기반 분류(KNN·SVM)</a> · <a href="https://adminmrobo.github.io/neuron_reaction/">뉴런 반응 연구실</a></li>
 <li>저장소: <a href="https://github.com/adminmrobo/kmeans_clustering_lab">GitHub · kmeans_clustering_lab</a></li>

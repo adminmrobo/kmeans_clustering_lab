@@ -1,0 +1,133 @@
+[
+ {
+  "id": "ward1963hierarchical",
+  "type": "article-journal",
+  "title": "Hierarchical grouping to optimize an objective function",
+  "author": [
+   {
+    "family": "Ward",
+    "given": "Joe H."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1963
+    ]
+   ]
+  },
+  "container-title": "Journal of the American Statistical Association",
+  "lab": {
+   "work": "lab:work/ward1963hierarchical",
+   "role": "primary",
+   "supports": [
+    "lab:claim/ward-objective"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "ester1996density",
+  "type": "paper-conference",
+  "title": "A density-based algorithm for discovering clusters in large spatial databases with noise",
+  "author": [
+   {
+    "family": "Ester",
+    "given": "Martin"
+   },
+   {
+    "family": "Kriegel",
+    "given": "Hans-Peter"
+   },
+   {
+    "family": "Sander",
+    "given": "Jörg"
+   },
+   {
+    "family": "Xu",
+    "given": "Xiaowei"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1996
+    ]
+   ]
+  },
+  "container-title": "KDD",
+  "lab": {
+   "work": "lab:work/ester1996density",
+   "role": "primary",
+   "supports": [
+    "lab:claim/moons-dbscan"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "dempster1977maximum",
+  "type": "article-journal",
+  "title": "Maximum likelihood from incomplete data via the EM algorithm",
+  "author": [
+   {
+    "family": "Dempster",
+    "given": "A. P."
+   },
+   {
+    "family": "Laird",
+    "given": "N. M."
+   },
+   {
+    "family": "Rubin",
+    "given": "D. B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1977
+    ]
+   ]
+  },
+  "container-title": "Journal of the Royal Statistical Society, Series B",
+  "lab": {
+   "work": "lab:work/dempster1977maximum",
+   "role": "primary",
+   "supports": [
+    "lab:claim/long-gmm"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

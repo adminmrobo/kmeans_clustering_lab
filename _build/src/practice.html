@@ -1,4 +1,4 @@
-<!--META {"title": "K-평균 연구실 · 마지막 장 실전 연습장", "ctitle": "실전 연습장 — 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 묶어 보기", "file": "practice/index.html", "root": "../", "og": "og_practice.jpg", "cite": "마지막 장 실전 연습장", "desc": "1·2부에서 배운 K-평균(중심점·배정·관성)과 K 고르기(엘보·실루엣), 단위 맞추기, 튀는 값을 가상 사업장 세 곳의 시뮬레이터에서 직접 설정하고 미션으로 확인하는 연습장.", "nav": "<a href=\"#fish\">수산물 선별장</a><a href=\"#shop\">쇼핑몰</a><a href=\"#photo\">사진 색</a><a href=\"#wrap\">마무리</a>", "extra_sprites": ["doc_e08","doc_e10","doc_e09","asst_e07","asst_e10","asst_e04","fly_e09","fly_e16","robo_e16","robo_e15","x1_e09","x2_e09","x3_e09"]} -->
+<!--META {"title": "K-평균 연구실 · 마지막 장 실전 연습장", "ctitle": "실전 연습장 — 수산물 선별장, 쇼핑몰, 사진 색 줄이기에서 직접 묶어 보기", "file": "practice/index.html", "root": "../", "og": "og_practice.jpg", "cite": "마지막 장 실전 연습장", "desc": "1·2부에서 배운 K-평균(중심점·배정·관성)과 K 고르기(엘보·실루엣), 단위 맞추기, 튀는 값을 가상 사업장 세 곳의 시뮬레이터에서 직접 설정하고 미션으로 확인하는 연습장.", "nav": "<a href=\"#fish\">수산물 선별장</a><a href=\"#shop\">쇼핑몰</a><a href=\"#photo\">사진 색</a><a href=\"#wrap\">마무리</a>", "extra_sprites": ["doc_e08", "doc_e10", "doc_e09", "asst_e07", "asst_e10", "asst_e04", "fly_e09", "fly_e16", "robo_e16", "robo_e15", "x1_e09", "x2_e09", "x3_e09"], "cover": "cover_practice", "coverCap": "마지막 장 · 실전 연습장", "coverAlt": "흰 연구실에 물고기 선별 라인 세 줄, 쿠폰 진열대, 노을 그림을 그리는 작은 전광판이 나란히 있다. 하루와 X2는 선별 라인, 시아·모아·X1은 쿠폰, 주판봇·초파리 연구원·X3는 그림 앞에서 함께 일하고 박사가 가운데서 손을 흔든다."} -->
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .tabs button{font:inherit;border:1px solid var(--rule2);background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left;min-height:44px}
@@ -48,6 +48,7 @@
 <!-- 장면 1 -->
 <section class="scene on level" id="fish" style="padding-top:20px">
 <h2>① 수산물 선별장 — 선별 라인을 몇 개 둘까</h2>
+<figure class="scene-fig"><img src="../assets/img/scene/pr_fish.webp" width="1200" height="800" loading="lazy" alt="하루가 레버로 라인 수를 정하고, 물고기가 컨베이어 세 줄을 따라 파랑·주황·초록 상자로 나뉘며, X2가 한 상자를 확인한다."><figcaption>선별 라인 수를 정하는 사람은 운영자</figcaption></figure>
 <div class="situ"><b>상황</b> 이름표 없이 들어온 물고기 158마리를 선별 라인 K개로 나눕니다. 라인마다 포장 방식이 달라서 "비슷한 물고기끼리" 모여야 합니다. 라인이 많을수록 인력이 더 듭니다. 숫자는 실제 Fish Market 데이터입니다.</div>
 <div class="ctlbox">
 <div class="env"><h4>현장 조건 (초록)</h4><p style="margin:0;font-size:14px">측정 장비가 주는 숫자: 무게(g), 길이(cm), 키 비율(%), 두께 비율(%). 정답표(종류)는 미션 판정에만 씁니다.</p></div>
@@ -70,6 +71,7 @@
 <!-- 장면 2 -->
 <section class="scene level" id="shop" style="padding-top:20px">
 <h2>② 쇼핑몰 — 고객 무리별 쿠폰</h2>
+<figure class="scene-fig"><img src="../assets/img/scene/pr_shop.webp" width="1200" height="800" loading="lazy" alt="시아와 모아가 쿠폰을 정리하고 손님들이 줄을 선 가운데, X1이 멀리 왕관을 쓴 화려한 두 손님을 가리킨다. 튀는 값인 법인 회원을 빗댄 모습이다."><figcaption>튀는 손님 몇 명이 무리를 흔든다</figcaption></figure>
 <div class="situ"><b>상황</b> 회원 300명을 연 구매액(만 원)과 월 방문 횟수(회)로 묶어 무리마다 다른 쿠폰을 보냅니다. 쿠폰 종류는 운영팀 사정상 최대 5개입니다. 가끔 한 번에 큰돈을 쓰는 법인 회원이 섞여 들어옵니다. 숫자는 교육용 예시입니다.</div>
 <div class="ctlbox">
 <div class="env"><h4>현장 조건 (초록)</h4><div class="group" id="shV"><span class="glabel">법인 회원(튀는 값) 6명</span><button class="bt" data-v="0" aria-pressed="true">없는 달</button><button class="bt" data-v="1" aria-pressed="false">들어온 달</button></div></div>
@@ -91,6 +93,7 @@
 <!-- 장면 3 -->
 <section class="scene level" id="photo" style="padding-top:20px">
 <h2>③ 사진 색 줄이기 — 몇 가지 색이면 충분할까</h2>
+<figure class="scene-fig"><img src="../assets/img/scene/pr_photo.webp" width="1200" height="800" loading="lazy" alt="노을 그림 옆에 색이 몇 가지뿐인 작은 판본이 걸려 있는데 해가 사라졌고, X3가 그것을 알아챈다. 주판봇은 물감 통을 하나씩 늘리고 있다."><figcaption>색을 줄이면 작은 해부터 사라진다</figcaption></figure>
 <div class="situ"><b>상황</b> 저사양 전광판에 노을 사진을 띄우려 합니다. 전광판은 색을 적게 쓸수록 저장 공간이 줄어듭니다. 픽셀 4,000개의 색(빨강·초록·파랑 세 숫자)을 K-평균으로 K가지 색으로 묶고, 픽셀마다 자기 묶음의 평균 색을 칠합니다. 사진은 이 페이지에서 그린 그림입니다.</div>
 <div class="ctlbox">
 <div class="env"><h4>현장 조건 (초록)</h4><p style="margin:0;font-size:14px">원본 한 픽셀 = 24비트(색 1,600만 가지). 해는 사진의 약 2%뿐인 작은 부분입니다.</p></div>

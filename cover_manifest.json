@@ -1,0 +1,686 @@
+{
+ "series_ko": "K-평균 연구실",
+ "title_ko": "K-평균 연구실 — 정답 없이 비슷한 것끼리 묶기",
+ "site_title": "K-평균 연구실",
+ "site_url": "https://adminmrobo.github.io/kmeans_clustering_lab/",
+ "ontology": {
+  "pages": [
+   {
+    "path": "index.html",
+    "kg": false,
+    "export": false
+   },
+   {
+    "path": "01_kmeans.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "02_choose_k.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "practice/index.html",
+    "kg": false,
+    "export": false
+   }
+  ],
+  "files": [
+   "_build/kg/01_kmeans/kg.json",
+   "_build/kg/02_choose_k/kg.json"
+  ]
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 4
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_index",
+   "role": "cover",
+   "path": "_build/img/cover/cover_index.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 205916,
+   "received": "2026-12-23",
+   "note": "GPT 이미지, 페이지에 base64로 들어감"
+  },
+  {
+   "id": "og_index",
+   "role": "og",
+   "path": "assets/img/og_index.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_index",
+   "status": "active",
+   "bytes": 200971,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "thumb_index",
+   "role": "thumb",
+   "path": "assets/img/thumb/thumb_index.webp",
+   "size": [
+    600,
+    338
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_index",
+   "status": "active",
+   "bytes": 46644,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "path": "_build/img/cover/cover_01.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 199170,
+   "received": "2026-12-23",
+   "note": "GPT 이미지, 페이지에 base64로 들어감"
+  },
+  {
+   "id": "og_01",
+   "role": "og",
+   "path": "assets/img/og_01.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_01",
+   "status": "active",
+   "bytes": 199427,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "thumb_01",
+   "role": "thumb",
+   "path": "assets/img/thumb/thumb_01.webp",
+   "size": [
+    600,
+    338
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_01",
+   "status": "active",
+   "bytes": 45896,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "cover_02",
+   "role": "cover",
+   "path": "_build/img/cover/cover_02.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 222150,
+   "received": "2026-12-23",
+   "note": "GPT 이미지, 페이지에 base64로 들어감"
+  },
+  {
+   "id": "og_02",
+   "role": "og",
+   "path": "assets/img/og_02.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_02",
+   "status": "active",
+   "bytes": 190582,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "thumb_02",
+   "role": "thumb",
+   "path": "assets/img/thumb/thumb_02.webp",
+   "size": [
+    600,
+    338
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_02",
+   "status": "active",
+   "bytes": 43704,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "cover_practice",
+   "role": "cover",
+   "path": "_build/img/cover/cover_practice.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 191436,
+   "received": "2026-12-23",
+   "note": "GPT 이미지, 페이지에 base64로 들어감"
+  },
+  {
+   "id": "og_practice",
+   "role": "og",
+   "path": "assets/img/og_practice.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_practice",
+   "status": "active",
+   "bytes": 192314,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "thumb_practice",
+   "role": "thumb",
+   "path": "assets/img/thumb/thumb_practice.webp",
+   "size": [
+    600,
+    338
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_practice",
+   "status": "active",
+   "bytes": 43094,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_1_laundry",
+   "role": "scene",
+   "path": "assets/img/scene/b1_1_laundry.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 169838,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_2_centroid",
+   "role": "scene",
+   "path": "assets/img/scene/b1_2_centroid.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 174734,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_3_assign",
+   "role": "scene",
+   "path": "assets/img/scene/b1_3_assign.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 143626,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_4_update",
+   "role": "scene",
+   "path": "assets/img/scene/b1_4_update.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 175582,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_5_inertia",
+   "role": "scene",
+   "path": "assets/img/scene/b1_5_inertia.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 173514,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_duel",
+   "role": "scene",
+   "path": "assets/img/scene/b1_duel.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 167724,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b1_old",
+   "role": "scene",
+   "path": "assets/img/scene/b1_old.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 149666,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_1_elbow",
+   "role": "scene",
+   "path": "assets/img/scene/b2_1_elbow.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 172244,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_2_scale",
+   "role": "scene",
+   "path": "assets/img/scene/b2_2_scale.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 159580,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_3_kpp",
+   "role": "scene",
+   "path": "assets/img/scene/b2_3_kpp.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 166362,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_4_silhouette",
+   "role": "scene",
+   "path": "assets/img/scene/b2_4_silhouette.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 182828,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_5_moons",
+   "role": "scene",
+   "path": "assets/img/scene/b2_5_moons.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 161420,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "b2_duel",
+   "role": "scene",
+   "path": "assets/img/scene/b2_duel.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 163304,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "pr_fish",
+   "role": "scene",
+   "path": "assets/img/scene/pr_fish.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 167734,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "pr_photo",
+   "role": "scene",
+   "path": "assets/img/scene/pr_photo.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 166222,
+   "received": "2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "pr_shop",
+   "role": "scene",
+   "path": "assets/img/scene/pr_shop.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 182864,
+   "received": "2026-12-23",
+   "note": ""
+  }
+ ]
+}

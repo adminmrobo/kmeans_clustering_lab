@@ -209,3 +209,5 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 .cover .ccap span{display:block;font-size:clamp(12px,1.6vw,18px);font-weight:700;color:var(--user);letter-spacing:.06em}
 .cover .ccap b{display:block;font-size:clamp(18px,3.4vw,42px);line-height:1.25;margin-top:.2em;text-shadow:0 2px 0 #fff}
 @media (max-width:520px){.cover .ccap b{font-size:16px}.cover .ccap{top:3%}}
+
+.scene-fig{margin:14px auto 18px;max-width:760px}.scene-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}.scene-fig figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}

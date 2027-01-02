@@ -13,6 +13,10 @@ for p in 01:01_kmeans 02:02_choose_k 03:03_other_methods; do s=${p%%:*}; o=${p##
   python3 - ../$o.kg.html <<'PY'
 import sys
 p=sys.argv[1]; s=open(p).read()
+import re
+s=re.sub(r"/\* 내려받기: claude\.ai 아티팩트 안에서는.*?\nfunction anchorSave\(blob,name\)\{", "/* 내려받기: 브라우저의 일반 내려받기 */\nfunction anchorSave(blob,name){", s, flags=re.S)
+s=re.sub(r"function download\(blob,name\)\{\n  return DLP\.then.*?\n  \}\);\n\}", "function download(blob,name){anchorSave(blob,name); return Promise.resolve();}", s, flags=re.S)
+s=s.replace("'<div class=\"files\"></div><p class=\"note\">claude.ai 화면에서 개별 파일을 받으면 .bib·.ris·.ttl·.jsonld 이름 끝에 .txt가 붙는다(끝의 .txt만 지우면 원래 형식). ZIP 안의 파일은 원래 이름 그대로다.</p>'+","'<div class=\"files\"></div>'+")
 for a,b in [('사다리 경로','개념 순서 경로'),('사다리 사슬','개념 순서 사슬'),('// 칸 수 계산','// 항목 수 계산'),('(빈칸으로 둠)','(공란으로 둠)'),('loc 칸이','loc 항목이')]: s=s.replace(a,b)
 open(p,'w').write(s)
 PY

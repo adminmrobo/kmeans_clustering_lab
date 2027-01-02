@@ -1,4 +1,4 @@
-<!--META {"title": "K-평균 연구실 3부 · K-평균 말고 다른 묶기", "ctitle": "K-평균이 못 묶는 모양은 누가 묶을까 — 계층 군집, DBSCAN, 가우스 혼합", "file": "03_other_methods.html", "og": "og_03.jpg", "cite": "3부 K-평균 말고 다른 묶기", "desc": "K-평균의 한계(둥근 덩어리, K를 미리 정함, 튀는 값)를 넘는 세 가지 군집 방법 — 계층 군집(덴드로그램), DBSCAN(밀도), 가우스 혼합(확률) — 을 물고기 158마리와 만든 데이터로 직접 돌려 K-평균과 비교하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
+<!--META {"title": "K-평균 연구실 3부 · K-평균 말고 다른 묶기", "ctitle": "K-평균이 못 묶는 모양은 누가 묶을까 — 계층 군집, DBSCAN, 가우스 혼합", "file": "03_other_methods.html", "og": "og_03.jpg", "cite": "3부 K-평균 말고 다른 묶기", "desc": "K-평균의 한계(둥근 덩어리, K를 미리 정함, 튀는 값)를 넘는 세 가지 군집 방법 — 계층 군집(덴드로그램), DBSCAN(밀도), 가우스 혼합(확률) — 을 물고기 158마리와 만든 데이터로 직접 돌려 K-평균과 비교하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_03", "coverCap": "3부 · K-평균이 못 묶는 모양은 누가 묶을까", "coverAlt": "흰 연구실에서 하루가 가위로 나무 모양 가계도를 자르고, 초파리 연구원과 X3가 초승달 모양 공 줄을 손잡고 따라가며(외딴 공에는 ✕), 시아가 겹친 타원 두 개 위의 공에 깃발을 꽂는다. 주판봇은 빈 상자를 들고 머쓱해하고, 박사와 모아·X1·X2가 뒤에서 지켜본다."} -->
 <cover/>
 <header class="hero" id="hero"><div class="wrap">
 <div class="kicker">K-평균 연구실 · 3부 (비전공자판 v1.2)</div>
@@ -54,6 +54,7 @@
 <section class="level" id="lv1">
 <div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>계층 군집 — 가까운 것부터 합치며 가계도 그리기</h2></div>
 <span class="lvtag g">일상: 족보, 가계도</span><span class="lvtag">방법: 병합형 계층 군집(Ward)</span>
+<figure class="scene-fig"><img src="assets/img/scene/b3_1_dendrogram.webp" width="1200" height="800" loading="lazy" alt="하루가 화이트보드의 가계도(덴드로그램)를 가위로 한 높이에서 자르자 파랑·주황·초록 세 갈래 끝의 물고기 인형이 세 바구니로 떨어진다. X2는 작은 발판 위에서 자로 긴 가지 길이를 재고, 박사와 식구들이 지켜본다."><figcaption>한 번 그린 가계도를 원하는 높이에서 자른다</figcaption></figure>
 <say who="doc" e="e07">족보를 떠올려 보세요. 형제끼리 먼저 묶이고, 사촌끼리, 그다음 친척끼리 묶입니다. 어디까지를 "한 집안"으로 볼지는 나중에 정하죠. 계층 군집도 K를 정하지 않고 일단 다 합쳐 본 다음, 원하는 높이에서 가계도를 자릅니다.</say>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법을 쓰나</h4>
@@ -103,6 +104,7 @@
 <section class="level" id="lv2">
 <div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>DBSCAN — 빽빽한 곳을 따라 번지기</h2></div>
 <span class="lvtag g">일상: 축제 인파 지도</span><span class="lvtag">설정: eps(이웃 반경), min_samples(최소 이웃 수)</span>
+<figure class="scene-fig"><img src="assets/img/scene/b3_2_dbscan.webp" width="1200" height="800" loading="lazy" alt="탁자 위 사람 모형들이 손을 잡고 파랑·빨강 두 줄로 구불구불 이어져 있고, 손을 못 잡은 외딴 모형 네 개에는 회색 ✕ 표시가 있다. 모아는 짧은 막대로 한 모형 둘레의 반경을 보여 주고, X3는 너무 긴 막대를 두 줄 사이에 걸쳐 본다."><figcaption>손이 닿는 이웃끼리 이어지면 한 무리</figcaption></figure>
 <say who="doc" e="e07">축제 사진을 위에서 찍으면 사람들이 무대 앞, 푸드트럭 줄, 화장실 줄을 따라 구불구불 모여 있어요. 혼자 떨어진 사람도 있고요. "옆 사람과 팔 뻗으면 닿는 거리"로 이어진 사람끼리 한 무리로 보면, 모양이 어떻든 무리를 찾을 수 있습니다.</say>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법을 쓰나</h4>
@@ -151,6 +153,7 @@
 <section class="level" id="lv3">
 <div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>가우스 혼합 — "이 묶음일 확률 80%"로 나누기</h2></div>
 <span class="lvtag g">일상: 혼혈 견종 추정</span><span class="lvtag">방법: 가우스 혼합 + EM 반복</span>
+<figure class="scene-fig"><img src="assets/img/scene/b3_3_gmm.webp" width="1200" height="800" loading="lazy" alt="바닥에 겹친 파랑·주황 타원 고리가 있고, 공마다 두 색 막대 깃발이 꽂혀 있다. 겹친 곳의 공은 두 막대가 같은 높이다. 시아와 X2가 돋보기로 그 공을 가리키고, 뒤쪽 화면 두 개에는 종 모양 곡선이 떠 있다."><figcaption>겹친 곳의 공은 양쪽 확률이 반반</figcaption></figure>
 <say who="doc" e="e07">유기견 보호소에서 "이 아이는 진돗개 70%, 풍산개 30% 같아요"라고 말하죠. 딱 잘라 한쪽에 넣지 않고 섞인 정도를 말합니다. 가우스 혼합도 점마다 "1번 묶음일 확률, 2번 묶음일 확률"을 줍니다. 그리고 묶음이 둥글지 않고 비스듬한 타원이어도 됩니다.</say>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법을 쓰나</h4>
@@ -199,6 +202,7 @@
 <section class="level" id="lv4">
 <div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>같은 데이터, 네 방법 — 모양에 따라 승자가 바뀐다</h2></div>
 <span class="lvtag g">일상: 도구 상자</span><span class="lvtag">방법: K-평균 · 계층(Ward) · DBSCAN · 가우스 혼합</span>
+<figure class="scene-fig"><img src="assets/img/scene/b3_4_compare.webp" width="1200" height="800" loading="lazy" alt="탁자 위 공구 상자에 둥근 틀·도장·자·휘는 끈이 있고, 앞의 쟁반 세 개에 둥근 공 무리, 길쭉한 공 줄, 초승달 공 줄이 놓여 있다. 하루는 둥근 틀을, 모아는 자와 끈을 재료에 맞춰 보고, 박사가 엄지를 든다."><figcaption>재료 모양에 맞는 공구를 고른다</figcaption></figure>
 <say who="doc" e="e07">망치, 드라이버, 렌치 중 어느 게 제일 좋은 공구냐고 물으면 답이 없죠. 못이냐 나사냐에 따라 다릅니다. 이번엔 정답을 아는 데이터 세 가지에 네 방법을 똑같이 돌려 봅니다. 앞 세 단계의 방법이 한자리에 모입니다.</say>
 <div class="wm">
 <div class="whybox"><h4>왜 비교하나</h4>
@@ -245,6 +249,7 @@
 <section class="level" id="lv5">
 <div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>튀는 값 앞에서 — 평균은 끌려가고, 밀도는 버틴다</h2></div>
 <span class="lvtag g">일상: 회식 장소 정하기</span><span class="lvtag">한계: 평균의 민감함</span>
+<figure class="scene-fig"><img src="assets/img/scene/b3_5_outlier.webp" width="1200" height="800" loading="lazy" alt="지도 위 한 마을에 집 다섯 채가 모여 있고 한 채만 멀리 떨어져 있는데, 평균 위치의 별 깃발은 아무도 없는 들판에 꽂혀 있다. X3가 멀리 떨어진 집을 가리키고, 초파리 연구원은 다섯 채를 빨간 동그라미로 묶으며, 주판봇은 갸웃한다."><figcaption>집 한 채가 평균 위치를 들판으로 끌고 간다</figcaption></figure>
 <say who="doc" e="e07">팀원 다섯 명이 강남에 살고 한 명만 부산에 살면, 여섯 명 집의 평균 위치는 대전 근처가 됩니다. 아무도 안 사는 곳이죠. K-평균의 중심점도 이렇게 튀는 값에 끌려갑니다. 실전 연습장 쇼핑몰의 법인 회원을 떠올려 보세요.</say>
 <div class="wm">
 <div class="whybox"><h4>왜 이 한계를 알아야 하나</h4>
@@ -291,6 +296,7 @@
 <!-- 대결 -->
 <section class="level" id="duel">
 <h2>대결 — 새 방법이 나왔으니 K-평균은 은퇴해야 할까?</h2>
+<figure class="scene-fig"><img src="assets/img/scene/b3_duel.webp" width="1200" height="800" loading="lazy" alt="경주로에서 초파리 연구원이 모는 작은 수레가 공 더미를 싣고 먼저 결승선에 들어오고, X3가 모는 큰 수레는 뒤처져 있다. X2는 초시계를 들고, 빈 은퇴 상자를 든 주판봇은 놀라며, 박사가 호루라기를 분다."><figcaption>큰 짐을 빨리 나르는 건 작은 수레</figcaption></figure>
 <say who="doc" e="e08">마지막 라운드입니다. USER팀은 "세 방법이 K-평균의 약점을 다 고쳤으니 K-평균은 은퇴", 초파리와 features팀은 "여전히 K-평균이 나은 경우가 있다"고 합니다. 판정 기준은 둘입니다. 물고기 데이터에서의 결과, 그리고 데이터가 커질 때 걸리는 시간.</say>
 <div class="talk">
 <say who="robo" e="e16">약점이 다 고쳐졌으니 K-평균은 은퇴예요!</say>

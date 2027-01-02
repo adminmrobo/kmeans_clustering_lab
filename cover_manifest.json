@@ -687,6 +687,201 @@
    "bytes": 182864,
    "received": "2026-12-23",
    "note": ""
+  },
+  {
+   "id": "cover_03",
+   "role": "cover",
+   "path": "_build/img/cover/cover_03.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 198120,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "og_03",
+   "role": "og",
+   "path": "assets/img/og_03.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_03",
+   "status": "active",
+   "bytes": 195665,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "thumb_03",
+   "role": "thumb",
+   "path": "assets/img/thumb/thumb_03.webp",
+   "size": [
+    600,
+    338
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": null,
+   "source_of": "cover_03",
+   "status": "active",
+   "bytes": 44612,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_1_dendrogram",
+   "role": "scene",
+   "path": "assets/img/scene/b3_1_dendrogram.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 165356,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_2_dbscan",
+   "role": "scene",
+   "path": "assets/img/scene/b3_2_dbscan.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 161834,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_3_gmm",
+   "role": "scene",
+   "path": "assets/img/scene/b3_3_gmm.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 177904,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_4_compare",
+   "role": "scene",
+   "path": "assets/img/scene/b3_4_compare.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 166744,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_5_outlier",
+   "role": "scene",
+   "path": "assets/img/scene/b3_5_outlier.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 178862,
+   "received": "2027-01-02",
+   "note": ""
+  },
+  {
+   "id": "b3_duel",
+   "role": "scene",
+   "path": "assets/img/scene/b3_duel.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [],
+   "characters_extra": [],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/gpt_job/jobs_03.jsonl",
+   "source_of": null,
+   "status": "active",
+   "bytes": 165406,
+   "received": "2027-01-02",
+   "note": ""
   }
  ]
 }
